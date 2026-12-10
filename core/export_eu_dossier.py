@@ -33,7 +33,7 @@ def convert(d):
     o = d.get("opportunity")
     if not isinstance(o, dict) or not o.get("id") or not o.get("title") or not valid_date(o.get("last_checked")):
         raise ValueError("Opportunità incompleta: id, title e last_checked obbligatori")
-    if not o.get("eu_programme") or not o.get("eu_management_mode") in ("diretta", "concorrente", "indiretta", "NON_VERIFICATO"):
+    if not o.get("eu_programme") or not o.get("eu_management_mode") in ("diretta", "concorrente", "indiretta", "NON_VERIFICABILE"):
         raise ValueError("Non è dimostrato il perimetro di un programma UE")
     if o.get("qfp_cycle") is None:
         raise ValueError("qfp_cycle richiesto, anche come stringa vuota se ignoto")

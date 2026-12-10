@@ -17,7 +17,7 @@
         "id": {"type": "string", "minLength": 1}, "title": {"type": "string", "minLength": 1},
         "last_checked": {"type": "string", "format": "date"},
         "authority": {"type": "string"}, "jurisdiction": {"type": "string"},
-        "eu_programme": {"type": "string"}, "eu_management_mode": {"enum": ["diretta", "concorrente", "indiretta", "NON_VERIFICATO"]},
+        "eu_programme": {"type": "string"}, "eu_management_mode": {"enum": ["diretta", "concorrente", "indiretta", "NON_VERIFICABILE"]},
         "qfp_cycle": {"type": "string"}
       }
     },

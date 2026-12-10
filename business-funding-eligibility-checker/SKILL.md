@@ -17,6 +17,6 @@ ID/URL preciso della misura e profilo, anche parziale, del richiedente e del pro
 6. Restituire matrice `requisito | prova dell'utente | documento/sezione | termine | stato | azione informativa residua`.
 
 ## Stati
-Per requisito: `SODDISFATTO`, `NON_SODDISFATTO`, `NON_VERIFICATO`, `NON_APPLICABILE`. Esito per ciascuna dimensione: `COERENTE_PRELIMINARE` solo quando tutte le condizioni decisive sono verificate; `CONDIZIONATO` solo se la rimediabilità entro il termine è documentata; `INCOMPATIBILE_DOCUMENTATO` se un requisito obbligatorio è incompatibile senza rimedio noto; altrimenti `DATI_INSUFFICIENTI`. Riportare sempre blocchi accertati anche in presenza di altri dati mancanti.
+Per requisito: `SODDISFATTO`, `NON_SODDISFATTO`, `NON_VERIFICABILE`, `NON_APPLICABILE`. Esito per ciascuna dimensione: `COERENTE_PRELIMINARE` solo quando tutte le condizioni decisive sono verificate; `CONDIZIONATO` solo se la rimediabilità entro il termine è documentata; `INCOMPATIBILE_DOCUMENTATO` se un requisito obbligatorio è incompatibile senza rimedio noto; altrimenti `BLOCCATO_DA_DATI`. Riportare sempre blocchi accertati anche in presenza di altri dati mancanti.
 
 Nessuna approvazione ufficiale, certificazione o candidatura automatica.

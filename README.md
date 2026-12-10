@@ -90,3 +90,6 @@ Consulta [jurisdictions/official-sources.md](jurisdictions/official-sources.md).
 - **Internazionalizzazione:** è una finalità trasversale; si applica il ciclo dello strumento finanziario effettivamente adottato.
 
 Il catalogo copre le **fasi documentali e analitiche** dell'intero ciclo, non ne automatizza l'esecuzione su portali o la gestione reale. Le skill non attestano conformità giuridica e devono essere valutate con scenari reali prima dell'utilizzo operativo.
+
+## Stati ed esiti
+Le sigle seguono il [vocabolario comune](https://github.com/aigconsulting/skills-core/blob/main/status-vocabulary.md) (bozza 0.1.0). Eccezioni dichiarate: il valore `NON_VERIFICATO` di `eu_management_mode` nello schema del dossier (`core/dossier.schema.json`, `core/export_eu_dossier.py`) resta finché non viene migrato insieme al dossier di eu-funding-skills, con cui è condiviso; `LACUNA_EVIDENZA` in business-application-reviewer è una categoria di rilievo, non uno stato.

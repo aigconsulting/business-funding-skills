@@ -1,0 +1,8 @@
+{
+  "exceptions": [
+    {"token": "NON_VERIFICATO", "path": "core/dossier.schema.json", "reason": "Valore dati (eu_management_mode) condiviso con il dossier di eu-funding-skills: migrare insieme"},
+    {"token": "NON_VERIFICATO", "path": "core/export_eu_dossier.py", "reason": "Valore dati (eu_management_mode) condiviso con il dossier di eu-funding-skills: migrare insieme"},
+    {"token": "LACUNA_EVIDENZA", "path": "business-application-reviewer/SKILL.md", "reason": "Categoria di rilievo del revisore, non uno stato"},
+    {"path": "README.md", "reason": "Testo che documenta le eccezioni"}
+  ]
+}

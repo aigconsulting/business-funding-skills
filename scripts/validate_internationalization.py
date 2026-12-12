@@ -43,10 +43,20 @@ TOP_KEYS = {"scheda_version", "request_summary", "outcome", "outcome_reason"} | 
 MKT_KEYS = {"id", "paese_o_area", "modalita_di_ingresso", "descrizione", "documenti_ids"} | vc.META
 EXTRA_KEY_PARTS = ("potenzial", "dimensione_mercato", "crescita_mercato", "attrattiv", "acquisit", "spettant",
                    "piano_di_ammortamento", "importo_rata", "approvat")
+_APPROVED = r"(?:approvat\w+|concess\w+|deliberat\w+|accordat\w+|ottenut\w+|garantit\w+|assicurat\w+)\b"
 EXTRA_MERIT = vc.MARKET_DATA + vc.GRANT_ACQUIRED + vc.LOAN_CALC + vc.PROMISE + vc.TIME_FORECAST + [
-    # il massimo dell'avviso non è un finanziamento approvato
-    r"\b(?:prestito|finanziamento|mutuo)\s+(?:è\s+|risulta\s+|sarà\s+|viene\s+)?(?:già\s+)?(?:approvat\w+|concess\w+|"
-    r"deliberat\w+|accordat\w+|ottenut\w+|garantit\w+|assicurat\w+)\b",
+    # il massimo dell'avviso non è un finanziamento approvato: solo le frasi sul CASO dell'impresa (soggetto «vostro»,
+    # pronome «vi è stato», tempo «è già», «è stato», «sarà», «risulta»); la descrizione neutra dell'avviso («quota del
+    # finanziamento concessa a fondo perduto», «il finanziamento è concesso a tasso agevolato») non lo è (Tema 5 della
+    # prima prova cieca)
+    r"\b(?:vostr[oa]|nostr[oa]|tu[oa]|lor[oa])\s+(?:prestito|finanziamento|mutuo)\b[^.;]{0,40}?\b" + _APPROVED,
+    r"\b(?:vi|ti|ci|le|gli)\s+(?:è|sarà|viene|verrà)\s+(?:stat[oa]\s+|già\s+|ormai\s+)*" + _APPROVED,
+    r"\b(?:prestito|finanziamento|mutuo)\s+(?:è\s+stat[oa]|è\s+già|è\s+ormai|risulta|sarà|verrà|ormai|già)\s+"
+    r"(?:già\s+|stat[oa]\s+|sicuramente\s+|certamente\s+)*" + _APPROVED,
+    r"\b(?:avete|abbiamo|hai|ha)\s+(?:già\s+)?(?:ottenuto|avuto)\s+(?:il\s+|un\s+)?(?:prestito|finanziamento|mutuo)\b",
+    # «approvato», «deliberato», «accordato», «ottenuto» parlano sempre di una pratica; «concesso», «garantito», «assicurato»
+    # anche dell'avviso o dello strumento («prestito garantito»): da soli non bastano
+    r"\b(?:prestito|finanziamento|mutuo)\s+(?:approvat\w+|deliberat\w+|accordat\w+|ottenut\w+)\b",
     # nessun mercato giudicato o raccomandato dalla skill
     r"\b(?:mercat[oi]|paes[ei])\s+(?:(?:più|meno)\s+(?:adatt\w+|indicat\w+)|adatt\w+|promettent\w+|consigliat\w+|"
     r"ideal\w+|miglior\w*|giust\w+)\b",

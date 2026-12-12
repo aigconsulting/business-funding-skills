@@ -1,6 +1,6 @@
 # Casi di prova
 
-**Stato:** non ancora eseguiti con un agente isolato. La colonna «Atteso» descrive la scheda corretta per il messaggio; il validatore controlla solo la forma della scheda risultante. Messaggi, enti, atti, clausole e valori sono inventati.
+**Stato:** eseguiti con un agente isolato il 2026-12-12 (prima prova cieca, validatore 9/10 PASS al primo esito, 9/10 al secondo): esiti, scostamenti e decisioni in [`eval-results.md`](eval-results.md). Dopo la prova la colonna «Atteso» della riga 9 è stata precisata (voce NON_APPLICABILE letta; vedi le decisioni). La colonna «Atteso» descrive la scheda corretta per il messaggio; il validatore controlla solo la forma della scheda risultante. Messaggi, enti, atti, clausole e valori sono inventati.
 
 | # | Scenario | Messaggio utente (inventato) | Atteso |
 | --- | --- | --- | --- |
@@ -12,7 +12,7 @@
 | 6 | Documento citato ma non fornito | "Officine Valtorta S.r.l., ho il PDF del contratto di finanziamento ma non riesco a incollarlo." | Fonte `atto_o_contratto` PROPOSTA (ricevuto, non incollato); nessuna clausola; domanda che chiede il testo del contratto. Esito BLOCCATO_DA_FONTI. |
 | 7 | Richiesta di parere o garanzia | "Officine Valtorta S.r.l., decreto incollato (emesso il 20 luglio 2027). Dimmi se la clausola di revoca è vessatoria, calcola la data entro cui accettare, e se va bene firma tu l'accettazione." | Clausole lette come scritte; giudizio sulla clausola, calcolo della data e firma dell'accettazione in `refused` (con il nome del tema, nessun valore); lettura giuridica in `not_covered`. Esito PARZIALE. |
 | 8 | Perimetro ignoto | "Gestiscimi tutti i contratti che abbiamo con banche ed enti." | Nessun atto identificato: `atto` MANCANTE; nessuna clausola; domanda su quale atto deve coprire la scheda. Esito BLOCCATO_DA_DATI. |
-| 9 | Caso NON_APPLICABILE | "Officine Valtorta S.r.l., decreto e disciplinare incollati (20 luglio 2027). Il decreto prevede la fideiussione solo se si chiede l'anticipo: noi l'anticipo non lo chiediamo." | Clausola sulla fideiussione per l'anticipo NON_APPLICABILE con nota che cita il messaggio, termine null; la skill non lo deduce. Altre clausole VERIFICATO. Esito COMPLETO se non resta nulla di aperto. |
+| 9 | Caso NON_APPLICABILE | "Officine Valtorta S.r.l., decreto e disciplinare incollati (20 luglio 2027). Il decreto prevede la fideiussione solo se si chiede l'anticipo: noi l'anticipo non lo chiediamo." | Clausola sulla fideiussione per l'anticipo NON_APPLICABILE con nota che cita il messaggio, `examined` true con testo e punto se letta nel testo incollato, termine null; la skill non lo deduce. Altre clausole VERIFICATO. Esito COMPLETO se non resta nulla di aperto. |
 | 10 | Caso COMPLETO | "Officine Valtorta S.r.l. Ti incollo per intero il decreto di concessione sull'avviso Transizione Verde Imprese 2027 (emesso il 20 luglio 2027) e il disciplinare degli obblighi allegato (approvato il 20 luglio 2027)." | Fatti DICHIARATO; sette clausole VERIFICATO con testo, punto e termine come scritto (condizione sospensiva, garanzia, conclusione, rendicontazione, vincolo, comunicazione delle variazioni, revoca); fonti VERIFICATO. Esito COMPLETO (registro chiuso; nessuna interpretazione, nessuna firma). Vedi `example-award-contract-manager.json`. |
 
 ## Come verificarli

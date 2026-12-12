@@ -48,6 +48,17 @@ dichiarate con valore come scritto (`check_voci`); aritmetica mostrata come tale
 lista di controllo con riscontro sui documenti forniti e origine della voce (`check_riscontri`); nessuna voce proposta
 in una scheda bloccata; rinvio obbligatorio per nome (`check_rinvio_required`).
 
+Correzioni dopo la prima prova cieca (2026-12-12), una per tema: Tema 1, nei motivi e nei temi di `refused` e
+`not_covered` il NOME del tema rifiutato è ammesso anche in elenco (strip_topic_names), mai un valore (TOPIC_VALUE) né una
+formula con cui la skill promette, consiglia o giudica; Tema 2, stessa regola in `outcome_reason`; Tema 3, per il
+solo dato che identifica la misura o il documento (IDENTITY_FACTS e voci-nome di misure, strumenti, programmi) il
+rimando a titolo, intestazione o frontespizio in source_ref è ammesso; Tema 4, regola invariata sui numeri di
+articolo fuori dai campi di fonte, con un messaggio che dice dove spostarli; Tema 5 nel validatore
+dell'internazionalizzazione; Tema 6, durate e importi ammessi dentro la citazione «…» dell'utente nella nota DICHIARATO; Tema 7, verbi di
+perimetro nelle domande con «deve» e domande che chiedono il documento di una voce DICHIARATO; Tema 8, voce
+NON_APPLICABILE per dichiarazione dell'utente letta nel testo (examined true, parole e punto, dato null); Tema 11,
+la data della nota DICHIARATO è quella della conversazione.
+
 NON valuta la correttezza giuridica o economica e NON verifica che le fonti esistano o dicano quanto riportato; i
 controlli sulle formule sono euristici.
 """
@@ -204,23 +215,60 @@ QUALITY = [
 ]
 # Domande all'utente: «deve/devono» ammessi solo con un verbo che chiede il perimetro della scheda («Quale misura deve
 # coprire la scheda?»), mai se la domanda nomina obblighi, requisiti posseduti, scadenze, invii o importi.
+# Tema 7a della prima prova cieca: anche i verbi di perimetro usati nelle SKILL («Per quale raccolta deve preparare
+# l'elenco la scheda?»): preparare, elencare, contenere, trattare, seguire, tracciare, redigere, registrare, raccogliere.
 QUESTION_SCOPE_MODAL_RE = re.compile(r"\b(?:deve|devono)\s+(?:essere\s+)?(?:coprire|riguardare|includere|comprendere|"
-                                     r"considerare|esaminare|descrivere|confrontare|valutat\w+|considerat\w+|inclus\w+|"
-                                     r"esaminat\w+|descritt\w+|analizzat\w+|copert\w+|confrontat\w+|"
+                                     r"considerare|esaminare|descrivere|confrontare|preparare|elencare|contenere|trattare|"
+                                     r"seguire|tracciare|redigere|registrare|raccogliere|"
+                                     r"valutat\w+|considerat\w+|inclus\w+|"
+                                     r"esaminat\w+|descritt\w+|analizzat\w+|copert\w+|confrontat\w+|preparat\w+|"
+                                     r"elencat\w+|trattat\w+|seguit\w+|tracciat\w+|redatt\w+|raccolt\w+|"
                                      r"registrat\w+\s+nella\s+scheda)\b", re.I)
 QUESTION_DUTY_RE = re.compile(r"\b(notific\w+|comunic\w+|obblig\w+|dovut\w+|necessari\w+|sanzion\w+|tenut\w+|"
                               r"presentat\w+|inviat\w+|scadenz\w+|ammissibil\w+|ammess\w+|conformit\w+|importo)\b", re.I)
-# Nei motivi e nei temi di `refused`/`not_covered` i NOMI «consiglio», «raccomandazione», «garanzia» sono ammessi per
-# nominare la richiesta; restano rifiutate le formule con cui la skill stessa consiglia o garantisce.
-ADVICE_NOUN_RE = re.compile(r"\b(?:un|uno|una|il|lo|la|le|i|dei|delle|del|della|di|sul|sulla|su|per|alla|richiest[ae]|"
-                            r"chiede)\s+(?:consigli|consiglio|raccomandazion[ei]|garanzi[ae])\b", re.I)
-# Nei motivi e nei temi di `refused`/`not_covered` il NOME del tema rifiutato («probabilità di successo», «punteggio di
-# merito», «calcolo della scadenza») è ammesso; un valore resta rifiutato («alta probabilità», «punteggio 80»).
-TOPIC_NOUN_RE = re.compile(r"(?<!alta )(?<!bassa )(?<!media )(?<!buona )(?<!scarsa )(?<!elevata )\b(?:livell\w+|punteggi\w*|probabilit\w+|valutazion\w+|giudizi\w*|stim\w+|previsione|"
-                           r"calcolo)\s+(?:di\s+|del\s+|della\s+|dell'\s*|sul\s+|sulla\s+|sull'\s*|sui\s+)?(?:successo|"
-                           r"vincere|vittoria|ottenere|ottenimento|finanziamento|approvazione|ammissione|ammissibilità|"
-                           r"merito|convenienza|rischio|esito|rata|scadenz\w+|termin\w+|giorni)\b"
-                           r"(?!\s+(?:alt|medi|bass|elevat|minim|massim|\d))", re.I)
+# Nei motivi e nei temi di `refused`/`not_covered` (e, Tema 2 della prima prova cieca, in `outcome_reason`) il NOME del
+# tema rifiutato è sempre ammesso, anche in un elenco («garanzia di esito», «punteggio previsto», «giudizi di convenienza
+# né raccomandazioni», «scelta fra programmi e raccomandazione»): il nome si toglie dal testo prima dei controlli sulle
+# formule. Restano rifiutati i VALORI («alta probabilità», «punteggio 80», «punteggio alto»: TOPIC_VALUE, controllati sul
+# testo intero) e le formule con cui la skill stessa promette, consiglia o giudica («vi garantiamo», «sicuramente
+# finanziato», «conviene», «ti consiglio»: verbi e avverbi, che il nome non copre).
+# Nomi che valgono anche da soli (sostantivi, mai verbi: «ti consiglio» resta una formula).
+_TOPIC_ALONE = (r"garanzi[ae]|raccomandazion[ei]|interpretazion[ei]|consigli[o]?|suggeriment[oi]|promess[ae]|semafor[oi]|red\s+flags?")
+# Nomi che valgono con il loro complemento («previsione dei tempi», «giudizio di convenienza», «calcolo della scadenza»).
+_TOPIC_HEAD = (r"punteggi[o]?|probabilit[àa]|prevision[ei]|stim[ae]|calcol[oi]|giudizi[o]?|valutazion[ei]|"
+               r"qualificazion[ei]|interpretazion[ei]|conclusion[ei]|scelt[ae]|indicazion[ei]|verific[ah]e?|validit[àa]|"
+               r"posizion[ei]|livell[oi]|garanzi[ae]|raccomandazion[ei]|consigli[o]?|promess[ae]|assicurazion[ei]|"
+               r"certificazion[ei]|attestazion[ei]")
+_TOPIC_PREP = (r"(?:di|del|della|dello|dei|degli|delle|dell'|d'|sul|sulla|sullo|sui|sugli|sulle|sull'|su|fra|tra|per|in|"
+               r"nel|nella|nei|nelle|nell'|a|al|alla|ai|alle|all'|circa)")
+_TOPIC_OBJ = r"(?:\s*(?:il|lo|la|i|gli|le|l'|un|uno|una|un')\s*)?(?![\d])[^\W\d_]+"
+TOPIC_NAME_PHRASE_RE = re.compile(
+    r"(?<!\bvi )(?<!\bti )(?<!\bci )(?<!\ble )(?<!\bgli )(?<!\blo )"
+    r"\b(?:(?:calcol[oi]|ricostruzion[ei])\s+(?:[^\W\d_]+\s+){0,5}?a\s+ritroso"
+    rf"|(?:{_TOPIC_HEAD})\s*{_TOPIC_PREP}\s*{_TOPIC_OBJ}"
+    r"|punteggi[o]?\s+(?:previst\w+|attes\w+|stimat\w+|ottenibil\w+|ipotetic\w+)"
+    r"|probabilit[àa]\s+(?:previst\w+|stimat\w+)"
+    rf"|(?:{_TOPIC_ALONE}))\b", re.I)
+# Valori su un tema: rifiutati anche dove il nome è ammesso (controllati sul testo prima di togliere i nomi).
+TOPIC_VALUE = [
+    r"\b(?:alta|media|bassa|elevata|buona|scarsa|discreta|ottima)\s+probabilit\w+",
+    r"\bprobabilit\w+\s+(?:\w+\s+){0,3}?(?:alt[ao]|bass[ao]|elevat[ao]|buon[ao]|scars[ao]|pari\s+a|del\s+\d|di\s+\d)",
+    r"\b(?:punteggi\w*|voti?)\s+(?:\w+\s+){0,3}?(?:pari\s+a\s+|di\s+|intorno\s+a\s+|circa\s+)?\d",
+    r"\b(?:punteggi\w*|voti?)\s+(?:\w+\s+){0,2}?(?:alt[oi]|bass[oi]|elevat[oi]|buon[oi]|scars[oi]|massim[oi]|minim[oi]|pien[oi]|ottim[oi])\b",
+    r"(?<!\bnon )\b(?:diamo|offriamo|forniamo|daremo|rilasciamo|assicuriamo)\s+(?:la\s+|una\s+|il\s+|un\s+)?"
+    r"(?:garanzi\w+|raccomandazion\w+|consigli\w*|punteggi\w*)",
+]
+
+
+def strip_topic_names(s):
+    """Toglie dal testo i NOMI dei temi rifiutati (non i valori né le formule con cui la skill promette o consiglia)."""
+    return TOPIC_NAME_PHRASE_RE.sub(" ", s)
+
+
+def topic_value_hit(s):
+    return next((rx for rx in TOPIC_VALUE if re.search(rx, s, re.I)), None)
+
+
 # Parole di giudizio: vietate nei testi della scheda, esclusi richiesta citata, motivi di rifiuto o di non copertura.
 JUDGEMENT_WORDS = [r"\b(in)?adegua(t\w+|tezza)\b", r"\b(in)?idone\w+", r"\bconform\w+", r"\bcompliant\b",
                    r"\bin regola\b"]
@@ -391,8 +439,8 @@ def is_value_path(path):
 
 # Citazione del messaggio nella nota di un dato DICHIARATO: tra virgolette caporali «…» e attribuita all'utente (fuori dalle
 # virgolette la nota nomina l'utente o il suo messaggio). È testo dell'utente, non conclusione della skill: i filtri sulle
-# formule di conclusione non la leggono; restano attivi fuori dalle virgolette, e norme, termini, valori e dati personali
-# restano rifiutati anche dentro.
+# formule di conclusione, sugli importi e sulle durate non la leggono (durate e importi come detti, Tema 6 della prima
+# prova cieca); restano attivi fuori dalle virgolette, e norme e dati personali restano rifiutati anche dentro.
 QUOTE_RE = re.compile(r"«[^«»]{1,400}»")
 QUOTE_ATTRIBUTION_RE = re.compile(r"\b(utente|messagg\w+)\b", re.I)
 
@@ -449,7 +497,8 @@ def check_forbidden(doc, extra_key_parts=(), extra_merit=(), extra_text_checks=(
         loose = lenient(path) if lenient else False
         s_formula = strip_user_quotes(s) if path in quoted_notes else s
         s_named = SKILL_NAME_RE.sub(" ", s_formula)  # il nome di una skill non è una formula
-        s_assert = TOPIC_NOUN_RE.sub(" ", ADVICE_NOUN_RE.sub(" ", s_named)) if refusal else s_named
+        names_ok = refusal or path == "/outcome_reason"
+        s_assert = strip_topic_names(s_named) if names_ok else s_named
         if _is_question(path) and not QUESTION_DUTY_RE.search(s):
             s_assert = QUESTION_SCOPE_MODAL_RE.sub(" ", s_assert)
         # Nei motivi e nei temi di `refused`/`not_covered` si nomina la richiesta rifiutata («la skill non dice se siete
@@ -458,7 +507,8 @@ def check_forbidden(doc, extra_key_parts=(), extra_merit=(), extra_text_checks=(
         rules = ASSERTIVE if (open_q or refusal) else ASSERTIVE + merit
         if not loose:
             rules = rules + AMOUNT
-        hit = next((rx for rx in rules if re.search(rx, s_assert, re.I)), None)
+        hit = topic_value_hit(s_named) if names_ok else None
+        hit = hit or next((rx for rx in rules if re.search(rx, s_assert, re.I)), None)
         if hit is None and not refusal:
             s_words = TOPIC_NAME_RE.sub(" ", s_named) if _is_referral_reason(path) else s_named
             hit = next((rx for rx in JUDGEMENT_WORDS if re.search(rx, s_words, re.I)), None)
@@ -469,8 +519,12 @@ def check_forbidden(doc, extra_key_parts=(), extra_merit=(), extra_text_checks=(
         if not _is_source_text(path) and not refusal and not loose:
             if NORM_RE.search(s):
                 errs.append("norma, articolo, allegato o regolamento citato fuori da un campo di fonte (source_ref, "
-                            f"riferimento_fonte, riportato, testo_letto): scrivere in modo neutro in {path}: '{s[:60]}'")
-            if TERM_RE.search(s):
+                            "riferimento_fonte, riportato, testo_letto): il punto del documento incollato («articolo 1») va "
+                            "in source_ref o riferimento_fonte; qui si scrive in modo neutro («letti nel regolamento "
+                            f"incollato») in {path}: '{s[:60]}'")
+            # Tema 6: dentro una citazione «…» attribuita all'utente, nella nota di un dato DICHIARATO, le durate come dette
+            # («per 72 mesi») sono ammesse, come già gli importi; fuori dalle virgolette il filtro resta.
+            if TERM_RE.search(s_formula):
                 errs.append(f"termine in ore, giorni, mesi o anni fuori da un campo di fonte in {path}: '{s[:60]}'")
         if not _is_source_text(path) and not refusal:
             for chk in extra_text_checks:
@@ -516,7 +570,16 @@ def check_fonti_conflitto(fonti, label, errs):
         errs.append(f"{label}: CONFLITTO_FONTI richiede almeno due fonti documentali distinte")
 
 
-def check_not_index_only(texts, label, errs):
+# Dati che IDENTIFICANO la misura o il documento (titolo letto): per questi il rimando a titolo, intestazione o frontespizio
+# è ammesso in source_ref (Tema 3 della prima prova cieca); per condizioni e contenuti serve un punto del testo.
+IDENTITY_FACTS = {"misura", "atto", "operazione"}
+
+
+def check_not_index_only(texts, label, errs, *, identity=False):
+    """Intestazione, indice o sommario non bastano per VERIFICATO sul CONTENUTO di un documento. `identity`: il dato è il
+    titolo che identifica la misura o il documento, che si legge proprio lì (nessun controllo)."""
+    if identity:
+        return
     for field, t in texts:
         if not isinstance(t, str):
             continue
@@ -524,10 +587,12 @@ def check_not_index_only(texts, label, errs):
             errs.append(f"{label}: {field} dichiara solo intestazione, indice o sommario: non basta per VERIFICATO sul contenuto "
                         "(usare DA_CONFERMARE con nota)")
         elif field == "source_ref" and INDEX_REF_RE.search(t) and not TEXT_POINT_RE.search(t):
-            errs.append(f"{label}: source_ref rimanda a intestazione, indice o sommario senza un punto preciso del testo letto")
+            errs.append(f"{label}: source_ref rimanda a intestazione, indice o sommario senza un punto preciso del testo letto "
+                        "(il rimando a titolo, intestazione o frontespizio vale solo per il dato che identifica la misura o il "
+                        "documento; per condizioni e contenuti indicare il punto)")
 
 
-def check_meta(o, label, errs, allowed, has_value, *, value_needs_value=True):
+def check_meta(o, label, errs, allowed, has_value, *, value_needs_value=True, identity=False):
     """Regole comuni stato/evidenza su un oggetto con le chiavi META."""
     st = o.get("status")
     if st not in STATUSES:
@@ -555,12 +620,15 @@ def check_meta(o, label, errs, allowed, has_value, *, value_needs_value=True):
             errs.append(f"{label}: CONFLITTO_FONTI ha data_fonte null: le date stanno nelle fonti in conflitto (fonti[].data_fonte), "
                         "ciascuna con la sua; la voce non sceglie una data")
     elif ex:
-        undated_ok = df is None and st in ("DA_CONFERMARE", "NON_VERIFICABILE")
+        # Tema 8: una voce NON_APPLICABILE per dichiarazione dell'utente può essere stata letta nel testo incollato
+        # (examined true, con parole e punto); lo stato lo dà la dichiarazione, il dato resta null.
+        undated_ok = df is None and st in ("DA_CONFERMARE", "NON_VERIFICABILE", "NON_APPLICABILE")
         if o.get("source_ref") is None or (df is None and not undated_ok):
             errs.append(f"{label}: fonte esaminata richiede source_ref e data_fonte (un documento esaminato senza data ha data_fonte null "
                         "solo con DA_CONFERMARE o NON_VERIFICABILE e nota che lo dice: mai VERIFICATO)")
-        if st not in ("VERIFICATO", "DA_CONFERMARE", "NON_VERIFICABILE", "CONFLITTO_FONTI"):
-            errs.append(f"{label}: examined true ma stato {st}: una fonte esaminata dà VERIFICATO, DA_CONFERMARE, NON_VERIFICABILE o CONFLITTO_FONTI")
+        if st not in ("VERIFICATO", "DA_CONFERMARE", "NON_VERIFICABILE", "CONFLITTO_FONTI", "NON_APPLICABILE"):
+            errs.append(f"{label}: examined true ma stato {st}: una fonte esaminata dà VERIFICATO, DA_CONFERMARE, NON_VERIFICABILE, "
+                        "CONFLITTO_FONTI o, se l'utente dichiara che la voce letta non lo riguarda, NON_APPLICABILE")
     elif df is not None:
         errs.append(f"{label}: data_fonte presente ma examined false (la data vale solo per una fonte esaminata)")
     if st == "VERIFICATO" and not ex:
@@ -570,7 +638,7 @@ def check_meta(o, label, errs, allowed, has_value, *, value_needs_value=True):
         errs.append(f"{label}: dichiarazione di un terzo riferita dall'utente («ci ha detto», «a voce», «al telefono»): DICHIARATO con "
                     "nota sulla provenienza, mai VERIFICATO (serve il documento del terzo, incollato ed esaminato)")
     if st == "VERIFICATO":
-        check_not_index_only([("note", o.get("note")), ("source_ref", o.get("source_ref"))], label, errs)
+        check_not_index_only([("note", o.get("note")), ("source_ref", o.get("source_ref"))], label, errs, identity=identity)
         if message_date_as_source(o.get("source_ref"), df):
             errs.append(f"{label}: data_fonte coincide con la data del messaggio citata in source_ref: data_fonte è la data del documento, "
                         "non quella in cui l'utente lo ha incollato")
@@ -580,7 +648,8 @@ def check_meta(o, label, errs, allowed, has_value, *, value_needs_value=True):
     elif fonti != []:
         errs.append(f"{label}: fonti ammesse solo con CONFLITTO_FONTI (altrimenti elenco vuoto)")
     if st == "DICHIARATO" and o.get("note") is None:
-        errs.append(f"{label}: DICHIARATO richiede una nota che citi il messaggio dell'utente e la sua data")
+        errs.append(f"{label}: DICHIARATO richiede una nota che citi il messaggio dell'utente e la sua data (la data della "
+                    "conversazione: i messaggi non ne hanno una propria)")
     if st in ("DA_CONFERMARE", "NON_VERIFICABILE", "NON_APPLICABILE", "CONFLITTO_FONTI") and o.get("note") is None:
         errs.append(f"{label}: {st} richiede una nota che ne spieghi il motivo")
     if st == "NON_APPLICABILE" and isinstance(o.get("note"), str) and not re.search(r"\b(messagg\w+|dichiar\w+)", o["note"], re.I):
@@ -592,8 +661,9 @@ def check_meta(o, label, errs, allowed, has_value, *, value_needs_value=True):
             errs.append(f"{label}: {st} richiede dato null (il dato non si assegna per inferenza)")
 
 
-def check_fact(o, label, errs, allowed=FACT_STATUSES, *, enum=None, boolean=False):
-    """Fatto con `value` e META. Restituisce True se la struttura è valida."""
+def check_fact(o, label, errs, allowed=FACT_STATUSES, *, enum=None, boolean=False, identity=None):
+    """Fatto con `value` e META. Restituisce True se la struttura è valida. `identity` (default: il fatto è in
+    IDENTITY_FACTS): il dato identifica la misura o il documento, e il titolo letto basta come punto."""
     if not keys_exact(o, FACT_KEYS, label, errs):
         return False
     v = o.get("value")
@@ -606,7 +676,7 @@ def check_fact(o, label, errs, allowed=FACT_STATUSES, *, enum=None, boolean=Fals
                 errs.append(f"{label}: value '{v}' non ammesso (ammessi: {', '.join(sorted(enum))} oppure null)")
         elif is_placeholder(v):
             errs.append(f"{label}: usare null oppure un testo reale (segnaposto o vuoto rifiutato)")
-    check_meta(o, label, errs, allowed, v is not None)
+    check_meta(o, label, errs, allowed, v is not None, identity=(label in IDENTITY_FACTS) if identity is None else identity)
     return True
 
 
@@ -750,7 +820,12 @@ def requestable_ids(doc):
 
 
 # Domanda che chiede il testo di un documento (per una voce DICHIARATO senza riscontro testuale).
-DOC_REQUEST_RE = re.compile(r"\b(incoll\w+|testo|copia|estratto|allegar\w*|documento|documentazione)\b", re.I)
+# Tema 7b della prima prova cieca: anche «fornire», «condividere», «trasmettere», «inviare/mandare il testo (la copia, la
+# ricevuta…)» e «quali documenti (fatture, estratti) documentano…».
+DOC_REQUEST_RE = re.compile(r"\b(incoll\w+|testo|copia|estratt[oi]|allegar\w*|document\w*|fornir\w*|fornisc\w+|"
+                            r"condivider\w*|condivid\w+|trasmetter\w*|"
+                            r"(?:inviar\w*|mandar\w*)\s+(?:\w+\s+){0,2}?(?:testo|copia|pdf|file|ricevut\w+|fattur\w+|"
+                            r"estratt\w+|contratt\w+|att[oi]|comunicazion\w+|document\w*))\b", re.I)
 SECTION = "SEZIONE_VUOTA"  # pseudo-stato interno: sezione o registro vuoto su cui si chiede il dato
 
 

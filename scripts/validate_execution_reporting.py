@@ -116,8 +116,16 @@ def validate(doc, skills=None):
             errs.append(f"{lab}: descrizione reale richiesta (che cosa è la spesa, senza giudizi)")
         if s.get("fase") not in FASI:
             errs.append(f"{lab}: fase '{s.get('fase')}' non ammessa (ammesse: {', '.join(sorted(FASI))})")
-        if s.get("unita") not in UNITA:
+        # Tema 9 della prima prova cieca: il dato essenziale della spesa è l'importo; senza importo la voce è MANCANTE
+        # (anche se l'utente dichiara la spesa o il pagamento) e `unita` è null.
+        if s.get("importo") is None:
+            if s.get("unita") is not None:
+                errs.append(f"{lab}: importo null: unita null (l'unità è quella dell'importo scritto o dichiarato)")
+        elif s.get("unita") not in UNITA:
             errs.append(f"{lab}: unita '{s.get('unita')}' non ammessa (ammesse: {', '.join(sorted(UNITA))})")
+        if s.get("importo") is None and s.get("status") in vc.KNOWN:
+            errs.append(f"{lab}: spesa o pagamento dichiarati senza importo: MANCANTE con importo, numero e unita null e nota "
+                        "che cita le parole dell'utente (il dato essenziale della spesa è l'importo)")
         vc.opt_text(s.get("importo"), f"{lab}: importo", errs)
         common_item(s, lab, errs, by_id, docs, vc.FACT_STATUSES, s.get("importo") is not None, True)
         vc.check_number_as_written(s, lab, errs, text_field="importo")

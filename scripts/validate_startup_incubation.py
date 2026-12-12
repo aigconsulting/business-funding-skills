@@ -75,7 +75,7 @@ def validate(doc, skills=None):
         if p.get("tipo_programma") is not None and p.get("tipo_programma") not in TIPI_PROGRAMMA:
             errs.append(f"{lab}: tipo_programma '{p.get('tipo_programma')}' non ammesso (ammessi: "
                         f"{', '.join(sorted(TIPI_PROGRAMMA))} oppure null)")
-        vc.check_meta(p, lab, errs, vc.FACT_STATUSES - {"MANCANTE"}, p.get("nome") is not None)
+        vc.check_meta(p, lab, errs, vc.FACT_STATUSES - {"MANCANTE"}, p.get("nome") is not None, identity=True)
         vc.check_fonti_ids(p.get("fonti_ids"), by_id, lab, errs, required=False)
         vc.check_documenti_ids(p.get("documenti_ids"), docs, lab, errs)
         vc.check_examined_basis(p, by_id, docs, lab, errs)

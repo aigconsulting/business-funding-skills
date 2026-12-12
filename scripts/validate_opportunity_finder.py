@@ -57,7 +57,7 @@ def validate(doc, skills=None):
         if not vc.keys_exact(m, MISURA_KEYS, lab, errs):
             continue
         vc.opt_text(m.get("misura"), f"{lab}: misura", errs)
-        vc.check_meta(m, lab, errs, vc.FACT_STATUSES, m.get("misura") is not None)
+        vc.check_meta(m, lab, errs, vc.FACT_STATUSES, m.get("misura") is not None, identity=True)
         vc.check_fonti_ids(m.get("fonti_ids"), by_id, lab, errs)
         vc.check_documenti_ids(m.get("documenti_ids"), docs, lab, errs)
         vc.check_examined_basis(m, by_id, docs, lab, errs)

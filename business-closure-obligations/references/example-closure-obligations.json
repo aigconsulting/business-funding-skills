@@ -125,8 +125,8 @@
       "id": "o6",
       "tipo_obbligo": "comunicazione",
       "descrizione": "comunicazione annuale degli occupati per le imprese che hanno indicato un incremento occupazionale",
-      "testo_letto": null,
-      "riferimento_fonte": null,
+      "testo_letto": "Le imprese che hanno indicato nella domanda un incremento occupazionale comunicano ogni anno all'ente il numero degli occupati.",
+      "riferimento_fonte": "punto 4.3 del disciplinare (esempio)",
       "periodo": null,
       "fonti_ids": [
         "f3"
@@ -134,9 +134,9 @@
       "documenti_ids": [],
       "status": "NON_APPLICABILE",
       "note": "l'utente dichiara nel messaggio del 2029-06-25 che nella domanda non ha indicato un incremento occupazionale; la skill non lo deduce",
-      "examined": false,
-      "source_ref": null,
-      "data_fonte": null,
+      "examined": true,
+      "source_ref": "disciplinare degli obblighi incollato dall'utente, approvato il 2027-07-20 (esempio), punto 4.3 del disciplinare (esempio)",
+      "data_fonte": "2027-07-20",
       "fonti": []
     }
   ],

@@ -42,7 +42,7 @@ Le fasi costituiscono un percorso **analitico e documentale**, non un processo e
 - [`business-soft-loans`](business-soft-loans/SKILL.md) — Scheda di un prestito agevolato: spese finanziabili, importi, quota agevolata e quota bancaria, tassi, durata, preammortamento, rimborso, garanzie, costi, gestore, regime e revoca letti solo nell'avviso incollato o dichiarati; nessuna rata, piano di ammortamento, interesse o risparmio calcolato, nessun prestito dato per approvato, nessun giudizio di convenienza.
 - [`business-venture-capital`](business-venture-capital/SKILL.md) — Registro dei contatti con gli investitori (tipo e fase solo come dichiarati o letti) e delle condizioni di term sheet e documentazione del fondo lette o dichiarate, senza interpretarle; interesse dell'investitore mai come impegno, nessuna valutazione d'impresa o diluizione calcolata, nessun contatto con investitori.
 - [`business-startup-incubation`](business-startup-incubation/SKILL.md) — Registro dei programmi di pre-incubazione, incubazione e accelerazione con servizi, contributo in denaro, equity richiesta, costi, durata, requisiti, finestra, selezione, proprietà intellettuale e obblighi letti nel regolamento incollato o dichiarati; nessun giudizio sull'opportunità, nessuna promessa di selezione né candidatura; rinvio a business-venture-capital se il programma chiede equity.
-- [`business-internationalization`](business-internationalization/SKILL.md) — Incentivi e servizi per export e crescita internazionale.
+- [`business-internationalization`](business-internationalization/SKILL.md) — Scheda di una misura per l'internazionalizzazione con i mercati obiettivo solo come dichiarati dall'utente o letti nei suoi documenti e le condizioni (spese, paesi ammessi, importi, quote, tasso, durata, garanzie, regime, obblighi, rendicontazione, revoca) lette nell'avviso incollato o dichiarate; nessun dato di mercato a memoria né giudizio sui mercati, aritmetica solo come tale; rinvii per nome a internationalization-skills ed eu-funding-skills.
 - [`business-investment-readiness`](business-investment-readiness/SKILL.md) — Preparazione agli investitori, metriche, pitch e cap table.
 - [`business-investment-due-diligence`](business-investment-due-diligence/SKILL.md) — Due diligence documentale preliminare dell'investimento.
 
@@ -93,6 +93,7 @@ Schede di lavoro validate (pilota, lotti 1, 2 e 3): ciascuna skill dei lotti pro
 | `business-soft-loans` | `python3 scripts/validate_soft_loans.py business-soft-loans/references/example-soft-loans.json` |
 | `business-venture-capital` | `python3 scripts/validate_venture_capital.py business-venture-capital/references/example-venture-capital.json` |
 | `business-startup-incubation` | `python3 scripts/validate_startup_incubation.py business-startup-incubation/references/example-startup-incubation.json` |
+| `business-internationalization` | `python3 scripts/validate_internationalization.py business-internationalization/references/example-internationalization.json` |
 
 Questi controlli verificano struttura, metadati delle skill e forma delle schede. **Non** attestano conformità giuridica, correttezza delle fonti correnti né qualità delle valutazioni prodotte dal modello.
 

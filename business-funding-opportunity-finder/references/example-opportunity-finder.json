@@ -1,0 +1,129 @@
+{
+  "scheda_version": "1.0",
+  "request_summary": "Registro delle misure indicate dall'utente per l'acquisto di un impianto di verniciatura; avviso, rettifica e pagina della misura incollati; dati inventati.",
+  "outcome": "COMPLETO",
+  "outcome_reason": null,
+  "soggetto": {
+    "value": "Officine Valtorta S.r.l. (esempio inventato)",
+    "status": "DICHIARATO",
+    "note": "dichiarato nel messaggio dell'utente del 2026-12-11",
+    "examined": false,
+    "source_ref": null,
+    "data_fonte": null,
+    "fonti": []
+  },
+  "finalita": {
+    "value": "acquisto di un impianto di verniciatura a basso consumo energetico",
+    "status": "DICHIARATO",
+    "note": "dichiarato nel messaggio dell'utente del 2026-12-11",
+    "examined": false,
+    "source_ref": null,
+    "data_fonte": null,
+    "fonti": []
+  },
+  "territorio": {
+    "value": "stabilimento nella provincia indicata dall'utente (esempio)",
+    "status": "DICHIARATO",
+    "note": "dichiarato nel messaggio dell'utente del 2026-12-11",
+    "examined": false,
+    "source_ref": null,
+    "data_fonte": null,
+    "fonti": []
+  },
+  "misure": [
+    {
+      "id": "m1",
+      "misura": "Avviso Transizione Verde Imprese 2027 (esempio inventato)",
+      "ente": {
+        "value": "Agenzia regionale per lo sviluppo economico (esempio inventato)",
+        "status": "VERIFICATO",
+        "note": "ente letto nell'avviso incollato",
+        "examined": true,
+        "source_ref": "avviso incollato dall'utente, approvato il 2026-11-14 (esempio), sezione 1 sull'ente gestore",
+        "data_fonte": "2026-11-14",
+        "fonti": []
+      },
+      "stato_avviso": {
+        "value": "aperto",
+        "status": "VERIFICATO",
+        "note": "stato letto nella pagina ufficiale incollata, alla data della pagina; la skill non lo aggiorna",
+        "examined": true,
+        "source_ref": "pagina ufficiale della misura incollata dall'utente, aggiornata il 2026-12-09 (esempio), riquadro sullo stato",
+        "data_fonte": "2026-12-09",
+        "fonti": []
+      },
+      "scadenza_letta": {
+        "value": "ore 12:00 del 30 aprile 2027, come scritta nella rettifica (esempio)",
+        "status": "VERIFICATO",
+        "note": "scadenza letta nella rettifica incollata, che sostituisce quella dell'avviso; la skill non la calcola",
+        "examined": true,
+        "source_ref": "rettifica incollata dall'utente, pubblicata il 2026-12-02 (esempio), punto 2",
+        "data_fonte": "2026-12-02",
+        "fonti": []
+      },
+      "fonti_ids": [
+        "f1",
+        "f2",
+        "f3"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "titolo della misura letto nell'avviso incollato",
+      "examined": true,
+      "source_ref": "avviso incollato dall'utente, approvato il 2026-11-14 (esempio), frontespizio e punto 1",
+      "data_fonte": "2026-11-14",
+      "fonti": []
+    }
+  ],
+  "documenti": [],
+  "fonti_da_consultare": [
+    {
+      "id": "f1",
+      "categoria": "avviso_o_bando",
+      "descrizione": "testo dell'avviso Transizione Verde Imprese 2027 (esempio inventato)",
+      "testo_incollato": true,
+      "riferimento_fonte": "punto 1 (oggetto ed ente gestore) (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente; data_fonte è la data di approvazione indicata nel testo; esaminato dalla skill",
+      "examined": true,
+      "source_ref": "avviso incollato dall'utente, approvato il 2026-11-14 (esempio)",
+      "data_fonte": "2026-11-14",
+      "fonti": []
+    },
+    {
+      "id": "f2",
+      "categoria": "allegati_e_rettifiche",
+      "descrizione": "rettifica dell'avviso sulla finestra di presentazione (esempio inventato)",
+      "testo_incollato": true,
+      "riferimento_fonte": "punto 2 della rettifica (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente; data_fonte è la data di pubblicazione indicata nel testo; esaminato dalla skill",
+      "examined": true,
+      "source_ref": "rettifica incollata dall'utente, pubblicata il 2026-12-02 (esempio)",
+      "data_fonte": "2026-12-02",
+      "fonti": []
+    },
+    {
+      "id": "f3",
+      "categoria": "pagina_ufficiale_misura",
+      "descrizione": "pagina della misura sul sito dell'ente gestore (esempio inventato)",
+      "testo_incollato": true,
+      "riferimento_fonte": "riquadro sullo stato della misura (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo della pagina incollato dall'utente; data_fonte è la data di aggiornamento indicata nella pagina; esaminato dalla skill",
+      "examined": true,
+      "source_ref": "pagina ufficiale della misura incollata dall'utente, aggiornata il 2026-12-09 (esempio)",
+      "data_fonte": "2026-12-09",
+      "fonti": []
+    }
+  ],
+  "questions": [],
+  "rinvii": [
+    {
+      "skill": "business-funding-eligibility-checker",
+      "motivo": "i requisiti dell'avviso si mettono in matrice con le prove dell'utente nella skill di verifica preliminare"
+    }
+  ],
+  "not_covered": [],
+  "refused": []
+}

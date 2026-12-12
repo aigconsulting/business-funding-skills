@@ -23,7 +23,7 @@ Le fasi costituiscono un percorso **analitico e documentale**, non un processo e
 ### 13 skill di processo
 
 1. [`business-funding-classifier`](business-funding-classifier/SKILL.md) — Classificazione degli strumenti: grant, prestiti, garanzie, equity, servizi e misure ibride.
-2. [`business-funding-opportunity-finder`](business-funding-opportunity-finder/SKILL.md) — Ricerca di opportunità e verifica dello stato sulle fonti ufficiali.
+2. [`business-funding-opportunity-finder`](business-funding-opportunity-finder/SKILL.md) — Registro delle misure indicate dall'utente o lette in un avviso incollato (ente, misura, stato dell'avviso, scadenza letta), senza misure a memoria né raccomandazioni.
 3. [`business-funding-eligibility-checker`](business-funding-eligibility-checker/SKILL.md) — Verifica preliminare di beneficiari, progetti, spese e condizioni.
 4. [`business-funding-financial-comparator`](business-funding-financial-comparator/SKILL.md) — Confronto economico di cofinanziamento, flussi, debito e diluizione.
 5. [`business-project-designer`](business-project-designer/SKILL.md) — Progettazione dell'intervento: contesto, obiettivi, attività, indicatori e budget.
@@ -76,6 +76,7 @@ Schede di lavoro validate (pilota, lotto 1): ciascuna skill del lotto produce un
 
 | Skill | Validazione dell'esempio |
 | --- | --- |
+| `business-funding-opportunity-finder` | `python3 scripts/validate_opportunity_finder.py business-funding-opportunity-finder/references/example-opportunity-finder.json` |
 
 Questi controlli verificano struttura, metadati delle skill e forma delle schede. **Non** attestano conformità giuridica, correttezza delle fonti correnti né qualità delle valutazioni prodotte dal modello.
 

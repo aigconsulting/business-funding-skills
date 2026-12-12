@@ -142,5 +142,26 @@ class Tema4PuntiDelDocumentoNelleNote(unittest.TestCase):
             self.assertIn("Punti del documento:", tpl, skill)
 
 
+class Tema5FinanziamentoDatoPerApprovato(unittest.TestCase):
+    """Internazionalizzazione: il filtro colpisce le frasi sul caso dell'impresa, non la descrizione neutra dell'avviso."""
+
+    def descr(self, text):
+        m, ex = load("business-internationalization")
+        s = copy.deepcopy(ex)
+        s["condizioni"][0]["descrizione"] = text
+        return [e for e in m.validate(s) if "/descrizione" in e]
+
+    def test_neutral_description_admitted(self):
+        for ok in ("quota del finanziamento concessa a fondo perduto", "il finanziamento è concesso a tasso agevolato",
+                   "prestito garantito dal fondo"):
+            self.assertEqual(self.descr(ok), [], ok)
+
+    def test_case_of_the_company_rejected(self):
+        for bad in ("finanziamento approvato", "il vostro finanziamento è stato concesso", "vi è stato concesso il finanziamento",
+                    "il finanziamento è già concesso", "finanziamento già concesso", "il finanziamento sarà concesso",
+                    "avete ottenuto il finanziamento"):
+            self.assertTrue(self.descr(bad), bad)
+
+
 if __name__ == "__main__":
     unittest.main()

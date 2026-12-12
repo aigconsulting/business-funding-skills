@@ -39,7 +39,7 @@ Punti del documento: articolo, comma, paragrafo o allegato del testo incollato s
 ## `spese[]`
 `id`, `descrizione`, `fase`, `importo`, `numero`, `unita`, `testo_letto`, `riferimento_fonte`, `fonti_ids`, `documenti_ids`, più i campi di stato e fonte.
 - `fase` (etichette di lavoro): `preventivata`, `ordinata`, `fatturata`, `pagata`, `rendicontata_dall_impresa`, `riconosciuta_dall_ente` (solo VERIFICATO e letta in un documento `comunicazione_ente` fornito). Una spesa in fasi diverse sta su voci distinte.
-- `importo`: come scritto o dichiarato; `numero`: il numero che compare nell'importo (o `null`); `unita`: `euro`, `altro`. In una voce letta i numeri dell'importo compaiono in `testo_letto`.
+- `importo`: come scritto o dichiarato; `numero`: il numero che compare nell'importo (o `null`); `unita`: `euro`, `altro`, `null` se l'importo è `null`. Spesa o pagamento dichiarati senza importo: MANCANTE (`importo`, `numero`, `unita` null), nota che cita le parole dell'utente: il dato essenziale della spesa è l'importo. In una voce letta i numeri dell'importo compaiono in `testo_letto`.
 - Stati: VERIFICATO, DICHIARATO, MANCANTE, DA_CONFERMARE, NON_VERIFICABILE, CONFLITTO_FONTI.
 
 ## `aritmetica[]`

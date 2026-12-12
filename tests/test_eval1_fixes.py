@@ -263,5 +263,26 @@ class Tema8NonApplicabileLetta(unittest.TestCase):
         self.assertTrue(o["examined"] and o["testo_letto"] and o["riferimento_fonte"])
 
 
+class Tema9SpesaSenzaImporto(unittest.TestCase):
+    """Esecuzione: spesa dichiarata senza importo MANCANTE; unita null se l'importo è null."""
+
+    def spesa(self, **kw):
+        m, ex = load("business-execution-reporting")
+        s = copy.deepcopy(ex)
+        sp = s["spese"][0]
+        sp.update(importo=None, numero=None, testo_letto=None, riferimento_fonte=None, fonti_ids=[], documenti_ids=[],
+                  examined=False, source_ref=None, data_fonte=None, **kw)
+        return [e for e in m.validate(s) if e.startswith("spesa 1")]
+
+    def test_missing_amount_is_missing(self):
+        self.assertEqual(self.spesa(status="MANCANTE", unita=None,
+                                    note="l'utente scrive «L'abbiamo pagata il 20 febbraio», importo non indicato"), [])
+
+    def test_declared_without_amount_or_unit_without_amount_rejected(self):
+        e = self.spesa(status="DICHIARATO", unita=None, note="l'utente scrive «L'abbiamo pagata», messaggio del 2026-12-12")
+        self.assertTrue(any("dato essenziale della spesa è l'importo" in x for x in e), e)
+        self.assertTrue(self.spesa(status="MANCANTE", unita="euro", note="importo non indicato nel messaggio dell'utente"))
+
+
 if __name__ == "__main__":
     unittest.main()

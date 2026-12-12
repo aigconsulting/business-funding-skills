@@ -187,5 +187,45 @@ class Tema6DurateNelleCitazioniDellUtente(unittest.TestCase):
         self.assertEqual([e for e in m.validate(s) if "termine" in e], [])
 
 
+class Tema7Domande(unittest.TestCase):
+    """(a) verbi di perimetro con «deve»; (b) domande che chiedono il documento di una voce DICHIARATO."""
+
+    NEGATIVE_EXAMPLES = {"È un contributo?"}  # esempio di domanda chiusa rifiutata, scritto come tale nella SKILL
+
+    def test_scope_verbs(self):
+        q = lambda t: vc.check_forbidden({"questions": [{"id": "q1", "text": t, "resolves": "x"}]})
+        for ok in ("Per quale raccolta deve preparare l'elenco la scheda?", "Quali voci deve elencare la scheda?",
+                   "Quale domanda deve seguire il registro?"):
+            self.assertEqual(q(ok), [], ok)
+        for bad in ("La domanda deve essere presentata entro marzo?", "Quale importo deve preparare l'impresa?"):
+            self.assertTrue(q(bad), bad)
+
+    def test_every_question_example_in_the_skills_passes(self):
+        for skill in SKILLS:
+            m, ex = load(skill)
+            for text in re.findall(r"«([A-ZÈ][^«»]*\?)»", (ROOT / skill / "SKILL.md").read_text(encoding="utf-8")):
+                if text in self.NEGATIVE_EXAMPLES:
+                    continue
+                s = copy.deepcopy(ex)
+                s["questions"] = [{"id": "q1", "text": text, "resolves": "x"}]
+                self.assertEqual([e for e in m.validate(s) if "formula" in e and "/questions" in e], [], f"{skill}: {text}")
+
+    def ask(self, text, status="DICHIARATO", closed=()):
+        e = []
+        vc.check_questions([{"id": "q1", "text": text, "resolves": "e1"}], {"e1": status}, [], e, doc={}, closed=closed)
+        return e
+
+    def test_document_request_on_declared_item(self):
+        for ok in ("Può fornire la ricevuta di presentazione?", "Quali fatture ed estratti conto documentano la spesa indicata?",
+                   "Può condividere il testo della comunicazione dell'ente?", "Può trasmettere la copia dell'atto?",
+                   "Può inviare il testo della comunicazione?", "Può allegare la ricevuta?"):
+            self.assertEqual(self.ask(ok), [], ok)
+
+    def test_no_question_on_closed_item_or_without_document(self):
+        self.assertTrue(self.ask("Quando è stata presentata la domanda?"))
+        self.assertTrue(self.ask("Può fornire la ricevuta di presentazione?", status="VERIFICATO"))
+        self.assertTrue(self.ask("Può fornire la ricevuta di presentazione?", closed={"e1"}))
+
+
 if __name__ == "__main__":
     unittest.main()

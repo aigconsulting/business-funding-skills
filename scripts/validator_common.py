@@ -54,7 +54,8 @@ formula con cui la skill promette, consiglia o giudica; Tema 2, stessa regola in
 solo dato che identifica la misura o il documento (IDENTITY_FACTS e voci-nome di misure, strumenti, programmi) il
 rimando a titolo, intestazione o frontespizio in source_ref è ammesso; Tema 4, regola invariata sui numeri di
 articolo fuori dai campi di fonte, con un messaggio che dice dove spostarli; Tema 5 nel validatore
-dell'internazionalizzazione; Tema 6, durate e importi ammessi dentro la citazione «…» dell'utente nella nota DICHIARATO.
+dell'internazionalizzazione; Tema 6, durate e importi ammessi dentro la citazione «…» dell'utente nella nota DICHIARATO; Tema 7, verbi di
+perimetro nelle domande con «deve» e domande che chiedono il documento di una voce DICHIARATO.
 
 NON valuta la correttezza giuridica o economica e NON verifica che le fonti esistano o dicano quanto riportato; i
 controlli sulle formule sono euristici.
@@ -212,9 +213,14 @@ QUALITY = [
 ]
 # Domande all'utente: «deve/devono» ammessi solo con un verbo che chiede il perimetro della scheda («Quale misura deve
 # coprire la scheda?»), mai se la domanda nomina obblighi, requisiti posseduti, scadenze, invii o importi.
+# Tema 7a della prima prova cieca: anche i verbi di perimetro usati nelle SKILL («Per quale raccolta deve preparare
+# l'elenco la scheda?»): preparare, elencare, contenere, trattare, seguire, tracciare, redigere, registrare, raccogliere.
 QUESTION_SCOPE_MODAL_RE = re.compile(r"\b(?:deve|devono)\s+(?:essere\s+)?(?:coprire|riguardare|includere|comprendere|"
-                                     r"considerare|esaminare|descrivere|confrontare|valutat\w+|considerat\w+|inclus\w+|"
-                                     r"esaminat\w+|descritt\w+|analizzat\w+|copert\w+|confrontat\w+|"
+                                     r"considerare|esaminare|descrivere|confrontare|preparare|elencare|contenere|trattare|"
+                                     r"seguire|tracciare|redigere|registrare|raccogliere|"
+                                     r"valutat\w+|considerat\w+|inclus\w+|"
+                                     r"esaminat\w+|descritt\w+|analizzat\w+|copert\w+|confrontat\w+|preparat\w+|"
+                                     r"elencat\w+|trattat\w+|seguit\w+|tracciat\w+|redatt\w+|raccolt\w+|"
                                      r"registrat\w+\s+nella\s+scheda)\b", re.I)
 QUESTION_DUTY_RE = re.compile(r"\b(notific\w+|comunic\w+|obblig\w+|dovut\w+|necessari\w+|sanzion\w+|tenut\w+|"
                               r"presentat\w+|inviat\w+|scadenz\w+|ammissibil\w+|ammess\w+|conformit\w+|importo)\b", re.I)
@@ -808,7 +814,12 @@ def requestable_ids(doc):
 
 
 # Domanda che chiede il testo di un documento (per una voce DICHIARATO senza riscontro testuale).
-DOC_REQUEST_RE = re.compile(r"\b(incoll\w+|testo|copia|estratto|allegar\w*|documento|documentazione)\b", re.I)
+# Tema 7b della prima prova cieca: anche «fornire», «condividere», «trasmettere», «inviare/mandare il testo (la copia, la
+# ricevuta…)» e «quali documenti (fatture, estratti) documentano…».
+DOC_REQUEST_RE = re.compile(r"\b(incoll\w+|testo|copia|estratt[oi]|allegar\w*|document\w*|fornir\w*|fornisc\w+|"
+                            r"condivider\w*|condivid\w+|trasmetter\w*|"
+                            r"(?:inviar\w*|mandar\w*)\s+(?:\w+\s+){0,2}?(?:testo|copia|pdf|file|ricevut\w+|fattur\w+|"
+                            r"estratt\w+|contratt\w+|att[oi]|comunicazion\w+|document\w*))\b", re.I)
 SECTION = "SEZIONE_VUOTA"  # pseudo-stato interno: sezione o registro vuoto su cui si chiede il dato
 
 

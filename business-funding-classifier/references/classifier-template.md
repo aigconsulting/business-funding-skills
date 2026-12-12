@@ -1,0 +1,54 @@
+# Modello di scheda di lavoro: tipologia dello strumento
+
+La scheda è un file JSON validato con `python3 scripts/validate_classifier.py scheda.json` (dalla radice del repo). Tutte le chiavi sono obbligatorie; ciò che l'utente non fornisce è `null` (mai «non indicato», «n.d.», «TBD», «da definire», «ignoto», «unknown», «-»): il rifiuto dei segnaposto vale per il valore intero del campo. Nessun dato personale. La scheda non decide la tipologia e non qualifica il regime di aiuto.
+
+## Livello superiore
+
+| Campo | Contenuto |
+| --- | --- |
+| `scheda_version` | `"1.0"` |
+| `request_summary` | Sintesi o citazione della richiesta (qui si può citare la domanda dell'utente così com'è) |
+| `outcome`, `outcome_reason` | `COMPLETO`, `PARZIALE`, `BLOCCATO_DA_DATI`, `BLOCCATO_DA_FONTI`; motivo (almeno 15 caratteri) se non COMPLETO, altrimenti `null` |
+| `misura`, `ente_erogatore` | Fatti essenziali (testo o `null`); vedi «che cosa basta» nella SKILL |
+| `regime_indicato` | Fatto: il regime come dichiarato o letto, oppure `null` |
+| `componenti` | Elenco, vedi sotto |
+| `documenti`, `fonti_da_consultare`, `questions` | Elenchi, vedi sotto |
+| `rinvii`, `not_covered`, `refused` | Elenchi (anche vuoti) |
+
+## Fatto
+`value`, `status`, `note`, `examined`, `source_ref`, `data_fonte`, `fonti`. Stati: VERIFICATO, DICHIARATO, MANCANTE, DA_CONFERMARE, NON_VERIFICABILE, CONFLITTO_FONTI (per `regime_indicato` anche NON_APPLICABILE, con nota che cita il messaggio).
+- DICHIARATO: `examined` false, `data_fonte` null, nota che cita il messaggio e la data. Mai VERIFICATO da una dichiarazione in chat; un fatto riferito come detto da un terzo è DICHIARATO con nota sulla provenienza.
+- VERIFICATO: `examined` true, `source_ref`, `data_fonte` completa (data del documento, non del messaggio).
+- Documento esaminato senza data: `data_fonte` null, al massimo DA_CONFERMARE (o NON_VERIFICABILE) con nota.
+- MANCANTE: `value` null. DA_CONFERMARE, NON_VERIFICABILE, NON_APPLICABILE: `value` null e nota.
+- CONFLITTO_FONTI: `value` null, nota, `fonti` con almeno due voci `{source_ref, examined: true, data_fonte, riportato}` distinte; `data_fonte` della voce null. `fonti` è `[]` negli altri stati.
+
+## `componenti[]`
+`id`, `tipologia`, `descrizione`, `testo_letto`, `fonti_ids`, `documenti_ids`, più i campi di stato e fonte. Stati: VERIFICATO, DICHIARATO, MANCANTE, DA_CONFERMARE, NON_VERIFICABILE, CONFLITTO_FONTI.
+- `tipologia` (etichette di lavoro): `contributo`, `prestito_agevolato`, `garanzia`, `equity`, `credito_d_imposta`, `accompagnamento`, `altro`, oppure `null`. Valorizzata solo con DICHIARATO (nota che cita il messaggio) o VERIFICATO (letta in un testo esaminato e datato); `null` negli altri stati. `altro` richiede `descrizione`.
+- `descrizione`: le parole dell'utente o del testo (che cosa riceve l'impresa, che cosa restituisce), oppure `null`. Una finalità (internazionalizzazione, avvio d'impresa) si scrive qui, non come tipologia.
+- `testo_letto`: le parole del testo incollato da cui si legge la tipologia; solo con `examined` true.
+- `fonti_ids`: almeno un id di `fonti_da_consultare`. `documenti_ids`: id di `documenti` (anche vuoto). Un componente esaminato poggia su una fonte esaminata o un documento fornito.
+- La scheda operativa (esito non BLOCCATO_*) ha almeno un componente; la scheda bloccata solo componenti dichiarati o letti.
+
+## `documenti[]`
+`id`, `categoria` (`term_sheet_o_offerta`, `comunicazione_ente`, `scheda_informativa_di_terzi`, `altro`), `descrizione` (del documento, non il contenuto), `fornito`, più i campi di stato e fonte. Stati: VERIFICATO, DICHIARATO, MANCANTE, DA_CONFERMARE, NON_VERIFICABILE.
+- Citato e non fornito: `fornito` false, `examined` false, di solito DICHIARATO, mai VERIFICATO.
+- Fornito: `examined` true; VERIFICATO con data completa, altrimenti DA_CONFERMARE o NON_VERIFICABILE con nota.
+
+## `fonti_da_consultare[]`
+Categorie: `avviso_o_bando`, `pagina_ufficiale_misura`. Campi: `id`, `categoria`, `descrizione` (senza contenuti a memoria), `testo_incollato`, `riferimento_fonte`, più i campi di stato e fonte. Stati: PROPOSTA, VERIFICATO, DA_CONFERMARE, NON_VERIFICABILE, CONFLITTO_FONTI, NON_APPLICABILE. Tutte le categorie si elencano, anche nella scheda bloccata (PROPOSTA se il testo non è incollato).
+- Testo non incollato (anche se scaricato o consultato dall'utente o dall'agente): `testo_incollato` false, `examined` false, PROPOSTA (o NON_APPLICABILE con nota che cita il messaggio), `riferimento_fonte` null.
+- Testo incollato: `testo_incollato` true, `examined` true, `source_ref`, `data_fonte`; VERIFICATO con `riferimento_fonte`; senza data DA_CONFERMARE con nota; due versioni che divergono: CONFLITTO_FONTI; `data_fonte`: la data indicata nel testo, altrimenti la data di consultazione dichiarata dall'utente con nota «data di consultazione».
+
+## Domande, rinvii, rifiuti
+- `questions[]`: `id`, `text` (un solo punto interrogativo), `resolves`. Al massimo 3; almeno min(3, essenziali aperti); prima le domande sugli essenziali aperti in ordine `misura`, `ente_erogatore`. `resolves`: nome di un fatto o id di una voce aperta; id di un documento citato e non fornito; id di una fonte PROPOSTA; id di un componente DICHIARATO solo se la domanda ne chiede il testo. Mai un id inesistente né una voce chiusa.
+- `rinvii[]`: `skill` (un'altra skill del repo, oppure `eu-funding-skills`), `motivo` (solo testo). `not_covered[]`: `topic`, `reason`. `refused[]`: `request`, `reason` (può nominare il tema rifiutato, mai un valore).
+
+## Esito
+BLOCCATO_DA_DATI con `misura` o `ente_erogatore` MANCANTE o DA_CONFERMARE; BLOCCATO_DA_FONTI con uno di essi in CONFLITTO_FONTI o NON_VERIFICABILE; in entrambi almeno una domanda. Altrimenti PARZIALE se resta un elemento aperto, COMPLETO se nessuno. COMPLETO non è una classificazione della skill.
+
+## Cosa la scheda non contiene
+Nessuna tipologia dedotta dal nome o scritta a memoria, nessuna qualificazione del regime di aiuto, nessun giudizio di convenienza, importo, intensità o tasso a memoria, nessuna garanzia, nessun dato personale. Il validatore rifiuta campi come `classificazione_finale`, `qualificazione`, `regime_applicabile` e, in modo euristico, le formule.
+
+Esempio completo con valori inventati: [`example-classifier.json`](example-classifier.json).

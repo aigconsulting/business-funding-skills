@@ -18,6 +18,8 @@ jobs:
         run: python3 scripts/validate_opportunity_finder.py business-funding-opportunity-finder/references/example-opportunity-finder.json
       - name: Validazione della scheda di esempio di business-funding-eligibility-checker
         run: python3 scripts/validate_eligibility_checker.py business-funding-eligibility-checker/references/example-eligibility-checker.json
+      - name: Validazione della scheda di esempio di business-funding-classifier
+        run: python3 scripts/validate_classifier.py business-funding-classifier/references/example-classifier.json
       - name: Vocabolario di stati (skills-core, commit fissato)
         uses: actions/checkout@v4
         with:

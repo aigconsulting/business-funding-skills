@@ -22,7 +22,7 @@ Le fasi costituiscono un percorso **analitico e documentale**, non un processo e
 
 ### 13 skill di processo
 
-1. [`business-funding-classifier`](business-funding-classifier/SKILL.md) — Classificazione degli strumenti: grant, prestiti, garanzie, equity, servizi e misure ibride.
+1. [`business-funding-classifier`](business-funding-classifier/SKILL.md) — Tipologia dello strumento (contributo, prestito agevolato, garanzia, equity, credito d'imposta, accompagnamento, altro) e componenti delle misure ibride, solo come dichiarata o letta; nessun regime di aiuto qualificato dalla skill.
 2. [`business-funding-opportunity-finder`](business-funding-opportunity-finder/SKILL.md) — Registro delle misure indicate dall'utente o lette in un avviso incollato (ente, misura, stato dell'avviso, scadenza letta), senza misure a memoria né raccomandazioni.
 3. [`business-funding-eligibility-checker`](business-funding-eligibility-checker/SKILL.md) — Matrice requisito | prova | documento/sezione | stato, con i requisiti letti solo nell'avviso incollato; esito di lavoro, non giudizio di ammissibilità.
 4. [`business-funding-financial-comparator`](business-funding-financial-comparator/SKILL.md) — Confronto economico di cofinanziamento, flussi, debito e diluizione.
@@ -76,6 +76,7 @@ Schede di lavoro validate (pilota, lotto 1): ciascuna skill del lotto produce un
 
 | Skill | Validazione dell'esempio |
 | --- | --- |
+| `business-funding-classifier` | `python3 scripts/validate_classifier.py business-funding-classifier/references/example-classifier.json` |
 | `business-funding-opportunity-finder` | `python3 scripts/validate_opportunity_finder.py business-funding-opportunity-finder/references/example-opportunity-finder.json` |
 | `business-funding-eligibility-checker` | `python3 scripts/validate_eligibility_checker.py business-funding-eligibility-checker/references/example-eligibility-checker.json` |
 

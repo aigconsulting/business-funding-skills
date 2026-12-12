@@ -182,7 +182,8 @@ class PerSkill(unittest.TestCase):
         for skill, m, ex in self.each():
             with self.subTest(skill=skill):
                 s = copy.deepcopy(ex)
-                f = s["fonti_da_consultare"][-1]
+                f = dict(s["fonti_da_consultare"][0], id="fx", descrizione="altra versione scaricata dall'utente")
+                s["fonti_da_consultare"].append(f)
                 f.update(status="PROPOSTA", examined=False, testo_incollato=False, source_ref=None, data_fonte=None,
                          riferimento_fonte=None, note="l'utente dice nel messaggio di aver scaricato il testo, senza incollarlo")
                 self.assertTrue(any("COMPLETO incompatibile" in x for x in m.validate(s)))

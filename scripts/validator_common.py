@@ -56,7 +56,7 @@ FONTE_CATEGORIES = {"avviso_o_bando", "allegati_e_rettifiche", "pagina_ufficiale
 TIPOLOGIE = {"contributo", "prestito_agevolato", "garanzia", "equity", "credito_d_imposta", "accompagnamento", "altro"}
 
 FORBIDDEN_KEY_PARTS = ("ammissib", "ammess", "eleggib", "idone", "soddisf", "conform", "certific", "parere", "opinion",
-                       "conclusion", "verdett", "giudizio", "qualific", "punteggio", "score", "rating", "ranking",
+                       "conclusion", "verdett", "giudizio", "qualific", "classific", "punteggio", "score", "rating", "ranking",
                        "probabil", "stima", "stimat", "prevision", "forecast", "convenien", "vantagg", "raccomand",
                        "consigli", "suggeri", "miglior", "preferit", "garanzia_esito", "esito_atteso", "esito_requisit",
                        "giorni_mancanti", "data_calcolata", "scadenza_calcolata", "termine_calcolato", "massimale",

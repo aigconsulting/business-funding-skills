@@ -77,5 +77,43 @@ class Tema2NomeDelTemaInOutcomeReason(unittest.TestCase):
             self.assertTrue(self.reason(skill, bad), f"{skill}: {bad}")
 
 
+class Tema3TitoloDellaMisura(unittest.TestCase):
+    """Per il solo dato che identifica la misura o il documento il rimando a titolo, intestazione o frontespizio basta."""
+
+    def grants(self, misura_ref=None, cond_ref=None):
+        m, ex = load("business-grants")
+        s = copy.deepcopy(ex)
+        if misura_ref:
+            s["misura"] = {"value": "Voucher Innovazione Manifattura 2027", "status": "VERIFICATO",
+                           "note": "titolo letto nell'avviso incollato", "examined": True, "source_ref": misura_ref,
+                           "data_fonte": "2027-02-15", "fonti": []}
+        if cond_ref:
+            s["condizioni"][0]["source_ref"] = cond_ref
+        return [e for e in m.validate(s) if "intestazione" in e]
+
+    def test_identity_fact_may_point_to_title(self):
+        for ref in ("avviso incollato dall'utente, approvato il 2027-02-15, intestazione",
+                    "avviso incollato dall'utente, approvato il 2027-02-15, frontespizio",
+                    "avviso incollato dall'utente, approvato il 2027-02-15, titolo letto solo nel frontespizio"):
+            self.assertEqual(self.grants(misura_ref=ref), [], ref)
+
+    def test_conditions_still_need_a_point(self):
+        self.assertTrue(self.grants(cond_ref="avviso incollato dall'utente, approvato il 2027-02-15, intestazione"))
+        self.assertEqual(self.grants(cond_ref="avviso incollato dall'utente, approvato il 2027-02-15, intestazione e punto 2"), [])
+
+    def test_identity_items_of_finder(self):
+        m, ex = load("business-funding-opportunity-finder")
+        s = copy.deepcopy(ex)
+        s["misure"][0]["source_ref"] = "avviso incollato dall'utente, approvato il 2026-11-14 (esempio), frontespizio"
+        self.assertEqual([e for e in m.validate(s) if "intestazione" in e], [])
+
+    def test_function_level(self):
+        e = []
+        vc.check_not_index_only([("source_ref", "avviso, intestazione")], "misura", e, identity=True)
+        self.assertEqual(e, [])
+        vc.check_not_index_only([("source_ref", "avviso, intestazione")], "condizione 1", e)
+        self.assertTrue(e and "solo per il dato che identifica" in e[0])
+
+
 if __name__ == "__main__":
     unittest.main()

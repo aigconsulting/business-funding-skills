@@ -50,7 +50,9 @@ in una scheda bloccata; rinvio obbligatorio per nome (`check_rinvio_required`).
 
 Correzioni dopo la prima prova cieca (2026-12-12), una per tema: Tema 1, nei motivi e nei temi di `refused` e
 `not_covered` il NOME del tema rifiutato è ammesso anche in elenco (strip_topic_names), mai un valore (TOPIC_VALUE) né una
-formula con cui la skill promette, consiglia o giudica; Tema 2, stessa regola in `outcome_reason`.
+formula con cui la skill promette, consiglia o giudica; Tema 2, stessa regola in `outcome_reason`; Tema 3, per il
+solo dato che identifica la misura o il documento (IDENTITY_FACTS e voci-nome di misure, strumenti, programmi) il
+rimando a titolo, intestazione o frontespizio in source_ref è ammesso.
 
 NON valuta la correttezza giuridica o economica e NON verifica che le fonti esistano o dicano quanto riportato; i
 controlli sulle formule sono euristici.
@@ -554,7 +556,16 @@ def check_fonti_conflitto(fonti, label, errs):
         errs.append(f"{label}: CONFLITTO_FONTI richiede almeno due fonti documentali distinte")
 
 
-def check_not_index_only(texts, label, errs):
+# Dati che IDENTIFICANO la misura o il documento (titolo letto): per questi il rimando a titolo, intestazione o frontespizio
+# è ammesso in source_ref (Tema 3 della prima prova cieca); per condizioni e contenuti serve un punto del testo.
+IDENTITY_FACTS = {"misura", "atto", "operazione"}
+
+
+def check_not_index_only(texts, label, errs, *, identity=False):
+    """Intestazione, indice o sommario non bastano per VERIFICATO sul CONTENUTO di un documento. `identity`: il dato è il
+    titolo che identifica la misura o il documento, che si legge proprio lì (nessun controllo)."""
+    if identity:
+        return
     for field, t in texts:
         if not isinstance(t, str):
             continue
@@ -562,10 +573,12 @@ def check_not_index_only(texts, label, errs):
             errs.append(f"{label}: {field} dichiara solo intestazione, indice o sommario: non basta per VERIFICATO sul contenuto "
                         "(usare DA_CONFERMARE con nota)")
         elif field == "source_ref" and INDEX_REF_RE.search(t) and not TEXT_POINT_RE.search(t):
-            errs.append(f"{label}: source_ref rimanda a intestazione, indice o sommario senza un punto preciso del testo letto")
+            errs.append(f"{label}: source_ref rimanda a intestazione, indice o sommario senza un punto preciso del testo letto "
+                        "(il rimando a titolo, intestazione o frontespizio vale solo per il dato che identifica la misura o il "
+                        "documento; per condizioni e contenuti indicare il punto)")
 
 
-def check_meta(o, label, errs, allowed, has_value, *, value_needs_value=True):
+def check_meta(o, label, errs, allowed, has_value, *, value_needs_value=True, identity=False):
     """Regole comuni stato/evidenza su un oggetto con le chiavi META."""
     st = o.get("status")
     if st not in STATUSES:
@@ -608,7 +621,7 @@ def check_meta(o, label, errs, allowed, has_value, *, value_needs_value=True):
         errs.append(f"{label}: dichiarazione di un terzo riferita dall'utente («ci ha detto», «a voce», «al telefono»): DICHIARATO con "
                     "nota sulla provenienza, mai VERIFICATO (serve il documento del terzo, incollato ed esaminato)")
     if st == "VERIFICATO":
-        check_not_index_only([("note", o.get("note")), ("source_ref", o.get("source_ref"))], label, errs)
+        check_not_index_only([("note", o.get("note")), ("source_ref", o.get("source_ref"))], label, errs, identity=identity)
         if message_date_as_source(o.get("source_ref"), df):
             errs.append(f"{label}: data_fonte coincide con la data del messaggio citata in source_ref: data_fonte è la data del documento, "
                         "non quella in cui l'utente lo ha incollato")
@@ -630,8 +643,9 @@ def check_meta(o, label, errs, allowed, has_value, *, value_needs_value=True):
             errs.append(f"{label}: {st} richiede dato null (il dato non si assegna per inferenza)")
 
 
-def check_fact(o, label, errs, allowed=FACT_STATUSES, *, enum=None, boolean=False):
-    """Fatto con `value` e META. Restituisce True se la struttura è valida."""
+def check_fact(o, label, errs, allowed=FACT_STATUSES, *, enum=None, boolean=False, identity=None):
+    """Fatto con `value` e META. Restituisce True se la struttura è valida. `identity` (default: il fatto è in
+    IDENTITY_FACTS): il dato identifica la misura o il documento, e il titolo letto basta come punto."""
     if not keys_exact(o, FACT_KEYS, label, errs):
         return False
     v = o.get("value")
@@ -644,7 +658,7 @@ def check_fact(o, label, errs, allowed=FACT_STATUSES, *, enum=None, boolean=Fals
                 errs.append(f"{label}: value '{v}' non ammesso (ammessi: {', '.join(sorted(enum))} oppure null)")
         elif is_placeholder(v):
             errs.append(f"{label}: usare null oppure un testo reale (segnaposto o vuoto rifiutato)")
-    check_meta(o, label, errs, allowed, v is not None)
+    check_meta(o, label, errs, allowed, v is not None, identity=(label in IDENTITY_FACTS) if identity is None else identity)
     return True
 
 

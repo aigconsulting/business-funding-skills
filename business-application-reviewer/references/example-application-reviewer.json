@@ -1,0 +1,174 @@
+{
+  "scheda_version": "1.0",
+  "request_summary": "Riscontro della bozza versione 2 della domanda sull'avviso Transizione Verde Imprese 2027 rispetto alle sezioni e agli allegati letti nell'avviso e nell'allegato A incollati; dati inventati.",
+  "outcome": "COMPLETO",
+  "outcome_reason": null,
+  "misura": {
+    "value": "Avviso Transizione Verde Imprese 2027 (esempio inventato)",
+    "status": "DICHIARATO",
+    "note": "dichiarato nel messaggio dell'utente del 2026-12-11",
+    "examined": false,
+    "source_ref": null,
+    "data_fonte": null,
+    "fonti": []
+  },
+  "bozza": {
+    "value": "bozza versione 2 della domanda di Officine Valtorta S.r.l. (esempio inventato)",
+    "status": "DICHIARATO",
+    "note": "dichiarato nel messaggio dell'utente del 2026-12-11",
+    "examined": false,
+    "source_ref": null,
+    "data_fonte": null,
+    "fonti": []
+  },
+  "riscontri": [
+    {
+      "id": "r1",
+      "elemento": "descrizione del progetto secondo lo schema dell'allegato A",
+      "tipo_elemento": "sezione_richiesta",
+      "testo_letto": "La domanda comprende la descrizione del progetto redatta secondo lo schema dell'allegato A.",
+      "fonte_id": "f1",
+      "riferimento_fonte": "punto 6.1 dell'avviso (esempio)",
+      "riscontro": "presente",
+      "punto_bozza": "quadro B.1 della bozza",
+      "documenti_ids": [
+        "d1"
+      ],
+      "status": "VERIFICATO",
+      "note": "sezione trovata nella bozza incollata; la skill non ne valuta il contenuto",
+      "examined": true,
+      "source_ref": "bozza della domanda incollata dall'utente, versione 2 datata 2026-12-10 (esempio), quadro B.1 della bozza",
+      "data_fonte": "2026-12-10",
+      "fonti": []
+    },
+    {
+      "id": "r2",
+      "elemento": "indicatori di risultato con valore di partenza e valore atteso",
+      "tipo_elemento": "contenuto_richiesto",
+      "testo_letto": "La descrizione del progetto indica gli indicatori di risultato con il valore di partenza e il valore atteso.",
+      "fonte_id": "f2",
+      "riferimento_fonte": "allegato A, quadro B.3 (esempio)",
+      "riscontro": "assente",
+      "punto_bozza": null,
+      "documenti_ids": [
+        "d1"
+      ],
+      "status": "VERIFICATO",
+      "note": "nessun quadro B.3 né indicatori nel testo integrale della bozza incollata; la skill non ne scrive il contenuto",
+      "examined": true,
+      "source_ref": "bozza della domanda incollata dall'utente, versione 2 datata 2026-12-10 (esempio), testo integrale",
+      "data_fonte": "2026-12-10",
+      "fonti": []
+    },
+    {
+      "id": "r3",
+      "elemento": "preventivi dei fornitori per le spese previste",
+      "tipo_elemento": "allegato",
+      "testo_letto": "Alla domanda sono allegati i preventivi dei fornitori relativi alle spese previste.",
+      "fonte_id": "f1",
+      "riferimento_fonte": "punto 6.2 dell'avviso (esempio)",
+      "riscontro": "presente",
+      "punto_bozza": "elenco degli allegati della bozza, voce 1",
+      "documenti_ids": [
+        "d1"
+      ],
+      "status": "VERIFICATO",
+      "note": "allegato elencato nella bozza incollata; il preventivo stesso non è stato riscontrato",
+      "examined": true,
+      "source_ref": "bozza della domanda incollata dall'utente, versione 2 datata 2026-12-10 (esempio), elenco degli allegati della bozza, voce 1",
+      "data_fonte": "2026-12-10",
+      "fonti": []
+    },
+    {
+      "id": "r4",
+      "elemento": "dichiarazione sugli aiuti ricevuti sul modello dell'allegato C",
+      "tipo_elemento": "dichiarazione",
+      "testo_letto": "Il richiedente allega la dichiarazione sugli aiuti ricevuti secondo il modello dell'allegato C.",
+      "fonte_id": "f1",
+      "riferimento_fonte": "punto 6.4 dell'avviso (esempio)",
+      "riscontro": "presente",
+      "punto_bozza": "quadro D della bozza",
+      "documenti_ids": [
+        "d1"
+      ],
+      "status": "VERIFICATO",
+      "note": "dichiarazione compilata sul modello nella bozza incollata; la skill non ne verifica i dati",
+      "examined": true,
+      "source_ref": "bozza della domanda incollata dall'utente, versione 2 datata 2026-12-10 (esempio), quadro D della bozza",
+      "data_fonte": "2026-12-10",
+      "fonti": []
+    },
+    {
+      "id": "r5",
+      "elemento": "dichiarazione di impegno alla costituzione per le imprese non ancora costituite",
+      "tipo_elemento": "dichiarazione",
+      "testo_letto": "Le imprese non ancora costituite allegano la dichiarazione di impegno alla costituzione.",
+      "fonte_id": "f1",
+      "riferimento_fonte": "punto 6.6 dell'avviso (esempio)",
+      "riscontro": null,
+      "punto_bozza": null,
+      "documenti_ids": [],
+      "status": "NON_APPLICABILE",
+      "note": "l'utente dichiara nel messaggio del 2026-12-11 che l'impresa è già costituita; la skill non lo deduce",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    }
+  ],
+  "documenti": [
+    {
+      "id": "d1",
+      "categoria": "bozza_o_domanda",
+      "descrizione": "bozza versione 2 della domanda",
+      "fornito": true,
+      "status": "VERIFICATO",
+      "note": "testo integrale incollato dall'utente",
+      "examined": true,
+      "source_ref": "bozza della domanda incollata dall'utente, versione 2 datata 2026-12-10 (esempio)",
+      "data_fonte": "2026-12-10",
+      "fonti": []
+    }
+  ],
+  "fonti_da_consultare": [
+    {
+      "id": "f1",
+      "categoria": "avviso_o_bando",
+      "descrizione": "testo dell'avviso Transizione Verde Imprese 2027 (esempio inventato)",
+      "testo_incollato": true,
+      "riferimento_fonte": "punto 6 (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente; data_fonte è la data di approvazione indicata nel testo; esaminato dalla skill",
+      "examined": true,
+      "source_ref": "avviso incollato dall'utente, approvato il 2026-11-14 (esempio)",
+      "data_fonte": "2026-11-14",
+      "fonti": []
+    },
+    {
+      "id": "f2",
+      "categoria": "allegati_e_rettifiche",
+      "descrizione": "allegato A dell'avviso, schema della descrizione del progetto (esempio inventato)",
+      "testo_incollato": true,
+      "riferimento_fonte": "allegato A, quadri B.1-B.3 (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente; data_fonte è la data dell'avviso indicata nell'allegato; esaminato dalla skill",
+      "examined": true,
+      "source_ref": "allegato A incollato dall'utente, versione approvata il 2026-11-14 (esempio)",
+      "data_fonte": "2026-11-14",
+      "fonti": []
+    }
+  ],
+  "questions": [],
+  "rinvii": [
+    {
+      "skill": "business-application-drafter",
+      "motivo": "il testo del quadro sugli indicatori si redige nella skill di redazione, sui fatti dichiarati"
+    },
+    {
+      "skill": "business-submission-checker",
+      "motivo": "firme, formati e caricamento si controllano nella skill di pre-check prima dell'invio"
+    }
+  ],
+  "not_covered": [],
+  "refused": []
+}

@@ -1,13 +1,3 @@
 {
-  "exceptions": [
-    {
-      "token": "LACUNA_EVIDENZA",
-      "path": "business-application-reviewer/SKILL.md",
-      "reason": "Categoria di rilievo del revisore, non uno stato"
-    },
-    {
-      "path": "README.md",
-      "reason": "Testo che documenta le eccezioni"
-    }
-  ]
+  "exceptions": []
 }

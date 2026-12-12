@@ -28,6 +28,8 @@ jobs:
         run: python3 scripts/validate_application_planner.py business-application-planner/references/example-application-planner.json
       - name: Validazione della scheda di esempio di business-application-drafter
         run: python3 scripts/validate_application_drafter.py business-application-drafter/references/example-application-drafter.json
+      - name: Validazione della scheda di esempio di business-application-reviewer
+        run: python3 scripts/validate_application_reviewer.py business-application-reviewer/references/example-application-reviewer.json
       - name: Vocabolario di stati (skills-core, commit fissato)
         uses: actions/checkout@v4
         with:

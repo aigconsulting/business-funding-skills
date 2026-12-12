@@ -190,7 +190,9 @@ class Tema6DurateNelleCitazioniDellUtente(unittest.TestCase):
 class Tema7Domande(unittest.TestCase):
     """(a) verbi di perimetro con «deve»; (b) domande che chiedono il documento di una voce DICHIARATO."""
 
-    NEGATIVE_EXAMPLES = {"È un contributo?"}  # esempio di domanda chiusa rifiutata, scritto come tale nella SKILL
+    # Esempio di domanda chiusa rifiutata, scritto come tale nella SKILL; le richieste dell'utente citate nelle SKILL
+    # («ci conviene firmare?») si scrivono in minuscolo e non sono domande della scheda.
+    NEGATIVE_EXAMPLES = {"È un contributo?"}
 
     def test_scope_verbs(self):
         q = lambda t: vc.check_forbidden({"questions": [{"id": "q1", "text": t, "resolves": "x"}]})

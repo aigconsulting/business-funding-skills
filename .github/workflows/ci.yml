@@ -44,7 +44,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: aigconsulting/skills-core
-          ref: d90ef04dbe32ed456c80e998feadbbc8fd3fe084
+          ref: 63b2779f2b6e09548ee006d0ac3c1d9373be2d90
           path: .skills-core
       - run: mv .skills-core "$RUNNER_TEMP/skills-core"
       - run: python3 "$RUNNER_TEMP/skills-core/scripts/check_status_vocabulary.py" . --strict

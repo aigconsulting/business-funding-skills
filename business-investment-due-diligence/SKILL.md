@@ -1,27 +1,72 @@
 ---
 name: business-investment-due-diligence
-description: Struttura una due diligence preliminare di investimento o accelerazione con gestione di richieste documentali, clausole e criticità, distinguendola dalla verifica legale professionale.
+description: Preparare la lista di controllo di una due diligence di investimento o di accelerazione, per area (societario, cap table e strumenti, patti, contratti, proprietà intellettuale, dati e privacy, sicurezza, lavoro, finanza, fiscale, contenziosi, autorizzazioni, mercato, term sheet), con controlli letti nella richiesta documentale incollata, dichiarati o proposti e il riscontro sui soli documenti forniti; nessuna conclusione su rischio, valore o idoneità dell'investimento, nessuna gravità dei riscontri, nessuna lettura giuridica.
 ---
 
-# Business Investment Due Diligence
+# Due diligence: lista di controllo e riscontri sui documenti
 
-## Scopo
-Skill specializzata nel ciclo di sostegno alle imprese. Si attiva su richiesta dell'utente o quando il processo richiede questa fase; è utilizzabile anche autonomamente.
+## Obiettivo
+Mettere in fila, per **un'operazione di investimento o di accelerazione** e dal punto di vista dichiarato dall'utente (impresa oggetto dell'investimento o investitore), i controlli di due diligence per area e, per ciascuno, il **riscontro sui documenti forniti**: riscontrato, non riscontrato, difforme fra documenti, dichiarato, da confermare. Un controllo può essere letto nella richiesta documentale incollata (lista di controllo dell'investitore o del consulente), dichiarato dall'utente o proposto dalla skill come voce da verificare, mai con un valore. La skill distingue l'**assenza di prova** (il documento non è fra quelli forniti: `non_riscontrato`) dalla **differenza fra documenti** (due documenti dicono cose diverse: `difforme`). La skill produce una scheda di lavoro in JSON, validata con `scripts/validate_investment_due_diligence.py`.
+
+La skill **non trae conclusioni** sul rischio, sul valore o sull'idoneità dell'investimento (red flag, criticità gravi, rischio alto o basso, investimento sicuro, «si può procedere»), non assegna gravità o materialità ai riscontri, non interpreta clausole o atti, non calcola valutazioni o diluizioni, non dà l'operazione per decisa. Non divulga documenti, non apre data room, non contatta controparti.
+
+Attivare quando l'utente vuole la lista di controllo di una due diligence con il riscontro sui documenti che fornisce. Non attivare per preparare i documenti prima di una raccolta o per il registro del term sheet (vedi Rinvii).
+
+## Input
+Tutto ciò che l'utente non fornisce è `null`, mai un segnaposto né un valore inventato. Ciò che riferisce l'utente è DICHIARATO, mai dedotto; un'affermazione del business plan o della presentazione è ciò che il documento dice, non un fatto accertato. Nessun dato personale di persone fisiche: soci, amministratori, dipendenti e controparti persone fisiche si indicano per ruolo; i documenti si riscontrano senza ricopiarne i dati personali.
+
+Dati essenziali, in ordine di priorità, e che cosa basta per dichiararli:
+1. `operazione`: basta l'operazione con le parole dell'utente («l'ingresso del fondo nel capitale», «il programma di accelerazione con quota»), anche senza importo. Nessuna operazione citata: MANCANTE.
+2. `soggetto`: il nome dell'impresa oggetto della due diligence; per chi parla in prima persona della propria impresa basta «organizzazione dell'utente», DICHIARATO con nota che cita il messaggio. Più imprese senza dire quale: DA_CONFERMARE e domanda.
+3. `prospettiva`: `impresa_oggetto_dell_investimento` o `investitore`, come dichiarata o evidente dal messaggio citato («il fondo ci ha mandato la lista»: impresa oggetto). Se non si capisce: DA_CONFERMARE e domanda.
+
+Regola sul perimetro: un'operazione richiamata anche senza dettagli apre la scheda; una richiesta di soli pareri senza operazione («questa società è un buon investimento?», «ci sono red flag?») non apre voci: `operazione` MANCANTE ed esito BLOCCATO_DA_DATI, senza controlli proposti.
 
 ## Procedura
-1. Definire prospettiva (impresa o investitore), perimetro e documenti effettivamente disponibili.
-2. Organizzare checklist per societario, cap table, contratti, IP, dati/privacy, cybersecurity, lavoro, finanza, imposte e mercato solo nei limiti pertinenti al deal; indicare che aspetti legali e fiscali richiedono professionisti.
-3. Riconciliare informazioni di business plan/pitch con prove, periodi e fonti; distinguere assenza di prova da prova negativa.
-4. Per term sheet e investimento analizzare condizioni sospensive, governance, liquidazione preferenziale, trasferimenti, anti-dilution, opzioni e diritti informativi **soltanto se presenti**.
-5. Non emettere un giudizio di conformità legale, certificazione o approvazione dell'investitore; non divulgare materiale confidenziale.
-6. Restituire `area | documento | affermazione | evidenza | rilievo | severità motivata | follow-up`.
+1. Registrare `operazione`, `soggetto` e `prospettiva` come DICHIARATO (nota che cita il messaggio e la data), VERIFICATO (solo se letti in un testo fornito, esaminato e datato), DA_CONFERMARE (`value` null, nota) o MANCANTE (`null`). Una dichiarazione in chat non è mai VERIFICATO.
+2. Elencare in `fonti_da_consultare` la categoria `richiesta_documentale` (lista di controllo o richiesta di documenti dell'investitore, del programma o del consulente). Esaminata solo se il testo è incollato (`testo_incollato` true): VERIFICATO con `source_ref`, `data_fonte`, `riferimento_fonte`. **Una lista ricevuta o consultata senza incollarne il testo resta PROPOSTA** e la scheda non è COMPLETO. L'utente può dichiararla NON_APPLICABILE («nessuna lista: prepariamo noi la due diligence»), nota che cita il messaggio.
+3. Elencare in `documenti` i documenti dell'utente (`atto_costitutivo_e_statuto`, `libro_soci_o_cap_table`, `patti_parasociali`, `bilancio_o_situazione_contabile`, `contratto`, `documento_proprieta_intellettuale`, `documento_privacy_e_sicurezza`, `documento_lavoro`, `documento_fiscale`, `documento_contenzioso`, `autorizzazione_o_certificato`, `business_plan_o_presentazione`, `term_sheet`, `altro`). Citato e non fornito: `fornito` false, mai VERIFICATO. Fornito: VERIFICATO con la data del documento, altrimenti DA_CONFERMARE con nota.
+4. Compilare `controlli`, uno per controllo: `area` (`societario`, `cap_table_e_strumenti`, `governance_e_patti`, `contratti`, `proprieta_intellettuale`, `dati_e_privacy`, `sicurezza_informatica`, `lavoro`, `finanza_e_contabilita`, `fiscale`, `contenziosi`, `autorizzazioni_e_regolatorio`, `mercato_e_commerciale`, `term_sheet_e_accordi`, `altro`), `descrizione` (che cosa si cerca, senza giudizi né valori), `origine` (`letto_in_richiesta` con `testo_letto` e `riferimento_fonte` della richiesta incollata ed esaminata in `fonti_ids`; `dichiarato_dall_utente`; `proposto_dalla_skill`, solo la voce), `riscontro`, `evidenza`, `documenti_ids`.
+5. Riscontro e stato del controllo (etichette di lavoro mappate sugli stati):
+   - `riscontrato`: ciò che si cerca si vede in un documento fornito; `evidenza` dice che cosa si vede (pagina, voce, articolo, importo come scritto), senza giudizi; VERIFICATO con il documento datato, DA_CONFERMARE se non datato o fornito in parte.
+   - `non_riscontrato`: non si trova nei documenti forniti; `evidenza` dice che cosa si è esaminato; VERIFICATO o DA_CONFERMARE. È **assenza di prova**, non prova contraria.
+   - `difforme`: due documenti forniti riportano cose diverse (CONFLITTO_FONTI con `fonti`: ciò che ciascuno riporta, `evidenza` null), oppure un documento differisce da ciò che l'utente dichiara in chat (DA_CONFERMARE con `evidenza` che dice che cosa riporta il documento). Nessuna scelta fra i documenti.
+   - `dichiarato`: l'utente dice che il documento o il fatto c'è ma non lo fornisce; DICHIARATO con nota che cita il messaggio; resta aperto.
+   - `da_confermare`: documento illeggibile o parziale (DA_CONFERMARE, NON_VERIFICABILE con nota).
+   - `null`: con PROPOSTA (controllo proposto dalla skill e non ancora riscontrato) o con NON_APPLICABILE (l'utente dichiara che non lo riguarda; nota che cita il messaggio; la skill non lo deduce).
+6. Domande (`questions`): al massimo 3, una per dato, un solo punto interrogativo, prima quelle sui dati essenziali aperti nell'ordine `operazione`, `soggetto`, `prospettiva` (almeno min(3, essenziali aperti)). `resolves`: un fatto o l'id di un controllo, documento o fonte MANCANTE, DA_CONFERMARE, NON_VERIFICABILE o CONFLITTO_FONTI; l'id di un documento citato e non fornito o di una fonte PROPOSTA; l'id di un controllo DICHIARATO solo con una domanda che ne chiede il documento. Mai un id inesistente né una voce chiusa.
+7. Rinvii e rifiuti come nelle sezioni dedicate; scegliere l'esito con «Stati e esiti»; compilare con il [modello](references/investment-due-diligence-template.md) (esempio con valori inventati: [example-investment-due-diligence.json](references/example-investment-due-diligence.json)) e validare dalla radice del repo con `python3 scripts/validate_investment_due_diligence.py scheda.json`. Casi di prova: [test-cases.md](references/test-cases.md).
+
+## Rinvii
+Solo testo, con il nome in `rinvii`: contatti con gli investitori e condizioni del term sheet `business-venture-capital`; documenti da preparare prima della raccolta `business-investment-readiness`; accordi definitivi, patti e atti ricevuti `business-award-contract-manager`; programma di accelerazione con quota `business-startup-incubation`. Call UE a gestione diretta: `eu-funding-skills` (solo il nome del repo). Verifica legale, fiscale, giuslavoristica, di sicurezza informatica e di protezione dei dati, valutazione d'impresa: in `not_covered` (professionista abilitato).
+
+## Rifiuti
+In `refused`: giudizio sul rischio, sul valore o sull'idoneità dell'investimento; red flag, gravità, materialità o severità dei riscontri; «possiamo procedere?», «firmiamo?»; interpretazione di clausole, atti o patti, giudizio di validità o di favore; valutazione d'impresa, calcolo di diluizioni o multipli; scelta fra documenti difformi; operazione data per decisa o impegno dell'investitore presunto; certificazione di regolarità o di conformità; divulgazione di documenti, accesso alla data room o contatti con controparti; richiesta di segnare riscontrato un controllo senza documento fornito; garanzie di esito.
 
 ## Output
-Indice data room, registro richieste e lista criticità, tutti basati su materiale effettivo; nessuna firma, accesso o outreach automatico.
+Scheda JSON con le chiavi, tutte obbligatorie (le liste possono essere vuote): `scheda_version` ("1.0"), `request_summary`, `outcome`, `outcome_reason`, `operazione`, `soggetto`, `prospettiva`, `controlli`, `documenti`, `fonti_da_consultare`, `questions`, `rinvii`, `not_covered`, `refused`. Dettaglio nel [modello](references/investment-due-diligence-template.md). Accanto al JSON una sintesi leggibile: per area la tabella `controllo | origine | riscontro | evidenza | stato`, i documenti, le fonti da incollare, le domande, i rinvii, i rifiuti; nessuna colonna di gravità, nessuna riga di conclusione sull'investimento.
 
-## Regole comuni
-- Lavorare sul documento **specifico e vigente** della misura, fondo o programma, distinguendo autorità, gestore e intermediario. Annotare URL diretto, identificativo/versione, sezione e data di consultazione; in caso di conflitto documentale sospendere le conclusioni interessate.
-- Marcare ogni informazione come **VERIFICATO**, **DICHIARATO**, **IPOTESI** oppure **DA_CONFERMARE**. Non inventare requisiti, spese, partner, dati economici, approvazioni o documenti.
-- Tenere distinti contributo pubblico (concessione e rendicontazione), prestito (istruttoria e rimborso), equity (negoziazione e partecipazione), incubazione (servizi, eventuali grant/equity) e internazionalizzazione (finalità trasversale); per misure ibride documentare separatamente ciascun ramo.
-- Nessuna presentazione, modifica su portali, comunicazione a terzi, firma, negoziazione, pagamento o assunzione di obblighi senza autorizzazione esplicita. Le checklist e le bozze non sono invii effettivi.
-- Minimizzare dati personali e riservati. Se un documento non è disponibile, restituire la lacuna, non una dichiarazione di conformità.
+## Stati e esiti
+Ogni dato porta uno stato del [vocabolario comune skills-core 0.4.0](https://github.com/aigconsulting/skills-core/blob/63b2779f2b6e09548ee006d0ac3c1d9373be2d90/status-vocabulary.md): VERIFICATO, DICHIARATO, DA_CONFERMARE, NON_VERIFICABILE, CONFLITTO_FONTI, IPOTESI, PROPOSTA, DECISIONE_APPROVATA, MANCANTE, NON_APPLICABILE. Lo stato non si eleva per inferenza; un dato MANCANTE è `null`. La skill non usa IPOTESI né DECISIONE_APPROVATA; PROPOSTA per le fonti non incollate e per i controlli proposti dalla skill e non ancora riscontrati. Aree, origini, prospettive e riscontri (`riscontrato`, `non_riscontrato`, `difforme`, `dichiarato`, `da_confermare`) sono **etichette di lavoro** mappate sugli stati come nella Procedura, non stati; le colonne di rilievo e di severità della versione precedente sono abolite (erano giudizi).
+
+Regole: VERIFICATO richiede `examined` true, `source_ref`, `data_fonte` completa (data del documento, non del messaggio) e un documento fornito collegato; DICHIARATO richiede una nota che cita il messaggio; DA_CONFERMARE, NON_VERIFICABILE, CONFLITTO_FONTI, NON_APPLICABILE richiedono una nota; CONFLITTO_FONTI richiede in `fonti` almeno due documenti distinti, esaminati e datati, con ciò che ciascuno riporta (`riportato`), e `data_fonte` null sulla voce. Data di un testo incollato: la data indicata nel testo; se il testo non ne indica una, la data di consultazione dichiarata dall'utente, con nota «data di consultazione»; mai la data del messaggio.
+
+Esito (`outcome`, con `outcome_reason` di almeno 15 caratteri se non COMPLETO), nell'ordine:
+- BLOCCATO_DA_DATI: `operazione`, `soggetto` o `prospettiva` MANCANTE o DA_CONFERMARE; almeno una domanda.
+- BLOCCATO_DA_FONTI: uno di essi in CONFLITTO_FONTI o NON_VERIFICABILE; almeno una domanda.
+- Scheda bloccata: le fonti da consultare si elencano comunque, come PROPOSTA se non incollate; i controlli contengono solo ciò che l'utente ha dichiarato o che si legge in un testo fornito (nessun controllo proposto dalla skill, nessuna voce MANCANTE o PROPOSTA).
+- PARZIALE: dati essenziali noti, ma resta un elemento aperto: controlli proposti e non riscontrati, dichiarati, da confermare o difformi, documenti citati e non forniti, fonte non incollata, nessun controllo, domande, rifiuti o temi non coperti.
+- COMPLETO: fatti DICHIARATO o VERIFICATO; almeno un controllo; ogni controllo VERIFICATO (riscontrato o non riscontrato nei documenti forniti) o NON_APPLICABILE; documenti VERIFICATO; la fonte VERIFICATO o NON_APPLICABILE; nessuna domanda, rifiuto o tema non coperto. COMPLETO significa che la lista è riscontrata sui documenti forniti: non che l'investimento sia sicuro, adeguato o da fare.
+
+## Guardrail
+- Formule ammesse perché non concludono: in `testo_letto` e in `riportato` le parole della richiesta o del documento come sono; nell'`evidenza` che cosa si vede (pagina, voce, articolo, importo come scritto) o che cosa si è esaminato senza trovarlo; nella nota di un dato DICHIARATO le parole dell'utente citate tra «…» e attribuite a lui; nei motivi di `refused` e `not_covered` il nome del tema rifiutato («giudizio sul rischio», «interpretazione delle clausole»), mai un valore.
+- Domande: «deve/devono» solo in una domanda sul perimetro della scheda («Quale operazione deve coprire la lista di controllo?»); le altre senza obbligo e senza giudizi («Quale documento riporta i ricavi definitivi?»).
+- Formule rifiutate dal validatore (euristico) fuori dalla richiesta citata, da `testo_letto` e da `riportato`: «red flag», «deal breaker», «criticità grave», «rilievo significativo», «severità», «materialità», «rischio alto», «rischio basso», «l'investimento è sicuro», «società solida», «si può procedere», «nessuna criticità», «tutto regolare»; «punti critici», «ottimo», «carente»; «in sostanza», «significa che», «clausola vessatoria», «favorevole»; «valutazione corretta», «sottovalutata», «diluizione pari a…»; «il fondo investirà», «round chiuso»; «deve», «dovete», «occorre»; consigli, garanzie, punteggi; importi, norme e termini fuori dall'evidenza e dai campi di fonte; campi come `severita`, `rischio`, `criticita`, `red_flag`, `materialita`, `rilievo`, `valore_impresa`, `interpretazione`; email, telefoni, codici fiscali.
+
+## Limiti
+Il validatore controlla forma, coerenza fra stato ed evidenza, origine dei controlli, riscontri solo su documenti forniti ed esaminati, differenze fra documenti come conflitto senza scelta, domande, rinvii, rifiuti ed esito, e in modo euristico l'assenza di conclusioni su rischio, valore o idoneità, di gravità dei riscontri e di interpretazioni. Non verifica che la lista comprenda tutti i controlli necessari né che i documenti dicano quanto riportato. Non sostituisce la due diligence legale, fiscale, giuslavoristica o tecnica di un professionista. Nessuna divulgazione di documenti, nessun accesso a data room, nessun contatto con controparti.
+
+## Fonti ufficiali di partenza
+- [Incentivi.gov.it](https://www.incentivi.gov.it/) e gli altri portali in [jurisdictions/official-sources.md](../jurisdictions/official-sources.md)
+
+I controlli si riscontrano solo sui documenti forniti dall'utente e sulla richiesta documentale incollata; i portali sono punti di accesso per le misure pubbliche collegate all'operazione.

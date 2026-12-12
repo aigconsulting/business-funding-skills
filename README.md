@@ -44,7 +44,7 @@ Le fasi costituiscono un percorso **analitico e documentale**, non un processo e
 - [`business-startup-incubation`](business-startup-incubation/SKILL.md) — Registro dei programmi di pre-incubazione, incubazione e accelerazione con servizi, contributo in denaro, equity richiesta, costi, durata, requisiti, finestra, selezione, proprietà intellettuale e obblighi letti nel regolamento incollato o dichiarati; nessun giudizio sull'opportunità, nessuna promessa di selezione né candidatura; rinvio a business-venture-capital se il programma chiede equity.
 - [`business-internationalization`](business-internationalization/SKILL.md) — Scheda di una misura per l'internazionalizzazione con i mercati obiettivo solo come dichiarati dall'utente o letti nei suoi documenti e le condizioni (spese, paesi ammessi, importi, quote, tasso, durata, garanzie, regime, obblighi, rendicontazione, revoca) lette nell'avviso incollato o dichiarate; nessun dato di mercato a memoria né giudizio sui mercati, aritmetica solo come tale; rinvii per nome a internationalization-skills ed eu-funding-skills.
 - [`business-investment-readiness`](business-investment-readiness/SKILL.md) — Elenco degli elementi di preparazione per gli investitori, per area, letti nella richiesta incollata dell'investitore, dichiarati o proposti, con il riscontro presente, assente o da confermare sui soli documenti forniti; nessun punteggio di readiness, nessun giudizio di investibilità o di qualità, nessun invio agli investitori.
-- [`business-investment-due-diligence`](business-investment-due-diligence/SKILL.md) — Due diligence documentale preliminare dell'investimento.
+- [`business-investment-due-diligence`](business-investment-due-diligence/SKILL.md) — Lista di controllo di due diligence per area con controlli letti nella richiesta documentale incollata, dichiarati o proposti e riscontro sui soli documenti forniti (riscontrato, non riscontrato, difforme, dichiarato, da confermare); nessuna conclusione su rischio, valore o idoneità dell'investimento, nessuna gravità dei riscontri, nessuna lettura giuridica.
 
 Ogni skill dispone del proprio `SKILL.md` ed è utilizzabile autonomamente dai client compatibili con Agent Skills. La numerazione 01–13 riflette il diagramma, non rinomina le directory.
 
@@ -95,6 +95,7 @@ Schede di lavoro validate (pilota, lotti 1, 2 e 3): ciascuna skill dei lotti pro
 | `business-startup-incubation` | `python3 scripts/validate_startup_incubation.py business-startup-incubation/references/example-startup-incubation.json` |
 | `business-internationalization` | `python3 scripts/validate_internationalization.py business-internationalization/references/example-internationalization.json` |
 | `business-investment-readiness` | `python3 scripts/validate_investment_readiness.py business-investment-readiness/references/example-investment-readiness.json` |
+| `business-investment-due-diligence` | `python3 scripts/validate_investment_due_diligence.py business-investment-due-diligence/references/example-investment-due-diligence.json` |
 
 Questi controlli verificano struttura, metadati delle skill e forma delle schede. **Non** attestano conformità giuridica, correttezza delle fonti correnti né qualità delle valutazioni prodotte dal modello.
 

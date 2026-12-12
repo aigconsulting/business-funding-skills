@@ -52,6 +52,8 @@ jobs:
         run: python3 scripts/validate_internationalization.py business-internationalization/references/example-internationalization.json
       - name: Validazione della scheda di esempio di business-investment-readiness
         run: python3 scripts/validate_investment_readiness.py business-investment-readiness/references/example-investment-readiness.json
+      - name: Validazione della scheda di esempio di business-investment-due-diligence
+        run: python3 scripts/validate_investment_due_diligence.py business-investment-due-diligence/references/example-investment-due-diligence.json
       - name: Vocabolario di stati (skills-core, commit fissato)
         uses: actions/checkout@v4
         with:

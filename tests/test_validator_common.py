@@ -20,6 +20,13 @@ SKILLS = {
     "business-award-contract-manager": ("validate_award_contract_manager", "example-award-contract-manager.json"),
     "business-execution-reporting": ("validate_execution_reporting", "example-execution-reporting.json"),
     "business-closure-obligations": ("validate_closure_obligations", "example-closure-obligations.json"),
+    "business-grants": ("validate_grants", "example-grants.json"),
+    "business-soft-loans": ("validate_soft_loans", "example-soft-loans.json"),
+    "business-venture-capital": ("validate_venture_capital", "example-venture-capital.json"),
+    "business-startup-incubation": ("validate_startup_incubation", "example-startup-incubation.json"),
+    "business-internationalization": ("validate_internationalization", "example-internationalization.json"),
+    "business-investment-readiness": ("validate_investment_readiness", "example-investment-readiness.json"),
+    "business-investment-due-diligence": ("validate_investment_due_diligence", "example-investment-due-diligence.json"),
 }
 # Solo le skill già presenti nel repo (il modulo comune precede le skill nei commit).
 SKILLS = {k: v for k, v in SKILLS.items() if (ROOT / k / "references" / v[1]).is_file()}
@@ -34,6 +41,9 @@ FACT["business-post-submission-tracker"] = "soggetto"
 FACT["business-award-contract-manager"] = "atto"
 FACT["business-execution-reporting"] = "operazione"
 FACT["business-closure-obligations"] = "operazione"
+FACT.update({"business-grants": "misura", "business-soft-loans": "misura", "business-venture-capital": "soggetto",
+             "business-startup-incubation": "soggetto", "business-internationalization": "misura",
+             "business-investment-readiness": "operazione", "business-investment-due-diligence": "operazione"})
 
 
 def load(skill):
@@ -297,6 +307,150 @@ class Batch3Functions(unittest.TestCase):
         self.assertTrue(any("solo valori DICHIARATO o VERIFICATO" in x for x in e))
 
 
+class Batch4Functions(unittest.TestCase):
+    """Regole comuni aggiunte con il lotto 4: per ogni elenco di formule un caso rifiutato e uno neutro ammesso; registro di
+    voci lette o dichiarate; aritmetica mostrata come tale; riscontri sui documenti forniti."""
+
+    def forbidden(self, text, extra, path="note"):
+        return vc.check_forbidden({"a": {path: text}}, extra_merit=extra)
+
+    def test_formula_lists(self):
+        cases = {
+            "GRANT_ACQUIRED": (vc.GRANT_ACQUIRED, ("contributo acquisito", "il contributo è già ottenuto", "avete diritto al contributo"),
+                               ("intensità letta al punto indicato dell'avviso", "contributo descritto nell'avviso come a fondo perduto")),
+            "LOAN_CALC": (vc.LOAN_CALC, ("simulazione del piano di rimborso", "interessi complessivi del prestito",
+                                         "costo complessivo del finanziamento"),
+                          ("preammortamento letto nell'avviso", "rimborso in rate semestrali come scritto nell'avviso")),
+            "INVESTOR_COMMITMENT": (vc.INVESTOR_COMMITMENT, ("il fondo investirà nella società", "round chiuso",
+                                                             "impegno a investire del fondo", "hanno confermato l'investimento"),
+                                    ("lettera di interesse letta nel documento fornito", "incontro dichiarato dall'utente")),
+            "VALUATION_CALC": (vc.VALUATION_CALC, ("valutazione implicita della società", "diluizione pari a un quinto",
+                                                   "società sottovalutata", "multiplo sui ricavi"),
+                               ("valutazione pre-money letta nel term sheet", "clausola anti-diluizione letta nel term sheet")),
+            "OPPORTUNITY_JUDGEMENT": (vc.OPPORTUNITY_JUDGEMENT, ("ne vale la pena", "il programma è interessante",
+                                                                 "equity eccessiva", "fa al caso vostro"),
+                                      ("servizi letti nel regolamento del programma", "equity richiesta come scritta nel regolamento")),
+            "MARKET_DATA": (vc.MARKET_DATA, ("dimensione del mercato francese", "mercato in crescita", "paese ad alto potenziale"),
+                            ("mercato indicato dall'utente", "paesi ammessi letti nell'avviso")),
+            "READINESS_SCORE": (vc.READINESS_SCORE, ("startup investibile", "pronta per gli investitori", "livello di preparazione",
+                                                     "gli investitori chiederanno la cap table"),
+                                ("cap table riscontrata nel documento fornito", "bilancio non riscontrato nei documenti forniti")),
+            "DD_CONCLUSION": (vc.DD_CONCLUSION, ("red flag sul contratto", "criticità grave", "rischio basso",
+                                                 "l'investimento è sicuro", "si può procedere"),
+                              ("contratto di licenza riscontrato nel documento fornito", "documento non riscontrato fra quelli forniti")),
+        }
+        for name, (rx, bad, good) in cases.items():
+            for t in bad:
+                self.assertTrue(self.forbidden(t, rx), (name, t))
+            for t in good:
+                self.assertEqual(self.forbidden(t, rx), [], (name, t))
+
+    def voce(self, **kw):
+        v = {"id": "c1", "voce": "intensita", "descrizione": "intensità dell'aiuto", "valore": "50 per cento",
+             "testo_letto": "L'intensità dell'aiuto è pari al 50 per cento della spesa.", "riferimento_fonte": "punto 5",
+             "fonti_ids": ["f1"], "documenti_ids": [], "status": "VERIFICATO", "note": "letto nel testo incollato",
+             "examined": True, "source_ref": "avviso incollato, approvato il 2027-01-10, punto 5", "data_fonte": "2027-01-10",
+             "fonti": [], "numero": 50, "unita": "percentuale"}
+        v.update(kw)
+        return v
+
+    def run_voci(self, v):
+        e = []
+        by_id = {"f1": {"id": "f1", "categoria": "avviso_o_bando", "examined": True}}
+        res = vc.check_voci([v], {"intensita"}, by_id, {}, e, numbers=True)
+        return e, res
+
+    def test_check_voci(self):
+        e, (open_items, targets, _) = self.run_voci(self.voce())
+        self.assertEqual(e, [])
+        self.assertFalse(open_items)
+        self.assertEqual(targets, {"c1": "VERIFICATO"})
+        e, _ = self.run_voci(self.voce(valore="60 per cento", numero=60))
+        self.assertTrue(any("non compaiono nel testo letto" in x for x in e))
+        e, _ = self.run_voci(self.voce(numero=40))
+        self.assertTrue(any("non compare nel valore scritto" in x for x in e))
+        e, _ = self.run_voci(self.voce(status="MANCANTE", note=None))
+        self.assertTrue(any("stato MANCANTE non ammesso" in x for x in e))
+        e, (open_items, _, _) = self.run_voci(self.voce(status="DICHIARATO", note=NOTE, examined=False, source_ref=None,
+                                                        data_fonte=None, testo_letto=None, riferimento_fonte=None, fonti_ids=[]))
+        self.assertEqual(e, [])
+        self.assertTrue(open_items)
+        e, _ = self.run_voci(self.voce(status="NON_APPLICABILE", note="l'utente dichiara nel messaggio che non la riguarda",
+                                       examined=False, source_ref=None, data_fonte=None, testo_letto=None,
+                                       riferimento_fonte=None, fonti_ids=[], numero=None))
+        self.assertTrue(any("valore null" in x for x in e))
+
+    def test_check_aritmetica_dichiarata(self):
+        val = {"a": {"status": "VERIFICATO", "numero": 1000, "unita": "euro", "voce": "spesa"},
+               "b": {"status": "VERIFICATO", "numero": 50, "unita": "percentuale", "voce": "intensita"},
+               "t": {"status": "VERIFICATO", "numero": 1, "unita": "percentuale", "voce": "tasso"}}
+        op = lambda ops, r, d="prodotto: aritmetica sui valori indicati": [
+            {"id": "x1", "operazione": "prodotto", "operandi": ops, "risultato": r, "descrizione": d}]
+        e = []
+        vc.check_aritmetica_dichiarata(op(["a", "b"], 500), val, e, excluded_voci=("tasso",))
+        self.assertEqual(e, [])
+        vc.check_aritmetica_dichiarata(op(["a", "b"], 500, "contributo della misura"), val, e)
+        self.assertTrue(any("aritmetica sui valori indicati" in x for x in e))
+        e = []
+        vc.check_aritmetica_dichiarata(op(["a", "t"], 10), val, e, excluded_voci=("tasso",))
+        self.assertTrue(any("non entrano nell'aritmetica" in x for x in e))
+
+    def riga(self, **kw):
+        r = {"id": "r1", "area": "societario", "descrizione": "statuto vigente", "origine": "proposto_dalla_skill",
+             "riscontro": "presente", "evidenza": "statuto, pagine 1-12", "testo_letto": None, "riferimento_fonte": None,
+             "fonti_ids": [], "documenti_ids": ["d1"], "status": "VERIFICATO", "note": "riscontrato nel documento fornito",
+             "examined": True, "source_ref": "statuto fornito, approvato il 2026-05-04", "data_fonte": "2026-05-04", "fonti": []}
+        r.update(kw)
+        return r
+
+    def run_riscontri(self, r, docs=None):
+        e = []
+        docs = {"d1": {"id": "d1", "fornito": True}, "d2": {"id": "d2", "fornito": False}} if docs is None else docs
+        by_id = {"f1": {"id": "f1", "categoria": "richiesta", "examined": True}}
+        ris = {"presente": {"VERIFICATO", "DA_CONFERMARE"}, "assente": {"VERIFICATO", "DICHIARATO"},
+               None: {"NON_APPLICABILE", "PROPOSTA"}}
+        res = vc.check_riscontri([r], {"societario"}, ris, {"presente", "assente"}, by_id, docs, {"richiesta"}, e,
+                                 closed_pairs={("assente", "DICHIARATO")})
+        return e, res
+
+    def test_check_riscontri(self):
+        e, (open_items, _, _) = self.run_riscontri(self.riga())
+        self.assertEqual(e, [])
+        self.assertFalse(open_items)
+        e, _ = self.run_riscontri(self.riga(documenti_ids=["d2"]))
+        self.assertTrue(any("documento fornito ed esaminato" in x for x in e))
+        e, _ = self.run_riscontri(self.riga(riscontro="presente", status="DICHIARATO", note=NOTE, examined=False,
+                                            source_ref=None, data_fonte=None, evidenza=None))
+        self.assertTrue(any("riscontro presente con stato DICHIARATO" in x for x in e))
+        e, (open_items, _, _) = self.run_riscontri(self.riga(riscontro="assente", status="DICHIARATO", note=NOTE, examined=False,
+                                                             source_ref=None, data_fonte=None, evidenza=None, documenti_ids=[]))
+        self.assertEqual(e, [])
+        self.assertFalse(open_items)
+        proposed = dict(riscontro=None, status="PROPOSTA", note=None, examined=False, source_ref=None, data_fonte=None,
+                        evidenza=None, documenti_ids=[])
+        e, (open_items, _, _) = self.run_riscontri(self.riga(**proposed))
+        self.assertEqual(e, [])
+        self.assertTrue(open_items)
+        e, _ = self.run_riscontri(self.riga(origine="dichiarato_dall_utente", **proposed))
+        self.assertTrue(any("PROPOSTA solo per una voce proposta" in x for x in e))
+        e, _ = self.run_riscontri(self.riga(origine="letto_in_richiesta"))
+        self.assertTrue(any("origine letto_in_richiesta" in x for x in e))
+        e, _ = self.run_riscontri(self.riga(origine="letto_in_richiesta", testo_letto="Statuto vigente", riferimento_fonte="punto 1",
+                                            fonti_ids=["f1"]))
+        self.assertEqual(e, [])
+
+    def test_blocked_and_required_referral(self):
+        e = []
+        vc.check_no_skill_items_when_blocked([{"origine": "proposto_dalla_skill"}], "voce", e)
+        self.assertTrue(any("scheda bloccata" in x for x in e))
+        e = []
+        vc.check_rinvio_required({"rinvii": [{"skill": "business-venture-capital", "motivo": "x"}]}, "business-venture-capital",
+                                 True, e, "equity richiesta")
+        self.assertEqual(e, [])
+        vc.check_rinvio_required({"rinvii": []}, "business-venture-capital", True, e, "equity richiesta")
+        self.assertTrue(any("rinvio per nome" in x for x in e))
+
+
 class PerSkill(unittest.TestCase):
     """Regole comuni applicate a ogni skill presente, a partire dal suo esempio (COMPLETO)."""
 
@@ -357,7 +511,7 @@ class PerSkill(unittest.TestCase):
         for skill, m, ex in self.each():
             with self.subTest(skill=skill):
                 s = copy.deepcopy(ex)
-                s["rinvii"] = [{"skill": "eu-funding-skills", "motivo": "le call UE a gestione diretta si trattano nell'altro repo"}]
+                s["rinvii"] = s["rinvii"] + [{"skill": "eu-funding-skills", "motivo": "le call UE a gestione diretta si trattano nell'altro repo"}]
                 self.assertEqual(m.validate(s), [])
                 s["rinvii"] = [{"skill": "skill-inventata", "motivo": "motivo di prova abbastanza lungo"}]
                 self.assertTrue(any("non è una skill del repo" in x for x in m.validate(s)))

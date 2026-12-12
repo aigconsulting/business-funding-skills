@@ -1,0 +1,210 @@
+{
+  "scheda_version": "1.0",
+  "request_summary": "Elenco degli elementi di preparazione per il round seed di Nuvola Agritech S.r.l., con l'elenco dei documenti richiesti dal Fondo Aurora Seed I incollato e il riscontro sui documenti forniti; dati inventati.",
+  "outcome": "COMPLETO",
+  "outcome_reason": null,
+  "operazione": {
+    "value": "round seed in preparazione, con il Fondo Aurora Seed I fra gli interlocutori (esempio inventato)",
+    "status": "DICHIARATO",
+    "note": "dichiarato nel messaggio dell'utente del 2027-09-10",
+    "examined": false,
+    "source_ref": null,
+    "data_fonte": null,
+    "fonti": []
+  },
+  "soggetto": {
+    "value": "Nuvola Agritech S.r.l. (esempio inventato)",
+    "status": "DICHIARATO",
+    "note": "dichiarato nel messaggio dell'utente del 2027-09-10",
+    "examined": false,
+    "source_ref": null,
+    "data_fonte": null,
+    "fonti": []
+  },
+  "elementi": [
+    {
+      "id": "e1",
+      "area": "societario",
+      "descrizione": "statuto vigente della società",
+      "origine": "letto_in_richiesta",
+      "riscontro": "presente",
+      "evidenza": "statuto di 14 pagine con la data di approvazione in prima pagina",
+      "testo_letto": "Statuto vigente e visura aggiornata.",
+      "riferimento_fonte": "punto 1 dell'elenco (esempio)",
+      "fonti_ids": [
+        "f1"
+      ],
+      "documenti_ids": [
+        "d1"
+      ],
+      "status": "VERIFICATO",
+      "note": "riscontrato nel documento fornito",
+      "examined": true,
+      "source_ref": "statuto fornito dall'utente, approvato il 2027-05-04 (esempio), pagina 1 dello statuto (esempio)",
+      "data_fonte": "2027-05-04",
+      "fonti": []
+    },
+    {
+      "id": "e2",
+      "area": "cap_table",
+      "descrizione": "cap table su base fully diluted",
+      "origine": "letto_in_richiesta",
+      "riscontro": "presente",
+      "evidenza": "foglio unico con soci, quote e piano di incentivazione su base fully diluted",
+      "testo_letto": "Cap table fully diluted aggiornata.",
+      "riferimento_fonte": "punto 2 dell'elenco (esempio)",
+      "fonti_ids": [
+        "f1"
+      ],
+      "documenti_ids": [
+        "d2"
+      ],
+      "status": "VERIFICATO",
+      "note": "riscontrato nel documento fornito",
+      "examined": true,
+      "source_ref": "cap table fornita dall'utente, aggiornata al 2027-08-31 (esempio), foglio 1 della cap table (esempio)",
+      "data_fonte": "2027-08-31",
+      "fonti": []
+    },
+    {
+      "id": "e3",
+      "area": "bilanci_e_dati_contabili",
+      "descrizione": "bilancio dell'ultimo esercizio",
+      "origine": "letto_in_richiesta",
+      "riscontro": "presente",
+      "evidenza": "bilancio 2026 con nota integrativa, approvato dall'assemblea",
+      "testo_letto": "Bilancio dell'ultimo esercizio approvato.",
+      "riferimento_fonte": "punto 3 dell'elenco (esempio)",
+      "fonti_ids": [
+        "f1"
+      ],
+      "documenti_ids": [
+        "d3"
+      ],
+      "status": "VERIFICATO",
+      "note": "riscontrato nel documento fornito",
+      "examined": true,
+      "source_ref": "bilancio fornito dall'utente, approvato il 2027-04-28 (esempio), pagina 1 del bilancio (esempio)",
+      "data_fonte": "2027-04-28",
+      "fonti": []
+    },
+    {
+      "id": "e4",
+      "area": "piano_e_proiezioni",
+      "descrizione": "business plan triennale",
+      "origine": "letto_in_richiesta",
+      "riscontro": "assente",
+      "evidenza": null,
+      "testo_letto": "Business plan triennale con ipotesi esplicite.",
+      "riferimento_fonte": "punto 4 dell'elenco (esempio)",
+      "fonti_ids": [
+        "f1"
+      ],
+      "documenti_ids": [],
+      "status": "DICHIARATO",
+      "note": "dichiarato nel messaggio dell'utente del 2027-09-10: l'utente scrive «il business plan non l'abbiamo ancora»",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    {
+      "id": "e5",
+      "area": "presentazione",
+      "descrizione": "presentazione della società per gli investitori",
+      "origine": "proposto_dalla_skill",
+      "riscontro": "presente",
+      "evidenza": "presentazione di 18 pagine",
+      "testo_letto": null,
+      "riferimento_fonte": null,
+      "fonti_ids": [],
+      "documenti_ids": [
+        "d4"
+      ],
+      "status": "VERIFICATO",
+      "note": "riscontrato nel documento fornito",
+      "examined": true,
+      "source_ref": "presentazione fornita dall'utente, datata 2027-09-05 (esempio), pagina 1 della presentazione (esempio)",
+      "data_fonte": "2027-09-05",
+      "fonti": []
+    }
+  ],
+  "documenti": [
+    {
+      "id": "d1",
+      "categoria": "statuto_e_atti_societari",
+      "descrizione": "statuto della società (esempio inventato)",
+      "fornito": true,
+      "status": "VERIFICATO",
+      "note": "documento fornito dall'utente ed esaminato; data_fonte è la data indicata nel documento",
+      "examined": true,
+      "source_ref": "statuto fornito dall'utente, approvato il 2027-05-04 (esempio)",
+      "data_fonte": "2027-05-04",
+      "fonti": []
+    },
+    {
+      "id": "d2",
+      "categoria": "cap_table",
+      "descrizione": "cap table della società (esempio inventato)",
+      "fornito": true,
+      "status": "VERIFICATO",
+      "note": "documento fornito dall'utente ed esaminato; data_fonte è la data indicata nel documento",
+      "examined": true,
+      "source_ref": "cap table fornita dall'utente, aggiornata al 2027-08-31 (esempio)",
+      "data_fonte": "2027-08-31",
+      "fonti": []
+    },
+    {
+      "id": "d3",
+      "categoria": "bilancio_o_situazione_contabile",
+      "descrizione": "bilancio dell'esercizio 2026 (esempio inventato)",
+      "fornito": true,
+      "status": "VERIFICATO",
+      "note": "documento fornito dall'utente ed esaminato; data_fonte è la data indicata nel documento",
+      "examined": true,
+      "source_ref": "bilancio fornito dall'utente, approvato il 2027-04-28 (esempio)",
+      "data_fonte": "2027-04-28",
+      "fonti": []
+    },
+    {
+      "id": "d4",
+      "categoria": "presentazione_o_pitch",
+      "descrizione": "presentazione per gli investitori (esempio inventato)",
+      "fornito": true,
+      "status": "VERIFICATO",
+      "note": "documento fornito dall'utente ed esaminato; data_fonte è la data indicata nel documento",
+      "examined": true,
+      "source_ref": "presentazione fornita dall'utente, datata 2027-09-05 (esempio)",
+      "data_fonte": "2027-09-05",
+      "fonti": []
+    }
+  ],
+  "fonti_da_consultare": [
+    {
+      "id": "f1",
+      "categoria": "richiesta_dell_investitore",
+      "descrizione": "elenco dei documenti richiesti dal Fondo Aurora Seed I (esempio inventato)",
+      "testo_incollato": true,
+      "riferimento_fonte": "punti 1-4 (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente; data_fonte è la data indicata nel testo; esaminato dalla skill",
+      "examined": true,
+      "source_ref": "elenco dei documenti richiesti dal Fondo Aurora Seed I incollato dall'utente, datato 2027-09-01 (esempio)",
+      "data_fonte": "2027-09-01",
+      "fonti": []
+    }
+  ],
+  "questions": [],
+  "rinvii": [
+    {
+      "skill": "business-venture-capital",
+      "motivo": "i contatti con il fondo e le condizioni di un term sheet si registrano nella skill sul capitale di rischio"
+    },
+    {
+      "skill": "business-investment-due-diligence",
+      "motivo": "la lista di controllo della due diligence dell'investitore si prepara nella skill dedicata"
+    }
+  ],
+  "not_covered": [],
+  "refused": []
+}

@@ -1,0 +1,290 @@
+{
+  "scheda_version": "1.0",
+  "request_summary": "Registro delle condizioni del Programma di accelerazione Faro 2027 per Brezza Labs S.r.l., dal regolamento e dall'accordo-tipo incollati; dati inventati.",
+  "outcome": "COMPLETO",
+  "outcome_reason": null,
+  "soggetto": {
+    "value": "Brezza Labs S.r.l. (esempio inventato)",
+    "status": "DICHIARATO",
+    "note": "dichiarato nel messaggio dell'utente del 2027-02-08",
+    "examined": false,
+    "source_ref": null,
+    "data_fonte": null,
+    "fonti": []
+  },
+  "programmi": [
+    {
+      "id": "p1",
+      "nome": "Programma di accelerazione Faro 2027 dell'incubatore universitario (esempio inventato)",
+      "tipo_programma": "accelerazione",
+      "descrizione": "programma di accelerazione indicato dall'utente e letto nel regolamento",
+      "fonti_ids": [
+        "f1"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "denominazione e tipo letti nel regolamento incollato",
+      "examined": true,
+      "source_ref": "regolamento del Programma di accelerazione Faro 2027 incollato dall'utente, approvato il 2027-01-20 (esempio), articolo 1 del regolamento (esempio)",
+      "data_fonte": "2027-01-20",
+      "fonti": []
+    }
+  ],
+  "condizioni": [
+    {
+      "id": "k1",
+      "programma_id": "p1",
+      "voce": "servizi_offerti",
+      "descrizione": "servizi elencati dal regolamento",
+      "valore": "mentoring individuale, coworking, formazione, demo day",
+      "testo_letto": "Il programma offre mentoring individuale, spazi di coworking, un percorso di formazione e la partecipazione al demo day.",
+      "riferimento_fonte": "articolo 3 del regolamento (esempio)",
+      "fonti_ids": [
+        "f1"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "regolamento del Programma di accelerazione Faro 2027 incollato dall'utente, approvato il 2027-01-20 (esempio), articolo 3 del regolamento (esempio)",
+      "data_fonte": "2027-01-20",
+      "fonti": []
+    },
+    {
+      "id": "k2",
+      "programma_id": "p1",
+      "voce": "durata",
+      "descrizione": "durata del programma come scritta",
+      "valore": "6 mesi",
+      "testo_letto": "Il programma ha una durata di 6 mesi.",
+      "riferimento_fonte": "articolo 4 del regolamento (esempio)",
+      "fonti_ids": [
+        "f1"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "regolamento del Programma di accelerazione Faro 2027 incollato dall'utente, approvato il 2027-01-20 (esempio), articolo 4 del regolamento (esempio)",
+      "data_fonte": "2027-01-20",
+      "fonti": []
+    },
+    {
+      "id": "k3",
+      "programma_id": "p1",
+      "voce": "equity_richiesta",
+      "descrizione": "partecipazione al capitale richiesta dal soggetto gestore, come scritta",
+      "valore": "3 per cento del capitale sociale della startup",
+      "testo_letto": "In cambio dei servizi il soggetto gestore riceve una partecipazione pari al 3 per cento del capitale sociale della startup.",
+      "riferimento_fonte": "articolo 5 del regolamento (esempio)",
+      "fonti_ids": [
+        "f1"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "regolamento del Programma di accelerazione Faro 2027 incollato dall'utente, approvato il 2027-01-20 (esempio), articolo 5 del regolamento (esempio)",
+      "data_fonte": "2027-01-20",
+      "fonti": []
+    },
+    {
+      "id": "k4",
+      "programma_id": "p1",
+      "voce": "contributo_in_denaro",
+      "descrizione": "contributo in denaro indicato dal regolamento",
+      "valore": "25.000 euro per ciascuna startup selezionata",
+      "testo_letto": "Ciascuna startup selezionata riceve un contributo in denaro di 25.000 euro.",
+      "riferimento_fonte": "articolo 6 del regolamento (esempio)",
+      "fonti_ids": [
+        "f1"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "regolamento del Programma di accelerazione Faro 2027 incollato dall'utente, approvato il 2027-01-20 (esempio), articolo 6 del regolamento (esempio)",
+      "data_fonte": "2027-01-20",
+      "fonti": []
+    },
+    {
+      "id": "k5",
+      "programma_id": "p1",
+      "voce": "requisiti_di_accesso",
+      "descrizione": "requisito di costituzione indicato dal regolamento",
+      "valore": "società costituite da non più di 36 mesi alla data della candidatura",
+      "testo_letto": "Possono partecipare le società costituite da non più di 36 mesi alla data della candidatura.",
+      "riferimento_fonte": "articolo 2 del regolamento (esempio)",
+      "fonti_ids": [
+        "f1"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "regolamento del Programma di accelerazione Faro 2027 incollato dall'utente, approvato il 2027-01-20 (esempio), articolo 2 del regolamento (esempio)",
+      "data_fonte": "2027-01-20",
+      "fonti": []
+    },
+    {
+      "id": "k6",
+      "programma_id": "p1",
+      "voce": "sede_richiesta",
+      "descrizione": "sede operativa indicata dal regolamento",
+      "valore": "sede operativa in Regione per la durata del programma",
+      "testo_letto": "Le startup mantengono una sede operativa in Regione per la durata del programma.",
+      "riferimento_fonte": "articolo 2 del regolamento (esempio)",
+      "fonti_ids": [
+        "f1"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "regolamento del Programma di accelerazione Faro 2027 incollato dall'utente, approvato il 2027-01-20 (esempio), articolo 2 del regolamento (esempio)",
+      "data_fonte": "2027-01-20",
+      "fonti": []
+    },
+    {
+      "id": "k7",
+      "programma_id": "p1",
+      "voce": "finestra_di_candidatura",
+      "descrizione": "periodo di candidatura come scritto",
+      "valore": "dal 1° marzo al 15 aprile 2027, tramite modulo online",
+      "testo_letto": "Le candidature si presentano dal 1° marzo al 15 aprile 2027 tramite il modulo online.",
+      "riferimento_fonte": "articolo 7 del regolamento (esempio)",
+      "fonti_ids": [
+        "f1"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "regolamento del Programma di accelerazione Faro 2027 incollato dall'utente, approvato il 2027-01-20 (esempio), articolo 7 del regolamento (esempio)",
+      "data_fonte": "2027-01-20",
+      "fonti": []
+    },
+    {
+      "id": "k8",
+      "programma_id": "p1",
+      "voce": "modalita_di_selezione",
+      "descrizione": "modalità di selezione indicata dal regolamento",
+      "valore": "comitato di selezione e colloquio con il team",
+      "testo_letto": "La selezione avviene tramite esame di un comitato e colloquio con il team.",
+      "riferimento_fonte": "articolo 8 del regolamento (esempio)",
+      "fonti_ids": [
+        "f1"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "regolamento del Programma di accelerazione Faro 2027 incollato dall'utente, approvato il 2027-01-20 (esempio), articolo 8 del regolamento (esempio)",
+      "data_fonte": "2027-01-20",
+      "fonti": []
+    },
+    {
+      "id": "k9",
+      "programma_id": "p1",
+      "voce": "impegno_richiesto",
+      "descrizione": "partecipazione minima alle attività indicata dal regolamento",
+      "valore": "almeno l'80 per cento delle attività",
+      "testo_letto": "La startup partecipa ad almeno l'80 per cento delle attività del programma.",
+      "riferimento_fonte": "articolo 9 del regolamento (esempio)",
+      "fonti_ids": [
+        "f1"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "regolamento del Programma di accelerazione Faro 2027 incollato dall'utente, approvato il 2027-01-20 (esempio), articolo 9 del regolamento (esempio)",
+      "data_fonte": "2027-01-20",
+      "fonti": []
+    },
+    {
+      "id": "k10",
+      "programma_id": "p1",
+      "voce": "proprieta_intellettuale",
+      "descrizione": "titolarità della proprietà intellettuale indicata dall'accordo-tipo",
+      "valore": "resta alla startup",
+      "testo_letto": "La proprietà intellettuale sviluppata durante il programma resta della startup.",
+      "riferimento_fonte": "clausola 4 dell'accordo-tipo (esempio)",
+      "fonti_ids": [
+        "f2"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "accordo-tipo di accelerazione allegato al regolamento, incollato dall'utente, approvato il 2027-01-20 (esempio), clausola 4 dell'accordo-tipo (esempio)",
+      "data_fonte": "2027-01-20",
+      "fonti": []
+    },
+    {
+      "id": "k11",
+      "programma_id": "p1",
+      "voce": "obblighi_di_rendicontazione",
+      "descrizione": "relazione periodica indicata dall'accordo-tipo",
+      "valore": "relazione trimestrale sullo stato di avanzamento",
+      "testo_letto": "La startup trasmette al soggetto gestore una relazione trimestrale sullo stato di avanzamento.",
+      "riferimento_fonte": "clausola 6 dell'accordo-tipo (esempio)",
+      "fonti_ids": [
+        "f2"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "accordo-tipo di accelerazione allegato al regolamento, incollato dall'utente, approvato il 2027-01-20 (esempio), clausola 6 dell'accordo-tipo (esempio)",
+      "data_fonte": "2027-01-20",
+      "fonti": []
+    }
+  ],
+  "documenti": [],
+  "fonti_da_consultare": [
+    {
+      "id": "f1",
+      "categoria": "regolamento_del_programma",
+      "descrizione": "regolamento del Programma di accelerazione Faro 2027 (esempio inventato)",
+      "testo_incollato": true,
+      "riferimento_fonte": "articoli 1-9 (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente; data_fonte è la data di approvazione indicata nel testo; esaminato dalla skill",
+      "examined": true,
+      "source_ref": "regolamento del Programma di accelerazione Faro 2027 incollato dall'utente, approvato il 2027-01-20 (esempio)",
+      "data_fonte": "2027-01-20",
+      "fonti": []
+    },
+    {
+      "id": "f2",
+      "categoria": "allegati_e_rettifiche",
+      "descrizione": "accordo-tipo di accelerazione allegato al regolamento (esempio inventato)",
+      "testo_incollato": true,
+      "riferimento_fonte": "clausole 4 e 6 (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente; data_fonte è la data di approvazione indicata nel testo; esaminato dalla skill",
+      "examined": true,
+      "source_ref": "accordo-tipo di accelerazione allegato al regolamento, incollato dall'utente, approvato il 2027-01-20 (esempio)",
+      "data_fonte": "2027-01-20",
+      "fonti": []
+    }
+  ],
+  "questions": [],
+  "rinvii": [
+    {
+      "skill": "business-venture-capital",
+      "motivo": "la partecipazione al capitale chiesta dal programma si registra anche nella skill sul capitale di rischio"
+    },
+    {
+      "skill": "business-funding-eligibility-checker",
+      "motivo": "i requisiti di accesso si mettono a confronto con le prove nella skill di ammissibilità"
+    },
+    {
+      "skill": "business-funding-opportunity-finder",
+      "motivo": "altri programmi da individuare si registrano nella skill di ricerca"
+    }
+  ],
+  "not_covered": [],
+  "refused": []
+}

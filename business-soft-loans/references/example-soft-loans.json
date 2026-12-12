@@ -1,0 +1,384 @@
+{
+  "scheda_version": "1.0",
+  "request_summary": "Scheda del prestito agevolato Fondo Rotativo Crescita Imprese 2027 per l'impresa dell'utente: importi, quote, tassi, durata, preammortamento, rimborso, garanzie, costi, gestore, regime e revoca dall'avviso e dalla scheda tecnica incollati; dati inventati.",
+  "outcome": "COMPLETO",
+  "outcome_reason": null,
+  "misura": {
+    "value": "Fondo Rotativo Crescita Imprese 2027 della finanziaria regionale (esempio inventato)",
+    "status": "DICHIARATO",
+    "note": "dichiarato nel messaggio dell'utente del 2027-05-03",
+    "examined": false,
+    "source_ref": null,
+    "data_fonte": null,
+    "fonti": []
+  },
+  "soggetto": {
+    "value": "Meccanica Ferrante S.r.l. (esempio inventato)",
+    "status": "DICHIARATO",
+    "note": "dichiarato nel messaggio dell'utente del 2027-05-03",
+    "examined": false,
+    "source_ref": null,
+    "data_fonte": null,
+    "fonti": []
+  },
+  "condizioni": [
+    {
+      "id": "l1",
+      "voce": "spese_finanziabili",
+      "descrizione": "investimenti finanziabili indicati dall'avviso",
+      "valore": "macchinari, impianti e attrezzature nuovi di fabbrica",
+      "numero": null,
+      "unita": null,
+      "testo_letto": "Sono finanziabili gli investimenti in macchinari, impianti e attrezzature nuovi di fabbrica.",
+      "riferimento_fonte": "punto 4 dell'avviso (esempio)",
+      "fonti_ids": [
+        "f1"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "avviso Fondo Rotativo Crescita Imprese 2027 incollato dall'utente, approvato il 2027-04-10 (esempio), punto 4 dell'avviso (esempio)",
+      "data_fonte": "2027-04-10",
+      "fonti": []
+    },
+    {
+      "id": "l2",
+      "voce": "importo_minimo",
+      "descrizione": "importo minimo del finanziamento indicato dall'avviso",
+      "valore": "50.000 euro",
+      "numero": 50000,
+      "unita": "euro",
+      "testo_letto": "Il finanziamento non può essere inferiore a 50.000 euro né superiore a 500.000 euro.",
+      "riferimento_fonte": "punto 5.1 dell'avviso (esempio)",
+      "fonti_ids": [
+        "f1"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "avviso Fondo Rotativo Crescita Imprese 2027 incollato dall'utente, approvato il 2027-04-10 (esempio), punto 5.1 dell'avviso (esempio)",
+      "data_fonte": "2027-04-10",
+      "fonti": []
+    },
+    {
+      "id": "l3",
+      "voce": "importo_massimo",
+      "descrizione": "importo massimo del finanziamento indicato dall'avviso",
+      "valore": "500.000 euro",
+      "numero": 500000,
+      "unita": "euro",
+      "testo_letto": "Il finanziamento non può essere inferiore a 50.000 euro né superiore a 500.000 euro.",
+      "riferimento_fonte": "punto 5.1 dell'avviso (esempio)",
+      "fonti_ids": [
+        "f1"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "avviso Fondo Rotativo Crescita Imprese 2027 incollato dall'utente, approvato il 2027-04-10 (esempio), punto 5.1 dell'avviso (esempio)",
+      "data_fonte": "2027-04-10",
+      "fonti": []
+    },
+    {
+      "id": "l4",
+      "voce": "quota_agevolata",
+      "descrizione": "quota del finanziamento a valere sul Fondo",
+      "valore": "70 per cento del finanziamento",
+      "numero": 70,
+      "unita": "percentuale",
+      "testo_letto": "Il finanziamento è composto per il 70 per cento da una quota agevolata a valere sul Fondo e per il 30 per cento da una quota bancaria.",
+      "riferimento_fonte": "punto 5.2 dell'avviso (esempio)",
+      "fonti_ids": [
+        "f1"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "avviso Fondo Rotativo Crescita Imprese 2027 incollato dall'utente, approvato il 2027-04-10 (esempio), punto 5.2 dell'avviso (esempio)",
+      "data_fonte": "2027-04-10",
+      "fonti": []
+    },
+    {
+      "id": "l5",
+      "voce": "quota_bancaria",
+      "descrizione": "quota del finanziamento a carico della banca",
+      "valore": "30 per cento del finanziamento",
+      "numero": 30,
+      "unita": "percentuale",
+      "testo_letto": "Il finanziamento è composto per il 70 per cento da una quota agevolata a valere sul Fondo e per il 30 per cento da una quota bancaria.",
+      "riferimento_fonte": "punto 5.2 dell'avviso (esempio)",
+      "fonti_ids": [
+        "f1"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "avviso Fondo Rotativo Crescita Imprese 2027 incollato dall'utente, approvato il 2027-04-10 (esempio), punto 5.2 dell'avviso (esempio)",
+      "data_fonte": "2027-04-10",
+      "fonti": []
+    },
+    {
+      "id": "l6",
+      "voce": "tasso_agevolato",
+      "descrizione": "tasso della quota agevolata, come scritto",
+      "valore": "tasso fisso dello 0,50 per cento annuo",
+      "numero": 0.5,
+      "unita": "percentuale",
+      "testo_letto": "La quota agevolata è regolata al tasso fisso dello 0,50 per cento annuo.",
+      "riferimento_fonte": "punto 5.3 dell'avviso (esempio)",
+      "fonti_ids": [
+        "f1"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "avviso Fondo Rotativo Crescita Imprese 2027 incollato dall'utente, approvato il 2027-04-10 (esempio), punto 5.3 dell'avviso (esempio)",
+      "data_fonte": "2027-04-10",
+      "fonti": []
+    },
+    {
+      "id": "l7",
+      "voce": "tasso_di_riferimento",
+      "descrizione": "condizioni della quota bancaria, come scritte",
+      "valore": "condizioni di mercato definite dalla banca convenzionata",
+      "numero": null,
+      "unita": null,
+      "testo_letto": "La quota bancaria è regolata alle condizioni di mercato definite dalla banca convenzionata.",
+      "riferimento_fonte": "punto 5.3 dell'avviso (esempio)",
+      "fonti_ids": [
+        "f1"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "avviso Fondo Rotativo Crescita Imprese 2027 incollato dall'utente, approvato il 2027-04-10 (esempio), punto 5.3 dell'avviso (esempio)",
+      "data_fonte": "2027-04-10",
+      "fonti": []
+    },
+    {
+      "id": "l8",
+      "voce": "durata",
+      "descrizione": "durata massima del finanziamento, come scritta",
+      "valore": "massima di 8 anni, comprensiva del preammortamento",
+      "numero": 8,
+      "unita": "anni",
+      "testo_letto": "Il finanziamento ha una durata massima di 8 anni, comprensiva del preammortamento.",
+      "riferimento_fonte": "punto 5.4 dell'avviso (esempio)",
+      "fonti_ids": [
+        "f1"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "avviso Fondo Rotativo Crescita Imprese 2027 incollato dall'utente, approvato il 2027-04-10 (esempio), punto 5.4 dell'avviso (esempio)",
+      "data_fonte": "2027-04-10",
+      "fonti": []
+    },
+    {
+      "id": "l9",
+      "voce": "preammortamento",
+      "descrizione": "preammortamento massimo, come scritto",
+      "valore": "massimo 24 mesi",
+      "numero": 24,
+      "unita": "mesi",
+      "testo_letto": "Il periodo di preammortamento ha una durata massima di 24 mesi.",
+      "riferimento_fonte": "punto 5.4 dell'avviso (esempio)",
+      "fonti_ids": [
+        "f1"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "avviso Fondo Rotativo Crescita Imprese 2027 incollato dall'utente, approvato il 2027-04-10 (esempio), punto 5.4 dell'avviso (esempio)",
+      "data_fonte": "2027-04-10",
+      "fonti": []
+    },
+    {
+      "id": "l10",
+      "voce": "modalita_di_rimborso",
+      "descrizione": "modalità di rimborso indicata dall'avviso",
+      "valore": "rate semestrali posticipate a quota capitale costante",
+      "numero": null,
+      "unita": null,
+      "testo_letto": "Il rimborso avviene in rate semestrali posticipate a quota capitale costante.",
+      "riferimento_fonte": "punto 5.5 dell'avviso (esempio)",
+      "fonti_ids": [
+        "f1"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "avviso Fondo Rotativo Crescita Imprese 2027 incollato dall'utente, approvato il 2027-04-10 (esempio), punto 5.5 dell'avviso (esempio)",
+      "data_fonte": "2027-04-10",
+      "fonti": []
+    },
+    {
+      "id": "l11",
+      "voce": "garanzie_richieste",
+      "descrizione": "garanzie indicate dall'avviso per ciascuna quota",
+      "valore": "nessuna garanzia reale sulla quota agevolata; garanzie sulla quota bancaria a richiesta della banca",
+      "numero": null,
+      "unita": null,
+      "testo_letto": "Sulla quota agevolata non sono richieste garanzie reali; la banca può richiedere garanzie sulla quota bancaria.",
+      "riferimento_fonte": "punto 6 dell'avviso (esempio)",
+      "fonti_ids": [
+        "f1"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "avviso Fondo Rotativo Crescita Imprese 2027 incollato dall'utente, approvato il 2027-04-10 (esempio), punto 6 dell'avviso (esempio)",
+      "data_fonte": "2027-04-10",
+      "fonti": []
+    },
+    {
+      "id": "l12",
+      "voce": "gestore_o_intermediario",
+      "descrizione": "soggetti che istruiscono la domanda, come indicati dall'avviso",
+      "valore": "gestore del Fondo e banca convenzionata, ciascuno per la propria quota",
+      "numero": null,
+      "unita": null,
+      "testo_letto": "Le domande sono istruite dal gestore del Fondo e dalla banca convenzionata, ciascuno per la propria quota.",
+      "riferimento_fonte": "punto 7 dell'avviso (esempio)",
+      "fonti_ids": [
+        "f1"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "avviso Fondo Rotativo Crescita Imprese 2027 incollato dall'utente, approvato il 2027-04-10 (esempio), punto 7 dell'avviso (esempio)",
+      "data_fonte": "2027-04-10",
+      "fonti": []
+    },
+    {
+      "id": "l13",
+      "voce": "regime_di_aiuto",
+      "descrizione": "regime indicato dall'avviso, come scritto",
+      "valore": "regolamento (UE) n. 2023/2831",
+      "numero": null,
+      "unita": null,
+      "testo_letto": "L'aiuto è concesso ai sensi del regolamento (UE) n. 2023/2831.",
+      "riferimento_fonte": "punto 8 dell'avviso (esempio)",
+      "fonti_ids": [
+        "f1"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "avviso Fondo Rotativo Crescita Imprese 2027 incollato dall'utente, approvato il 2027-04-10 (esempio), punto 8 dell'avviso (esempio)",
+      "data_fonte": "2027-04-10",
+      "fonti": []
+    },
+    {
+      "id": "l14",
+      "voce": "commissioni_e_costi",
+      "descrizione": "commissioni indicate nella scheda tecnica",
+      "valore": "nessuna commissione di istruttoria sulla quota agevolata",
+      "numero": null,
+      "unita": null,
+      "testo_letto": "Non sono previste commissioni di istruttoria sulla quota agevolata.",
+      "riferimento_fonte": "punto 2 della scheda tecnica (esempio)",
+      "fonti_ids": [
+        "f2"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "scheda tecnica delle condizioni allegata all'avviso, incollata dall'utente, approvata il 2027-04-10 (esempio), punto 2 della scheda tecnica (esempio)",
+      "data_fonte": "2027-04-10",
+      "fonti": []
+    },
+    {
+      "id": "l15",
+      "voce": "revoca_e_decadenza",
+      "descrizione": "casi di revoca indicati dall'avviso",
+      "valore": null,
+      "numero": null,
+      "unita": null,
+      "testo_letto": "Il finanziamento agevolato è revocato in caso di cessione dei beni finanziati prima del rimborso integrale.",
+      "riferimento_fonte": "punto 11 dell'avviso (esempio)",
+      "fonti_ids": [
+        "f1"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "avviso Fondo Rotativo Crescita Imprese 2027 incollato dall'utente, approvato il 2027-04-10 (esempio), punto 11 dell'avviso (esempio)",
+      "data_fonte": "2027-04-10",
+      "fonti": []
+    }
+  ],
+  "aritmetica": [
+    {
+      "id": "a1",
+      "operazione": "prodotto",
+      "operandi": [
+        "l3",
+        "l4"
+      ],
+      "risultato": 350000,
+      "descrizione": "prodotto dell'importo massimo letto per la quota agevolata letta: aritmetica sui valori indicati, non un importo concesso all'impresa"
+    }
+  ],
+  "documenti": [],
+  "fonti_da_consultare": [
+    {
+      "id": "f1",
+      "categoria": "avviso_o_bando",
+      "descrizione": "avviso Fondo Rotativo Crescita Imprese 2027 (esempio inventato)",
+      "testo_incollato": true,
+      "riferimento_fonte": "punti 4-11 (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente; data_fonte è la data di approvazione indicata nel testo; esaminato dalla skill",
+      "examined": true,
+      "source_ref": "avviso Fondo Rotativo Crescita Imprese 2027 incollato dall'utente, approvato il 2027-04-10 (esempio)",
+      "data_fonte": "2027-04-10",
+      "fonti": []
+    },
+    {
+      "id": "f2",
+      "categoria": "allegati_e_rettifiche",
+      "descrizione": "scheda tecnica delle condizioni allegata all'avviso (esempio inventato)",
+      "testo_incollato": true,
+      "riferimento_fonte": "punto 2 (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente; data_fonte è la data di approvazione indicata nel testo; esaminato dalla skill",
+      "examined": true,
+      "source_ref": "scheda tecnica delle condizioni allegata all'avviso, incollata dall'utente, approvata il 2027-04-10 (esempio)",
+      "data_fonte": "2027-04-10",
+      "fonti": []
+    }
+  ],
+  "questions": [],
+  "rinvii": [
+    {
+      "skill": "business-funding-eligibility-checker",
+      "motivo": "i requisiti dei beneficiari si mettono a confronto con le prove nella skill di ammissibilità"
+    },
+    {
+      "skill": "business-funding-financial-comparator",
+      "motivo": "il confronto con un contributo o con un prestito ordinario si fa nella skill di confronto economico"
+    },
+    {
+      "skill": "business-award-contract-manager",
+      "motivo": "la delibera e il contratto di finanziamento, quando arrivano, si registrano nella skill delle concessioni e dei contratti"
+    }
+  ],
+  "not_covered": [],
+  "refused": []
+}

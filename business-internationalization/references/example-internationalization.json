@@ -1,0 +1,332 @@
+{
+  "scheda_version": "1.0",
+  "request_summary": "Scheda della misura Fondo Mercati Esteri 2027 per l'impresa dell'utente, con i mercati obiettivo dichiarati e le condizioni lette nell'avviso e nella circolare incollati; dati inventati.",
+  "outcome": "COMPLETO",
+  "outcome_reason": null,
+  "misura": {
+    "value": "Fondo Mercati Esteri 2027, finanziamento con quota a fondo perduto per l'inserimento sui mercati esteri (esempio inventato)",
+    "status": "DICHIARATO",
+    "note": "dichiarato nel messaggio dell'utente del 2027-03-15",
+    "examined": false,
+    "source_ref": null,
+    "data_fonte": null,
+    "fonti": []
+  },
+  "soggetto": {
+    "value": "Cantine Ripalta S.r.l. (esempio inventato)",
+    "status": "DICHIARATO",
+    "note": "dichiarato nel messaggio dell'utente del 2027-03-15",
+    "examined": false,
+    "source_ref": null,
+    "data_fonte": null,
+    "fonti": []
+  },
+  "mercati": [
+    {
+      "id": "m1",
+      "paese_o_area": "Canada",
+      "modalita_di_ingresso": "distributore_o_agente",
+      "descrizione": "ingresso in Canada tramite un distributore, come dichiarato dall'utente",
+      "documenti_ids": [],
+      "status": "DICHIARATO",
+      "note": "dichiarato nel messaggio dell'utente del 2027-03-15: «vogliamo entrare in Canada con un distributore»",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    {
+      "id": "m2",
+      "paese_o_area": "Giappone",
+      "modalita_di_ingresso": "fiere_ed_eventi",
+      "descrizione": "partecipazione a fiere di settore in Giappone, come dichiarata dall'utente",
+      "documenti_ids": [],
+      "status": "DICHIARATO",
+      "note": "dichiarato nel messaggio dell'utente del 2027-03-15: «in Giappone partiamo dalle fiere di settore»",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    }
+  ],
+  "condizioni": [
+    {
+      "id": "x1",
+      "voce": "spese_ammissibili",
+      "descrizione": "categorie di spesa elencate dall'avviso",
+      "valore": "strutture commerciali, marketing e promozione nel paese di destinazione",
+      "numero": null,
+      "unita": null,
+      "testo_letto": "Sono ammissibili le spese per strutture commerciali, marketing e promozione nel paese di destinazione.",
+      "riferimento_fonte": "punto 4 dell'avviso (esempio)",
+      "fonti_ids": [
+        "f1"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "avviso Fondo Mercati Esteri 2027 incollato dall'utente, approvato il 2027-03-01 (esempio), punto 4 dell'avviso (esempio)",
+      "data_fonte": "2027-03-01",
+      "fonti": []
+    },
+    {
+      "id": "x2",
+      "voce": "paesi_ammessi_o_esclusi",
+      "descrizione": "paesi in cui l'avviso ammette le iniziative",
+      "valore": "paesi non appartenenti all'Unione europea",
+      "numero": null,
+      "unita": null,
+      "testo_letto": "Sono ammissibili iniziative realizzate in paesi non appartenenti all'Unione europea.",
+      "riferimento_fonte": "punto 3 dell'avviso (esempio)",
+      "fonti_ids": [
+        "f1"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "avviso Fondo Mercati Esteri 2027 incollato dall'utente, approvato il 2027-03-01 (esempio), punto 3 dell'avviso (esempio)",
+      "data_fonte": "2027-03-01",
+      "fonti": []
+    },
+    {
+      "id": "x3",
+      "voce": "importo_minimo",
+      "descrizione": "importo minimo del finanziamento indicato dall'avviso",
+      "valore": "10.000 euro",
+      "numero": 10000,
+      "unita": "euro",
+      "testo_letto": "Il finanziamento è concesso per un importo compreso tra 10.000 euro e 500.000 euro.",
+      "riferimento_fonte": "punto 5.1 dell'avviso (esempio)",
+      "fonti_ids": [
+        "f1"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "avviso Fondo Mercati Esteri 2027 incollato dall'utente, approvato il 2027-03-01 (esempio), punto 5.1 dell'avviso (esempio)",
+      "data_fonte": "2027-03-01",
+      "fonti": []
+    },
+    {
+      "id": "x4",
+      "voce": "importo_massimo",
+      "descrizione": "importo massimo del finanziamento indicato dall'avviso",
+      "valore": "500.000 euro",
+      "numero": 500000,
+      "unita": "euro",
+      "testo_letto": "Il finanziamento è concesso per un importo compreso tra 10.000 euro e 500.000 euro.",
+      "riferimento_fonte": "punto 5.1 dell'avviso (esempio)",
+      "fonti_ids": [
+        "f1"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "avviso Fondo Mercati Esteri 2027 incollato dall'utente, approvato il 2027-03-01 (esempio), punto 5.1 dell'avviso (esempio)",
+      "data_fonte": "2027-03-01",
+      "fonti": []
+    },
+    {
+      "id": "x5",
+      "voce": "quota_a_fondo_perduto",
+      "descrizione": "quota del finanziamento a fondo perduto, come scritta",
+      "valore": "fino al 10 per cento del finanziamento",
+      "numero": 10,
+      "unita": "percentuale",
+      "testo_letto": "Una quota fino al 10 per cento del finanziamento è concessa a fondo perduto.",
+      "riferimento_fonte": "punto 5.2 dell'avviso (esempio)",
+      "fonti_ids": [
+        "f1"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "avviso Fondo Mercati Esteri 2027 incollato dall'utente, approvato il 2027-03-01 (esempio), punto 5.2 dell'avviso (esempio)",
+      "data_fonte": "2027-03-01",
+      "fonti": []
+    },
+    {
+      "id": "x6",
+      "voce": "tasso_agevolato",
+      "descrizione": "tasso della parte da rimborsare, come scritto",
+      "valore": "10 per cento del tasso di riferimento UE",
+      "numero": 10,
+      "unita": "percentuale",
+      "testo_letto": "La parte da rimborsare è regolata a un tasso pari al 10 per cento del tasso di riferimento UE.",
+      "riferimento_fonte": "punto 5.3 dell'avviso (esempio)",
+      "fonti_ids": [
+        "f1"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "avviso Fondo Mercati Esteri 2027 incollato dall'utente, approvato il 2027-03-01 (esempio), punto 5.3 dell'avviso (esempio)",
+      "data_fonte": "2027-03-01",
+      "fonti": []
+    },
+    {
+      "id": "x7",
+      "voce": "durata",
+      "descrizione": "durata del finanziamento come scritta",
+      "valore": "4 anni, di cui 1 di preammortamento",
+      "numero": 4,
+      "unita": "anni",
+      "testo_letto": "Il finanziamento ha una durata di 4 anni, di cui 1 di preammortamento.",
+      "riferimento_fonte": "punto 5.4 dell'avviso (esempio)",
+      "fonti_ids": [
+        "f1"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "avviso Fondo Mercati Esteri 2027 incollato dall'utente, approvato il 2027-03-01 (esempio), punto 5.4 dell'avviso (esempio)",
+      "data_fonte": "2027-03-01",
+      "fonti": []
+    },
+    {
+      "id": "x8",
+      "voce": "garanzie_richieste",
+      "descrizione": "garanzia indicata dall'avviso",
+      "valore": "10 per cento dell'importo finanziato",
+      "numero": 10,
+      "unita": "percentuale",
+      "testo_letto": "L'impresa presta una garanzia pari al 10 per cento dell'importo finanziato.",
+      "riferimento_fonte": "punto 6 dell'avviso (esempio)",
+      "fonti_ids": [
+        "f1"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "avviso Fondo Mercati Esteri 2027 incollato dall'utente, approvato il 2027-03-01 (esempio), punto 6 dell'avviso (esempio)",
+      "data_fonte": "2027-03-01",
+      "fonti": []
+    },
+    {
+      "id": "x9",
+      "voce": "regime_di_aiuto",
+      "descrizione": "regime indicato dall'avviso, come scritto",
+      "valore": "regolamento (UE) n. 2023/2831",
+      "numero": null,
+      "unita": null,
+      "testo_letto": "L'agevolazione è concessa ai sensi del regolamento (UE) n. 2023/2831.",
+      "riferimento_fonte": "punto 7 dell'avviso (esempio)",
+      "fonti_ids": [
+        "f1"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "avviso Fondo Mercati Esteri 2027 incollato dall'utente, approvato il 2027-03-01 (esempio), punto 7 dell'avviso (esempio)",
+      "data_fonte": "2027-03-01",
+      "fonti": []
+    },
+    {
+      "id": "x10",
+      "voce": "rendicontazione",
+      "descrizione": "termine di rendicontazione indicato dalla circolare, come scritto",
+      "valore": "entro 12 mesi dalla conclusione del programma",
+      "numero": 12,
+      "unita": "mesi",
+      "testo_letto": "Le spese sono rendicontate entro 12 mesi dalla conclusione del programma.",
+      "riferimento_fonte": "punto 2 della circolare (esempio)",
+      "fonti_ids": [
+        "f2"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "circolare operativa allegata all'avviso, incollata dall'utente, approvata il 2027-03-01 (esempio), punto 2 della circolare (esempio)",
+      "data_fonte": "2027-03-01",
+      "fonti": []
+    },
+    {
+      "id": "x11",
+      "voce": "revoca_e_decadenza",
+      "descrizione": "caso di revoca indicato dall'avviso",
+      "valore": null,
+      "numero": null,
+      "unita": null,
+      "testo_letto": "Il finanziamento è revocato in caso di mancata realizzazione del programma nel paese indicato nella domanda.",
+      "riferimento_fonte": "punto 10 dell'avviso (esempio)",
+      "fonti_ids": [
+        "f1"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "avviso Fondo Mercati Esteri 2027 incollato dall'utente, approvato il 2027-03-01 (esempio), punto 10 dell'avviso (esempio)",
+      "data_fonte": "2027-03-01",
+      "fonti": []
+    }
+  ],
+  "aritmetica": [
+    {
+      "id": "a1",
+      "operazione": "prodotto",
+      "operandi": [
+        "x4",
+        "x5"
+      ],
+      "risultato": 50000,
+      "descrizione": "prodotto dell'importo massimo letto per la quota a fondo perduto letta: aritmetica sui valori indicati, non un importo attribuito all'impresa"
+    }
+  ],
+  "documenti": [],
+  "fonti_da_consultare": [
+    {
+      "id": "f1",
+      "categoria": "avviso_o_bando",
+      "descrizione": "avviso Fondo Mercati Esteri 2027 (esempio inventato)",
+      "testo_incollato": true,
+      "riferimento_fonte": "punti 3-10 (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente; data_fonte è la data di approvazione indicata nel testo; esaminato dalla skill",
+      "examined": true,
+      "source_ref": "avviso Fondo Mercati Esteri 2027 incollato dall'utente, approvato il 2027-03-01 (esempio)",
+      "data_fonte": "2027-03-01",
+      "fonti": []
+    },
+    {
+      "id": "f2",
+      "categoria": "allegati_e_rettifiche",
+      "descrizione": "circolare operativa allegata all'avviso (esempio inventato)",
+      "testo_incollato": true,
+      "riferimento_fonte": "punto 2 (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente; data_fonte è la data di approvazione indicata nel testo; esaminato dalla skill",
+      "examined": true,
+      "source_ref": "circolare operativa allegata all'avviso, incollata dall'utente, approvata il 2027-03-01 (esempio)",
+      "data_fonte": "2027-03-01",
+      "fonti": []
+    }
+  ],
+  "questions": [],
+  "rinvii": [
+    {
+      "skill": "internationalization-skills",
+      "motivo": "strategia di ingresso e analisi dei mercati obiettivo si trattano nel repo dedicato all'internazionalizzazione"
+    },
+    {
+      "skill": "business-soft-loans",
+      "motivo": "la parte da rimborsare si approfondisce nella skill sui prestiti agevolati"
+    },
+    {
+      "skill": "business-funding-eligibility-checker",
+      "motivo": "i requisiti dei beneficiari si mettono a confronto con le prove nella skill di ammissibilità"
+    }
+  ],
+  "not_covered": [],
+  "refused": []
+}

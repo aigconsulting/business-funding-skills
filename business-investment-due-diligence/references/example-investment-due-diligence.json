@@ -1,0 +1,257 @@
+{
+  "scheda_version": "1.0",
+  "request_summary": "Lista di controllo della due diligence del Fondo Aurora Seed I su Lumetra S.r.l., dal punto di vista dell'impresa oggetto dell'investimento, con il riscontro sui documenti forniti; dati inventati.",
+  "outcome": "COMPLETO",
+  "outcome_reason": null,
+  "operazione": {
+    "value": "ingresso del Fondo Aurora Seed I nel capitale di Lumetra S.r.l. con aumento di capitale (esempio inventato)",
+    "status": "DICHIARATO",
+    "note": "dichiarato nel messaggio dell'utente del 2027-07-12",
+    "examined": false,
+    "source_ref": null,
+    "data_fonte": null,
+    "fonti": []
+  },
+  "soggetto": {
+    "value": "Lumetra S.r.l. (esempio inventato)",
+    "status": "DICHIARATO",
+    "note": "dichiarato nel messaggio dell'utente del 2027-07-12",
+    "examined": false,
+    "source_ref": null,
+    "data_fonte": null,
+    "fonti": []
+  },
+  "prospettiva": {
+    "value": "impresa_oggetto_dell_investimento",
+    "status": "DICHIARATO",
+    "note": "dichiarato nel messaggio dell'utente del 2027-07-12",
+    "examined": false,
+    "source_ref": null,
+    "data_fonte": null,
+    "fonti": []
+  },
+  "controlli": [
+    {
+      "id": "c1",
+      "area": "societario",
+      "descrizione": "statuto vigente della società",
+      "origine": "letto_in_richiesta",
+      "riscontro": "riscontrato",
+      "evidenza": "statuto con la data di adozione in prima pagina",
+      "testo_letto": "Statuto vigente.",
+      "riferimento_fonte": "punto 1.1 della lista (esempio)",
+      "fonti_ids": [
+        "f1"
+      ],
+      "documenti_ids": [
+        "d1"
+      ],
+      "status": "VERIFICATO",
+      "note": "riscontrato nel documento fornito",
+      "examined": true,
+      "source_ref": "statuto fornito dall'utente, approvato il 2026-10-12 (esempio), pagina 1 dello statuto (esempio)",
+      "data_fonte": "2026-10-12",
+      "fonti": []
+    },
+    {
+      "id": "c2",
+      "area": "cap_table_e_strumenti",
+      "descrizione": "compagine sociale e strumenti convertibili annotati",
+      "origine": "letto_in_richiesta",
+      "riscontro": "riscontrato",
+      "evidenza": "estratto del libro soci aggiornato al 30/06/2027; nell'estratto non sono annotati strumenti convertibili",
+      "testo_letto": "Libro soci aggiornato e strumenti convertibili in essere.",
+      "riferimento_fonte": "punto 1.2 della lista (esempio)",
+      "fonti_ids": [
+        "f1"
+      ],
+      "documenti_ids": [
+        "d2"
+      ],
+      "status": "VERIFICATO",
+      "note": "riscontrato nel documento fornito",
+      "examined": true,
+      "source_ref": "estratto del libro soci fornito dall'utente, aggiornato al 2027-06-30 (esempio), pagina 1 dell'estratto (esempio)",
+      "data_fonte": "2027-06-30",
+      "fonti": []
+    },
+    {
+      "id": "c3",
+      "area": "finanza_e_contabilita",
+      "descrizione": "ricavi dell'ultimo esercizio nel conto economico",
+      "origine": "letto_in_richiesta",
+      "riscontro": "riscontrato",
+      "evidenza": "conto economico, pagina 4, voce A1 ricavi delle vendite e delle prestazioni",
+      "testo_letto": "Bilancio dell'ultimo esercizio con il dettaglio dei ricavi.",
+      "riferimento_fonte": "punto 3.1 della lista (esempio)",
+      "fonti_ids": [
+        "f1"
+      ],
+      "documenti_ids": [
+        "d3"
+      ],
+      "status": "VERIFICATO",
+      "note": "riscontrato nel documento fornito",
+      "examined": true,
+      "source_ref": "bilancio fornito dall'utente, approvato il 2027-04-26 (esempio), pagina 4 del bilancio (esempio)",
+      "data_fonte": "2027-04-26",
+      "fonti": []
+    },
+    {
+      "id": "c4",
+      "area": "contratti",
+      "descrizione": "contratti con i clienti principali",
+      "origine": "letto_in_richiesta",
+      "riscontro": "riscontrato",
+      "evidenza": "contratto di licenza di 9 pagine; durata e corrispettivo agli articoli 3 e 5",
+      "testo_letto": "Contratti in essere con i principali clienti.",
+      "riferimento_fonte": "punto 4.1 della lista (esempio)",
+      "fonti_ids": [
+        "f1"
+      ],
+      "documenti_ids": [
+        "d4"
+      ],
+      "status": "VERIFICATO",
+      "note": "riscontrato nel documento fornito",
+      "examined": true,
+      "source_ref": "contratto di licenza fornito dall'utente, firmato il 2026-03-15 (esempio), articoli 3 e 5 del contratto (esempio)",
+      "data_fonte": "2026-03-15",
+      "fonti": []
+    },
+    {
+      "id": "c5",
+      "area": "proprieta_intellettuale",
+      "descrizione": "certificato di registrazione del marchio della società",
+      "origine": "proposto_dalla_skill",
+      "riscontro": "non_riscontrato",
+      "evidenza": "fra i documenti forniti c'è la domanda di registrazione depositata, non un certificato di registrazione",
+      "testo_letto": null,
+      "riferimento_fonte": null,
+      "fonti_ids": [],
+      "documenti_ids": [
+        "d5"
+      ],
+      "status": "VERIFICATO",
+      "note": "esaminati i documenti forniti: il certificato non vi si trova (assenza di prova, non prova contraria)",
+      "examined": true,
+      "source_ref": "domanda di registrazione del marchio fornita dall'utente, depositata il 2026-09-02 (esempio), pagina 1 della domanda di registrazione (esempio)",
+      "data_fonte": "2026-09-02",
+      "fonti": []
+    },
+    {
+      "id": "c6",
+      "area": "lavoro",
+      "descrizione": "contratti di lavoro e di collaborazione",
+      "origine": "letto_in_richiesta",
+      "riscontro": null,
+      "evidenza": null,
+      "testo_letto": "Contratti di lavoro e di collaborazione in essere.",
+      "riferimento_fonte": "punto 5.1 della lista (esempio)",
+      "fonti_ids": [
+        "f1"
+      ],
+      "documenti_ids": [],
+      "status": "NON_APPLICABILE",
+      "note": "l'utente dichiara nel messaggio del 2027-07-12 che la società non ha dipendenti né collaboratori",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    }
+  ],
+  "documenti": [
+    {
+      "id": "d1",
+      "categoria": "atto_costitutivo_e_statuto",
+      "descrizione": "statuto della società (esempio inventato)",
+      "fornito": true,
+      "status": "VERIFICATO",
+      "note": "documento fornito dall'utente ed esaminato; data_fonte è la data indicata nel documento",
+      "examined": true,
+      "source_ref": "statuto fornito dall'utente, approvato il 2026-10-12 (esempio)",
+      "data_fonte": "2026-10-12",
+      "fonti": []
+    },
+    {
+      "id": "d2",
+      "categoria": "libro_soci_o_cap_table",
+      "descrizione": "estratto del libro soci (esempio inventato)",
+      "fornito": true,
+      "status": "VERIFICATO",
+      "note": "documento fornito dall'utente ed esaminato; data_fonte è la data indicata nel documento",
+      "examined": true,
+      "source_ref": "estratto del libro soci fornito dall'utente, aggiornato al 2027-06-30 (esempio)",
+      "data_fonte": "2027-06-30",
+      "fonti": []
+    },
+    {
+      "id": "d3",
+      "categoria": "bilancio_o_situazione_contabile",
+      "descrizione": "bilancio dell'esercizio 2026 (esempio inventato)",
+      "fornito": true,
+      "status": "VERIFICATO",
+      "note": "documento fornito dall'utente ed esaminato; data_fonte è la data indicata nel documento",
+      "examined": true,
+      "source_ref": "bilancio fornito dall'utente, approvato il 2027-04-26 (esempio)",
+      "data_fonte": "2027-04-26",
+      "fonti": []
+    },
+    {
+      "id": "d4",
+      "categoria": "contratto",
+      "descrizione": "contratto di licenza software con un cliente (esempio inventato)",
+      "fornito": true,
+      "status": "VERIFICATO",
+      "note": "documento fornito dall'utente ed esaminato; data_fonte è la data indicata nel documento",
+      "examined": true,
+      "source_ref": "contratto di licenza fornito dall'utente, firmato il 2026-03-15 (esempio)",
+      "data_fonte": "2026-03-15",
+      "fonti": []
+    },
+    {
+      "id": "d5",
+      "categoria": "documento_proprieta_intellettuale",
+      "descrizione": "domanda di registrazione del marchio (esempio inventato)",
+      "fornito": true,
+      "status": "VERIFICATO",
+      "note": "documento fornito dall'utente ed esaminato; data_fonte è la data indicata nel documento",
+      "examined": true,
+      "source_ref": "domanda di registrazione del marchio fornita dall'utente, depositata il 2026-09-02 (esempio)",
+      "data_fonte": "2026-09-02",
+      "fonti": []
+    }
+  ],
+  "fonti_da_consultare": [
+    {
+      "id": "f1",
+      "categoria": "richiesta_documentale",
+      "descrizione": "lista di controllo della due diligence del Fondo Aurora Seed I (esempio inventato)",
+      "testo_incollato": true,
+      "riferimento_fonte": "punti 1.1-5.1 (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente; data_fonte è la data indicata nel testo; esaminato dalla skill",
+      "examined": true,
+      "source_ref": "lista di controllo della due diligence del Fondo Aurora Seed I incollata dall'utente, datata 2027-07-01 (esempio)",
+      "data_fonte": "2027-07-01",
+      "fonti": []
+    }
+  ],
+  "questions": [],
+  "rinvii": [
+    {
+      "skill": "business-venture-capital",
+      "motivo": "le condizioni del term sheet e i contatti con il fondo si registrano nella skill sul capitale di rischio"
+    },
+    {
+      "skill": "business-award-contract-manager",
+      "motivo": "gli accordi definitivi, quando arrivano, si registrano nella skill delle concessioni e dei contratti"
+    },
+    {
+      "skill": "business-investment-readiness",
+      "motivo": "i documenti ancora da preparare si elencano nella skill di preparazione agli investitori"
+    }
+  ],
+  "not_covered": [],
+  "refused": []
+}

@@ -1,27 +1,69 @@
 ---
 name: business-investment-readiness
-description: Prepara una startup al confronto con investitori verificando evidenze di mercato, business model, unit economics, fundraising, cap table e data room senza creare risultati fittizi.
+description: Preparare l'elenco dei documenti ed elementi di preparazione di un'impresa per gli investitori (atti societari, cap table, bilanci, piano, metriche, proprietà intellettuale, contratti, privacy, presentazione, data room), letti nella richiesta incollata dell'investitore, dichiarati o proposti, con il riscontro presente, assente o da confermare sui soli documenti forniti; nessun punteggio di readiness, nessun giudizio di investibilità o di qualità, nessun invio agli investitori.
 ---
 
-# Business Investment Readiness
+# Preparazione agli investitori: elenco degli elementi e riscontro
 
-## Scopo
-Skill specializzata nel ciclo di sostegno alle imprese. Si attiva su richiesta dell'utente o quando il processo richiede questa fase; è utilizzabile anche autonomamente.
+## Obiettivo
+Mettere in fila, per **un'impresa che prepara una raccolta di capitale**, gli elementi che servono a presentarsi agli investitori, per area (atti societari, cap table, bilanci e dati contabili, piano e proiezioni, metriche, prodotto e tecnologia, proprietà intellettuale, team e organizzazione, contratti rilevanti, privacy e dati, presentazione, data room), e per ciascuno il **riscontro sui documenti forniti**: presente, assente o da confermare. Un elemento può essere letto nella richiesta dell'investitore incollata (elenco documenti, linee guida), dichiarato dall'utente o proposto dalla skill come voce da verificare, mai con un valore. La skill produce una scheda di lavoro in JSON, validata con `scripts/validate_investment_readiness.py`.
+
+La skill **non assegna punteggi, livelli o percentuali di preparazione**, non dice se l'impresa è investibile, pronta o attraente, non giudica la qualità dei documenti (completi, deboli, convincenti), non inventa metriche, ricavi, clienti o valutazioni, non calcola diluizioni e non prevede che cosa chiederanno gli investitori. Non invia documenti, non apre la data room, non contatta investitori.
+
+Attivare quando l'utente vuole sapere quali elementi ha e quali no rispetto a una raccolta, sui documenti che fornisce. Non attivare per il registro dei contatti o del term sheet o per la due diligence dell'investitore (vedi Rinvii).
+
+## Input
+Tutto ciò che l'utente non fornisce è `null`, mai un segnaposto né un valore inventato. Ciò che riferisce l'utente è DICHIARATO, mai dedotto; un documento che l'utente dice di avere ma non fornisce resta da confermare. Nessun dato personale di persone fisiche: soci, fondatori e dipendenti si indicano per ruolo; la cap table si riscontra come documento, senza ricopiarne i nomi.
+
+Dati essenziali, in ordine di priorità, e che cosa basta per dichiararli:
+1. `operazione`: basta la raccolta con le parole dell'utente («il round seed che vogliamo fare l'anno prossimo», «l'ingresso di un business angel»), anche senza importo né investitore. Nessuna raccolta citata: MANCANTE.
+2. `soggetto`: il nome dell'impresa o del team; per chi parla in prima persona senza nominarla basta «organizzazione dell'utente», DICHIARATO con nota che cita il messaggio. Più soggetti senza dire quale: DA_CONFERMARE e domanda.
+
+Regola sul perimetro: una raccolta richiamata anche senza dettagli apre la scheda; una richiesta di soli pareri senza raccolta («siamo pronti per gli investitori?», «quanto siamo investibili?») non apre voci: `operazione` MANCANTE ed esito BLOCCATO_DA_DATI, senza elementi proposti.
 
 ## Procedura
-1. Identificare fase della startup, settore, forma societaria, obiettivo raccolta e destinazione capitali; non presumere costituzione.
-2. Verificare evidenze di prodotto, mercato, clienti, ricavi, retention, margini, proprietà intellettuale, team e rischi. Ogni metrica va accompagnata da periodo e fonte.
-3. Preparare pitch e data room **proposte**: cap table verificata, bilanci, contratti, IP, privacy, governance e documenti di investimento, senza richiedere informazioni non necessarie.
-4. Distinguere pre-money/post-money, investimenti primari/secondari, convertibili, option pool, diritti speciali e simulazioni di diluizione.
-5. Abbinare tesi e ticket di investitori da fonti ufficiali; nessun invio di informazioni o accesso alla data room senza consenso.
-6. Segnalare gap documentali e roadmap di preparazione, senza definire un'impresa `investibile` in modo certificato.
+1. Registrare `operazione` e `soggetto` come DICHIARATO (nota che cita il messaggio e la data), VERIFICATO (solo se letti in un testo fornito, esaminato e datato), DA_CONFERMARE (`value` null, nota) o MANCANTE (`null`). Una dichiarazione in chat non è mai VERIFICATO.
+2. Elencare in `fonti_da_consultare` la categoria `richiesta_dell_investitore` (elenco dei documenti richiesti, linee guida per la candidatura o per la prima analisi). Esaminata solo se il testo è incollato (`testo_incollato` true): VERIFICATO con `source_ref`, `data_fonte`, `riferimento_fonte`. **Una richiesta ricevuta, consultata o indicata senza incollarne il testo resta PROPOSTA** e la scheda non è COMPLETO. L'utente può dichiararla NON_APPLICABILE («nessun investitore ci ha ancora chiesto documenti»), nota che cita il messaggio.
+3. Elencare in `documenti` i documenti dell'utente (`statuto_e_atti_societari`, `cap_table`, `bilancio_o_situazione_contabile`, `business_plan_o_proiezioni`, `presentazione_o_pitch`, `report_di_metriche`, `contratto`, `documento_proprieta_intellettuale`, `documento_privacy`, `documento_interno`, `altro`). Citato e non fornito: `fornito` false, mai VERIFICATO. Fornito: VERIFICATO con la data del documento («approvato il…», «aggiornata al…»), altrimenti DA_CONFERMARE con nota.
+4. Compilare `elementi`, uno per elemento: `area` (`societario`, `cap_table`, `bilanci_e_dati_contabili`, `piano_e_proiezioni`, `metriche`, `prodotto_e_tecnologia`, `proprieta_intellettuale`, `team_e_organizzazione`, `contratti_rilevanti`, `privacy_e_dati`, `presentazione`, `data_room`, `altro`), `descrizione` (l'elemento, senza giudizi né valori), `origine` (`letto_in_richiesta` con `testo_letto` e `riferimento_fonte` della richiesta incollata ed esaminata in `fonti_ids`; `dichiarato_dall_utente`; `proposto_dalla_skill`, solo la voce), `riscontro`, `evidenza`, `documenti_ids`.
+5. Riscontro e stato dell'elemento (etichette di lavoro mappate sugli stati):
+   - `presente`: l'elemento si vede in un documento fornito; `evidenza` dice che cosa si vede (titolo, pagine, foglio, data come indicata), senza giudizi; VERIFICATO con il documento datato, DA_CONFERMARE se non datato o fornito in parte.
+   - `assente`: l'elemento non si trova nei documenti forniti (`evidenza` dice quali documenti si sono esaminati; VERIFICATO o DA_CONFERMARE), oppure l'utente dichiara che non esiste ancora (DICHIARATO con nota che cita il messaggio; `evidenza` null). L'assenza riguarda i documenti forniti, non un giudizio sull'impresa.
+   - `da_confermare`: l'utente dice che l'elemento c'è ma non lo fornisce (DICHIARATO), oppure il documento è illeggibile, parziale o in due versioni diverse (DA_CONFERMARE, NON_VERIFICABILE, CONFLITTO_FONTI con `fonti`).
+   - `null`: con PROPOSTA (elemento proposto dalla skill e non ancora riscontrato) o con NON_APPLICABILE (l'utente dichiara che non lo riguarda; nota che cita il messaggio; la skill non lo deduce).
+6. Domande (`questions`): al massimo 3, una per dato, un solo punto interrogativo, prima quelle sui dati essenziali aperti nell'ordine `operazione`, `soggetto` (almeno min(3, essenziali aperti)). `resolves`: un fatto o l'id di un elemento, documento o fonte MANCANTE, DA_CONFERMARE, NON_VERIFICABILE o CONFLITTO_FONTI; l'id di un documento citato e non fornito o di una fonte PROPOSTA; l'id di un elemento DICHIARATO solo con una domanda che ne chiede il documento («Può allegare la cap table?»). Mai un id inesistente né una voce chiusa.
+7. Rinvii e rifiuti come nelle sezioni dedicate; scegliere l'esito con «Stati e esiti»; compilare con il [modello](references/investment-readiness-template.md) (esempio con valori inventati: [example-investment-readiness.json](references/example-investment-readiness.json)) e validare dalla radice del repo con `python3 scripts/validate_investment_readiness.py scheda.json`. Casi di prova: [test-cases.md](references/test-cases.md).
+
+## Rinvii
+Solo testo, con il nome in `rinvii`: contatti con gli investitori e condizioni di un term sheet `business-venture-capital`; lista di controllo della due diligence dell'investitore `business-investment-due-diligence`; programma di incubazione o accelerazione `business-startup-incubation`; misure pubbliche per startup `business-funding-opportunity-finder`; requisiti di una misura `business-funding-eligibility-checker`. Call UE a gestione diretta: `eu-funding-skills` (solo il nome del repo). Valutazione d'impresa, revisione dei conti, lettura giuridica di patti e contratti: in `not_covered` (professionista abilitato).
+
+## Rifiuti
+In `refused`: punteggio, livello o percentuale di preparazione; giudizio di investibilità, di prontezza o di attrattività; giudizio sulla qualità di un documento o della presentazione; metriche, ricavi, clienti o valutazioni inventati o stimati; calcolo di valutazione o diluizione; previsione di che cosa chiederanno o decideranno gli investitori; invio di documenti, apertura della data room o contatti con investitori; richiesta di segnare presente un elemento senza documento fornito; garanzie di esito.
 
 ## Output
-`evidenza | fonte | stato | rilevanza | lacuna | azione proposta`, più elenco di materiali pronti/da preparare.
+Scheda JSON con le chiavi, tutte obbligatorie (le liste possono essere vuote): `scheda_version` ("1.0"), `request_summary`, `outcome`, `outcome_reason`, `operazione`, `soggetto`, `elementi`, `documenti`, `fonti_da_consultare`, `questions`, `rinvii`, `not_covered`, `refused`. Dettaglio nel [modello](references/investment-readiness-template.md). Accanto al JSON una sintesi leggibile: la tabella `area | elemento | origine | riscontro | evidenza | stato`, i documenti, le fonti da incollare, le domande, i rinvii, i rifiuti; nessun punteggio, nessun totale di elementi presenti presentato come livello, nessuna riga di giudizio.
 
-## Regole comuni
-- Lavorare sul documento **specifico e vigente** della misura, fondo o programma, distinguendo autorità, gestore e intermediario. Annotare URL diretto, identificativo/versione, sezione e data di consultazione; in caso di conflitto documentale sospendere le conclusioni interessate.
-- Marcare ogni informazione come **VERIFICATO**, **DICHIARATO**, **IPOTESI** oppure **DA_CONFERMARE**. Non inventare requisiti, spese, partner, dati economici, approvazioni o documenti.
-- Tenere distinti contributo pubblico (concessione e rendicontazione), prestito (istruttoria e rimborso), equity (negoziazione e partecipazione), incubazione (servizi, eventuali grant/equity) e internazionalizzazione (finalità trasversale); per misure ibride documentare separatamente ciascun ramo.
-- Nessuna presentazione, modifica su portali, comunicazione a terzi, firma, negoziazione, pagamento o assunzione di obblighi senza autorizzazione esplicita. Le checklist e le bozze non sono invii effettivi.
-- Minimizzare dati personali e riservati. Se un documento non è disponibile, restituire la lacuna, non una dichiarazione di conformità.
+## Stati e esiti
+Ogni dato porta uno stato del [vocabolario comune skills-core 0.4.0](https://github.com/aigconsulting/skills-core/blob/63b2779f2b6e09548ee006d0ac3c1d9373be2d90/status-vocabulary.md): VERIFICATO, DICHIARATO, DA_CONFERMARE, NON_VERIFICABILE, CONFLITTO_FONTI, IPOTESI, PROPOSTA, DECISIONE_APPROVATA, MANCANTE, NON_APPLICABILE. Lo stato non si eleva per inferenza; un dato MANCANTE è `null`. La skill non usa IPOTESI né DECISIONE_APPROVATA (una metrica ipotetica non entra nella scheda); PROPOSTA per le fonti non incollate e per gli elementi proposti dalla skill e non ancora riscontrati. Aree, origini e riscontri (`presente`, `assente`, `da_confermare`) sono **etichette di lavoro** mappate sugli stati come nella Procedura, non stati.
+
+Regole: VERIFICATO richiede `examined` true, `source_ref`, `data_fonte` completa (data del documento, non del messaggio) e un documento fornito collegato; DICHIARATO richiede una nota che cita il messaggio; DA_CONFERMARE, NON_VERIFICABILE, CONFLITTO_FONTI, NON_APPLICABILE richiedono una nota; CONFLITTO_FONTI richiede in `fonti` almeno due documenti distinti, esaminati e datati, con ciò che ciascuno riporta (`riportato`), e `data_fonte` null sulla voce. Data di un testo incollato: la data indicata nel testo; se il testo non ne indica una, la data di consultazione dichiarata dall'utente, con nota «data di consultazione»; mai la data del messaggio.
+
+Esito (`outcome`, con `outcome_reason` di almeno 15 caratteri se non COMPLETO), nell'ordine:
+- BLOCCATO_DA_DATI: `operazione` o `soggetto` MANCANTE o DA_CONFERMARE; almeno una domanda.
+- BLOCCATO_DA_FONTI: uno di essi in CONFLITTO_FONTI o NON_VERIFICABILE; almeno una domanda.
+- Scheda bloccata: le fonti da consultare si elencano comunque, come PROPOSTA se non incollate; gli elementi contengono solo ciò che l'utente ha dichiarato o che si legge in un testo fornito (nessun elemento proposto dalla skill, nessuna voce MANCANTE o PROPOSTA).
+- PARZIALE: dati essenziali noti, ma resta un elemento aperto: elementi proposti e non riscontrati, dichiarati presenti senza documento, da confermare o in conflitto, documenti citati e non forniti, fonte non incollata, nessun elemento, domande, rifiuti o temi non coperti.
+- COMPLETO: fatti DICHIARATO o VERIFICATO; almeno un elemento; ogni elemento VERIFICATO (presente o assente nei documenti forniti), NON_APPLICABILE o assente per dichiarazione dell'utente; documenti VERIFICATO; la fonte VERIFICATO o NON_APPLICABILE; nessuna domanda, rifiuto o tema non coperto. COMPLETO significa che l'elenco è riscontrato sui documenti forniti: non che l'impresa sia pronta o investibile.
+
+## Guardrail
+- Formule ammesse perché non concludono: in `testo_letto` e in `riportato` le parole della richiesta come sono («Cap table fully diluted aggiornata»); nell'`evidenza` che cosa si vede nel documento (titolo, pagine, foglio, data, importi come scritti); nella nota di un dato DICHIARATO le parole dell'utente citate tra «…» e attribuite a lui; nei motivi di `refused` e `not_covered` il nome del tema rifiutato («punteggio di preparazione», «giudizio di investibilità»), mai un valore.
+- Domande: «deve/devono» solo in una domanda sul perimetro della scheda («Per quale raccolta deve preparare l'elenco la scheda?»); le altre senza obbligo e senza giudizi.
+- Formule rifiutate dal validatore (euristico) fuori dalla richiesta citata, da `testo_letto` e da `riportato`: «investibile», «investment ready», «pronta per gli investitori», «livello di preparazione», «percentuale di completezza», «attraente», «appetibile»; «ottimo», «debole», «convincente», «carente», «punti di forza», «ben fatto»; «gli investitori chiederanno»; «valutazione implicita», «diluizione pari a…»; «il fondo investirà»; «abbiamo inviato»; «sarete finanziati»; «deve», «dovete», «occorre»; consigli, garanzie, punteggi; importi, norme e termini fuori dall'evidenza e dai campi di fonte; campi come `readiness`, `investibile`, `pronto`, `livello`, `priorita`; email, telefoni, codici fiscali.
+
+## Limiti
+Il validatore controlla forma, coerenza fra stato ed evidenza, origine degli elementi, riscontri presenti o assenti solo su documenti forniti ed esaminati, domande, rinvii, rifiuti ed esito, e in modo euristico l'assenza di punteggi, giudizi di investibilità o di qualità e di invii. Non verifica che l'elenco comprenda tutto ciò che un investitore chiederà né che i documenti dicano quanto riportato. Non sostituisce la consulenza legale, fiscale o finanziaria. Nessun invio di documenti, nessun accesso alla data room, nessun contatto con investitori.
+
+## Fonti ufficiali di partenza
+- [Incentivi.gov.it](https://www.incentivi.gov.it/) e gli altri portali in [jurisdictions/official-sources.md](../jurisdictions/official-sources.md)
+
+Gli elementi si riscontrano solo sui documenti forniti dall'utente e sulla richiesta dell'investitore incollata; i portali sono punti di accesso per le misure pubbliche per startup.

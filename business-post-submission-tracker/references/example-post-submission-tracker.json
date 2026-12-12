@@ -1,0 +1,193 @@
+{
+  "scheda_version": "1.0",
+  "request_summary": "Registro degli eventi dopo la presentazione della domanda sull'avviso Transizione Verde Imprese 2027: protocollo, richiesta di integrazioni, risposta dell'impresa, graduatoria; documenti forniti e pagina della misura incollata; dati inventati.",
+  "outcome": "COMPLETO",
+  "outcome_reason": null,
+  "misura": {
+    "value": "Avviso Transizione Verde Imprese 2027 (esempio inventato)",
+    "status": "DICHIARATO",
+    "note": "dichiarato nel messaggio dell'utente del 2027-07-05",
+    "examined": false,
+    "source_ref": null,
+    "data_fonte": null,
+    "fonti": []
+  },
+  "soggetto": {
+    "value": "Officine Valtorta S.r.l. (esempio inventato)",
+    "status": "DICHIARATO",
+    "note": "dichiarato nel messaggio dell'utente del 2027-07-05",
+    "examined": false,
+    "source_ref": null,
+    "data_fonte": null,
+    "fonti": []
+  },
+  "eventi": [
+    {
+      "id": "e1",
+      "tipo_evento": "ricevuta_o_protocollo",
+      "descrizione": "ricevuta di protocollo della domanda presentata sulla piattaforma regionale",
+      "data": "25 marzo 2027",
+      "testo_letto": "Domanda acquisita al protocollo n. TVI-0451 in data 25/03/2027.",
+      "riferimento_fonte": "testo della ricevuta, riga 1 (esempio)",
+      "fonti_ids": [],
+      "documenti_ids": [
+        "d1"
+      ],
+      "status": "VERIFICATO",
+      "note": "letto nella ricevuta fornita; la ricevuta attesta l'acquisizione, non l'esito",
+      "examined": true,
+      "source_ref": "ricevuta di protocollo generata dalla piattaforma il 2027-03-25 (esempio)",
+      "data_fonte": "2027-03-25",
+      "fonti": []
+    },
+    {
+      "id": "e2",
+      "tipo_evento": "richiesta_integrazioni",
+      "descrizione": "richiesta di integrazioni dell'ente sui preventivi",
+      "data": "10 maggio 2027",
+      "testo_letto": "Si chiede di trasmettere i preventivi aggiornati. Le integrazioni sono trasmesse entro 10 giorni dal ricevimento della presente comunicazione.",
+      "riferimento_fonte": "comunicazione dell'ente, punto 1 e punto 2 (esempio)",
+      "fonti_ids": [],
+      "documenti_ids": [
+        "d2"
+      ],
+      "status": "VERIFICATO",
+      "note": "letto nella comunicazione fornita",
+      "examined": true,
+      "source_ref": "comunicazione dell'ente inviata il 2027-05-10 (esempio)",
+      "data_fonte": "2027-05-10",
+      "fonti": []
+    },
+    {
+      "id": "e3",
+      "tipo_evento": "risposta_dell_impresa",
+      "descrizione": "trasmissione delle integrazioni da parte dell'impresa, come attestata dalla ricevuta di consegna",
+      "data": "17 maggio 2027",
+      "testo_letto": "Il messaggio è stato consegnato alla casella del destinatario il 17/05/2027.",
+      "riferimento_fonte": "ricevuta di consegna, riga 2 (esempio)",
+      "fonti_ids": [],
+      "documenti_ids": [
+        "d3"
+      ],
+      "status": "VERIFICATO",
+      "note": "letto nella ricevuta di consegna fornita; la skill non ne redige il contenuto",
+      "examined": true,
+      "source_ref": "ricevuta di consegna della posta certificata del 2027-05-17 (esempio)",
+      "data_fonte": "2027-05-17",
+      "fonti": []
+    },
+    {
+      "id": "e4",
+      "tipo_evento": "graduatoria",
+      "descrizione": "pubblicazione della graduatoria sulla pagina ufficiale della misura",
+      "data": "1 luglio 2027",
+      "testo_letto": "Graduatoria approvata con decreto del 1 luglio 2027: Officine Valtorta S.r.l., posizione 14, ammessa a finanziamento.",
+      "riferimento_fonte": "pagina ufficiale, sezione graduatorie (esempio)",
+      "fonti_ids": [
+        "f2"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nella pagina incollata; la graduatoria non è il provvedimento di concessione né l'erogazione",
+      "examined": true,
+      "source_ref": "pagina ufficiale della misura incollata dall'utente, graduatoria pubblicata il 2027-07-01 (esempio)",
+      "data_fonte": "2027-07-01",
+      "fonti": []
+    }
+  ],
+  "termini": [
+    {
+      "id": "t1",
+      "evento_id": "e2",
+      "descrizione": "termine per trasmettere le integrazioni indicato dall'ente",
+      "value": "entro 10 giorni dal ricevimento della presente comunicazione",
+      "testo_letto": "Le integrazioni sono trasmesse entro 10 giorni dal ricevimento della presente comunicazione.",
+      "riferimento_fonte": "comunicazione dell'ente, punto 2 (esempio)",
+      "fonti_ids": [],
+      "documenti_ids": [
+        "d2"
+      ],
+      "status": "VERIFICATO",
+      "note": "letto nella comunicazione fornita, come scritto; la skill non lo converte in una data",
+      "examined": true,
+      "source_ref": "comunicazione dell'ente inviata il 2027-05-10 (esempio)",
+      "data_fonte": "2027-05-10",
+      "fonti": []
+    }
+  ],
+  "documenti": [
+    {
+      "id": "d1",
+      "categoria": "ricevuta_o_protocollo",
+      "descrizione": "ricevuta di protocollo della domanda",
+      "fornito": true,
+      "status": "VERIFICATO",
+      "note": "documento fornito dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "ricevuta di protocollo generata dalla piattaforma il 2027-03-25 (esempio)",
+      "data_fonte": "2027-03-25",
+      "fonti": []
+    },
+    {
+      "id": "d2",
+      "categoria": "comunicazione_ente",
+      "descrizione": "comunicazione dell'ente con la richiesta di integrazioni",
+      "fornito": true,
+      "status": "VERIFICATO",
+      "note": "documento fornito dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "comunicazione dell'ente inviata il 2027-05-10 (esempio)",
+      "data_fonte": "2027-05-10",
+      "fonti": []
+    },
+    {
+      "id": "d3",
+      "categoria": "risposta_dell_impresa",
+      "descrizione": "ricevuta di consegna della posta certificata con le integrazioni",
+      "fornito": true,
+      "status": "VERIFICATO",
+      "note": "documento fornito dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "ricevuta di consegna della posta certificata del 2027-05-17 (esempio)",
+      "data_fonte": "2027-05-17",
+      "fonti": []
+    }
+  ],
+  "fonti_da_consultare": [
+    {
+      "id": "f1",
+      "categoria": "avviso_o_bando",
+      "descrizione": "testo dell'avviso Transizione Verde Imprese 2027, parte sull'istruttoria (esempio inventato)",
+      "testo_incollato": true,
+      "riferimento_fonte": "punto 8 (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente; data_fonte è la data di approvazione indicata nel testo; esaminato dalla skill",
+      "examined": true,
+      "source_ref": "avviso incollato dall'utente, approvato il 2026-11-14 (esempio)",
+      "data_fonte": "2026-11-14",
+      "fonti": []
+    },
+    {
+      "id": "f2",
+      "categoria": "pagina_ufficiale_misura",
+      "descrizione": "pagina ufficiale della misura con la graduatoria (esempio inventato)",
+      "testo_incollato": true,
+      "riferimento_fonte": "sezione graduatorie (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente; data_fonte è la data di pubblicazione indicata nella pagina; esaminato dalla skill",
+      "examined": true,
+      "source_ref": "pagina ufficiale della misura incollata dall'utente, graduatoria pubblicata il 2027-07-01 (esempio)",
+      "data_fonte": "2027-07-01",
+      "fonti": []
+    }
+  ],
+  "questions": [],
+  "rinvii": [
+    {
+      "skill": "business-award-contract-manager",
+      "motivo": "l'atto di concessione, quando arriva, si legge nella skill sugli atti e sui contratti"
+    }
+  ],
+  "not_covered": [],
+  "refused": []
+}

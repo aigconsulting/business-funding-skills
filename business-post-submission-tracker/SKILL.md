@@ -1,26 +1,65 @@
 ---
 name: business-post-submission-tracker
-description: Ricostruisce in sola lettura comunicazioni, protocolli, integrazioni, graduatorie ed esiti successivi alla candidatura con fonte e data, senza monitoraggi automatici.
+description: Tenere il registro degli eventi dopo l'invio di una domanda a una misura di sostegno alle imprese (presentazione, protocollo, richieste di integrazione, risposte dell'impresa, comunicazioni dell'ente, graduatorie, provvedimenti) con date lette nei documenti forniti o dichiarate dall'utente, in ordine cronologico; termini dell'ente come scritti, nessun termine calcolato, nessuna previsione di esito o di tempi, nessuna risposta all'ente redatta come inviata.
 ---
 
-# Business Post-Submission Tracker
+# Dopo l'invio: registro degli eventi
 
-## Scopo
-Skill specializzata nel ciclo di sostegno alle imprese. Si attiva su richiesta dell'utente o quando il processo richiede questa fase; è utilizzabile anche autonomamente.
+## Obiettivo
+Ricostruire, in ordine di data, **che cosa è successo dopo l'invio** della domanda: presentazione, ricevuta o protocollo, richieste di integrazione, risposte dell'impresa, comunicazioni dell'ente, graduatorie, provvedimenti. Ogni evento porta la data **come si legge** nel documento fornito (ricevuta, comunicazione, pagina ufficiale incollata) o **come la dichiara** l'utente; ogni termine indicato dall'ente si riporta **come scritto** («entro 10 giorni dal ricevimento»). La skill produce una scheda di lavoro in JSON, validata con `scripts/validate_post_submission_tracker.py`.
+
+La skill **non calcola termini** (non converte «entro 10 giorni dal ricevimento» in una data, non conta i giorni che mancano), **non prevede** esiti né tempi dell'istruttoria («la graduatoria uscirà a breve», «di solito l'ente risponde in un mese»), non presume il silenzio-assenso, non redige né invia risposte all'ente e non dà per inviata una risposta che l'utente non documenta. Graduatoria, concessione ed erogazione non sono equivalenti: la skill registra ciò che il documento dice, senza concludere che l'impresa sia finanziata. Lo stato di invio non verificato delle versioni precedenti di questa skill è abolito: una presentazione senza ricevuta è un evento DICHIARATO.
+
+Attivare quando l'utente ha presentato una domanda e vuole tenere traccia di ricevute, comunicazioni e graduatorie. Non attivare per i controlli prima dell'invio o per leggere l'atto di concessione (vedi Rinvii).
+
+## Input
+Tutto ciò che l'utente non fornisce è `null`, mai un segnaposto né un valore inventato. Ciò che riferisce l'utente è DICHIARATO, mai dedotto; ciò che riferisce di un terzo («l'ente al telefono ci ha detto che siamo in graduatoria») è DICHIARATO con nota sulla provenienza, mai VERIFICATO finché il documento non è fornito ed esaminato. Nessun dato personale di persone fisiche: i funzionari e i referenti si indicano per ruolo.
+
+Dati essenziali, in ordine di priorità, e che cosa basta per dichiararli:
+1. `misura`: basta il nome o il riferimento dell'avviso con le parole dell'utente («il bando regionale sull'efficienza energetica»), oppure il titolo letto in un testo incollato. Nessuna misura citata: MANCANTE.
+2. `soggetto`: il nome dell'impresa o dell'ente che ha presentato la domanda; per chi parla in prima persona senza nominarla basta «organizzazione dell'utente», DICHIARATO con nota che cita il messaggio. Più soggetti senza dire quale: DA_CONFERMARE e domanda.
+
+Regola sul perimetro: una domanda o una misura richiamate anche senza nome aprono la scheda con le parole dell'utente e con gli eventi che dichiara; una richiesta di soli pareri senza misura («quando ci pagano?», «passeremo?») non apre voci: `misura` MANCANTE ed esito BLOCCATO_DA_DATI. Gli eventi si registrano **solo** come dichiarati o letti: la skill non apre eventi attesi.
 
 ## Procedura
-1. Raccogliere codice domanda, data/canale di presentazione e **ricevuta realmente fornita**; altrimenti stato `INVIO_NON_VERIFICATO`.
-2. Ordinare cronologicamente comunicazioni verificabili (protocollazione, ammissibilità formale, richiesta integrazioni, valutazione, graduatoria, delibera, proposta di investimento) mantenendo documenti originali.
-3. Per ogni richiesta registrare emittente, termine, fuso, contenuto, allegati e stato di riscontro; non presumere silenzio-assenso salvo disciplina esplicita.
-4. Distinguere ammesso in graduatoria, finanziato, concesso, liquidato, delibera di credito, term sheet e investimento perfezionato: non sono equivalenti.
-5. Segnalare eventi documentati, dati mancanti e azioni da valutare; nessun accesso automatico al portale e nessuna risposta inviata.
+1. Registrare `misura` e `soggetto` come DICHIARATO (nota che cita il messaggio e la data), VERIFICATO (solo se letti in un testo fornito, esaminato e datato), DA_CONFERMARE (`value` null, nota) o MANCANTE (`null`). Una dichiarazione in chat non è mai VERIFICATO.
+2. Elencare in `fonti_da_consultare` le categorie `avviso_o_bando` (parte sull'istruttoria, integrazioni, graduatorie) e `pagina_ufficiale_misura` (comunicati e graduatorie pubblicati). Esaminata solo se il testo è incollato (`testo_incollato` true): VERIFICATO con `source_ref`, `data_fonte`, `riferimento_fonte`. **Una pagina o un avviso consultati o scaricati senza incollarne il testo restano PROPOSTA** e non danno eventi letti. Testo incollato senza data: `data_fonte` null, DA_CONFERMARE con nota. L'utente può dichiarare una categoria NON_APPLICABILE («l'ente comunica la graduatoria solo per posta certificata»), nota che cita il messaggio.
+3. Elencare in `documenti` ricevute e protocolli (`ricevuta_o_protocollo`), comunicazioni dell'ente (`comunicazione_ente`), graduatorie o provvedimenti ricevuti (`graduatoria_o_provvedimento`), risposte dell'impresa con la loro ricevuta (`risposta_dell_impresa`), altro. Citato e non fornito: `fornito` false, mai VERIFICATO. Fornito: VERIFICATO con la data del documento (anche «inviata il…», «generata il…»), altrimenti DA_CONFERMARE con nota.
+4. Compilare `eventi`, in ordine di data: `tipo_evento` (`presentazione`, `ricevuta_o_protocollo`, `richiesta_integrazioni`, `risposta_dell_impresa`, `comunicazione_ente`, `graduatoria`, `provvedimento`, `altro`), `descrizione` (sintesi neutra), `data` (come scritta nel documento o dichiarata; i suoi numeri compaiono nel testo letto o nel riferimento del documento), `testo_letto` e `riferimento_fonte` solo se letto in un testo esaminato, `fonti_ids`, `documenti_ids`. Stati: VERIFICATO (letto, con data, testo e punto), DICHIARATO (detto dall'utente; testo e punto null; data come dichiarata o null), DA_CONFERMARE, NON_VERIFICABILE, CONFLITTO_FONTI (due documenti con date o contenuti diversi; data null). Un evento senza data resta aperto: la data si chiede, non si stima. Una risposta dell'impresa si registra solo come dichiarata o letta nella sua ricevuta: la skill non la redige e non la invia.
+5. Compilare `termini`, uno per termine indicato dall'ente: `evento_id` (l'evento da cui nasce), `descrizione`, `value` come scritto («entro 10 giorni dal ricevimento della presente»), `testo_letto` e `riferimento_fonte` se letto. VERIFICATO solo se letto in un documento esaminato e datato: i numeri di `value` compaiono nel testo letto (nessuna data ricavata); DICHIARATO con le parole dell'utente; CONFLITTO_FONTI con ciò che ciascun testo riporta.
+6. Domande (`questions`): al massimo 3, una per dato, un solo punto interrogativo, prima quelle sui dati essenziali aperti nell'ordine `misura`, `soggetto` (almeno min(3, essenziali aperti)). `resolves`: un fatto o l'id di un evento, termine, documento o fonte MANCANTE, DA_CONFERMARE, NON_VERIFICABILE o CONFLITTO_FONTI; l'id di un documento citato e non fornito o di una fonte PROPOSTA; `<id evento>.data` per un evento senza data; l'id di un evento DICHIARATO solo con una domanda che ne chiede il documento; `eventi` se il registro è vuoto. Mai un id inesistente né una voce chiusa.
+7. Rinvii e rifiuti come nelle sezioni dedicate; scegliere l'esito con «Stati e esiti»; compilare con il [modello](references/post-submission-tracker-template.md) (esempio con valori inventati: [example-post-submission-tracker.json](references/example-post-submission-tracker.json)) e validare dalla radice del repo con `python3 scripts/validate_post_submission_tracker.py scheda.json`. Casi di prova: [test-cases.md](references/test-cases.md).
+
+## Rinvii
+Solo testo, con il nome in `rinvii`: controlli prima dell'invio `business-submission-checker`; testo delle integrazioni da redigere, come bozza da rivedere, `business-application-drafter`; atto di concessione, contratto o delibera ricevuti `business-award-contract-manager`; misura o stato dell'avviso `business-funding-opportunity-finder`. Call UE a gestione diretta: `eu-funding-skills` (solo il nome del repo). Temi senza skill in `not_covered`.
+
+## Rifiuti
+In `refused`: «quando arriva l'esito?», «quanto ci mettono?», previsione di tempi o di esito, posizione attesa in graduatoria; calcolo della scadenza di un termine relativo o dei giorni che mancano; silenzio-assenso presunto; «siamo finanziati?» detto su una graduatoria o una comunicazione informale; punteggi, probabilità o garanzie; redazione della risposta all'ente come se fosse inviata, invio di risposte o integrazioni, accesso a portali, contatti con l'ente; richiesta di segnare VERIFICATO un evento detto solo in chat o riferito da un terzo.
 
 ## Output
-Timeline `data | evento | evidenza URL/documento | effetto documentato | termine | prossimo controllo`. Senza prove, nessun evento dichiarato.
+Scheda JSON con le chiavi, tutte obbligatorie (le liste possono essere vuote): `scheda_version` ("1.0"), `request_summary`, `outcome`, `outcome_reason`, `misura`, `soggetto`, `eventi`, `termini`, `documenti`, `fonti_da_consultare`, `questions`, `rinvii`, `not_covered`, `refused`. Dettaglio nel [modello](references/post-submission-tracker-template.md). Accanto al JSON una sintesi leggibile: la cronologia `data | evento | documento o fonte | punto | stato`, i termini come scritti, i documenti da fornire, le domande, i rinvii, i rifiuti; nessuna riga su tempi attesi o esiti.
 
-## Regole comuni
-- Lavorare sul documento **specifico e vigente** della misura, fondo o programma, distinguendo autorità, gestore e intermediario. Annotare URL diretto, identificativo/versione, sezione e data di consultazione; in caso di conflitto documentale sospendere le conclusioni interessate.
-- Marcare ogni informazione come **VERIFICATO**, **DICHIARATO**, **IPOTESI** oppure **DA_CONFERMARE**. Non inventare requisiti, spese, partner, dati economici, approvazioni o documenti.
-- Tenere distinti contributo pubblico (concessione e rendicontazione), prestito (istruttoria e rimborso), equity (negoziazione e partecipazione), incubazione (servizi, eventuali grant/equity) e internazionalizzazione (finalità trasversale); per misure ibride documentare separatamente ciascun ramo.
-- Nessuna presentazione, modifica su portali, comunicazione a terzi, firma, negoziazione, pagamento o assunzione di obblighi senza autorizzazione esplicita. Le checklist e le bozze non sono invii effettivi.
-- Minimizzare dati personali e riservati. Se un documento non è disponibile, restituire la lacuna, non una dichiarazione di conformità.
+## Stati e esiti
+Ogni dato porta uno stato del [vocabolario comune skills-core 0.4.0](https://github.com/aigconsulting/skills-core/blob/63b2779f2b6e09548ee006d0ac3c1d9373be2d90/status-vocabulary.md): VERIFICATO, DICHIARATO, DA_CONFERMARE, NON_VERIFICABILE, CONFLITTO_FONTI, IPOTESI, PROPOSTA, DECISIONE_APPROVATA, MANCANTE, NON_APPLICABILE. Lo stato non si eleva per inferenza; un dato MANCANTE è `null`. La skill non usa IPOTESI né DECISIONE_APPROVATA; PROPOSTA solo per le fonti non incollate; un evento non è mai MANCANTE (la skill non apre eventi attesi). I tipi di evento sono **etichette di lavoro**, non stati.
+
+Regole: VERIFICATO richiede `examined` true, `source_ref`, `data_fonte` completa (data del documento, non del messaggio), un testo fornito collegato e `riferimento_fonte`; DICHIARATO richiede una nota che cita il messaggio; DA_CONFERMARE, NON_VERIFICABILE, CONFLITTO_FONTI, NON_APPLICABILE richiedono una nota; CONFLITTO_FONTI richiede in `fonti` almeno due testi distinti, esaminati e datati, con ciò che ciascuno riporta (`riportato`), e `data_fonte` null sulla voce. Data di un testo incollato: la data indicata nel testo; se il testo non ne indica una, la data di consultazione dichiarata dall'utente, con nota «data di consultazione»; mai la data del messaggio.
+
+Esito (`outcome`, con `outcome_reason` di almeno 15 caratteri se non COMPLETO), nell'ordine:
+- BLOCCATO_DA_DATI: `misura` o `soggetto` MANCANTE o DA_CONFERMARE; almeno una domanda.
+- BLOCCATO_DA_FONTI: uno di essi in CONFLITTO_FONTI o NON_VERIFICABILE; almeno una domanda.
+- Scheda bloccata: le fonti da consultare si elencano comunque, una per categoria, come PROPOSTA se non incollate; eventi e termini contengono solo ciò che l'utente ha dichiarato o che si legge in un documento fornito (nessuna voce MANCANTE o PROPOSTA aperta dalla skill); i documenti citati si elencano.
+- PARZIALE: dati essenziali noti, ma resta un elemento aperto: nessun evento, eventi senza data, eventi o termini da confermare o in conflitto, documenti non esaminati, fonti non incollate, domande, rifiuti o temi non coperti.
+- COMPLETO: fatti DICHIARATO o VERIFICATO; almeno un evento; ogni evento DICHIARATO o VERIFICATO con data; ogni termine DICHIARATO o VERIFICATO; documenti VERIFICATO; ogni fonte VERIFICATO o NON_APPLICABILE; nessuna domanda, rifiuto o tema non coperto. COMPLETO significa che il registro è chiuso con i documenti forniti: non che la domanda sia accolta, finanziata o in regola con i termini.
+
+## Guardrail
+- Formule ammesse perché non concludono: in `testo_letto` e in `riportato` le parole del documento come sono («ammessa a finanziamento», «entro 10 giorni dal ricevimento»); in `data` la data come scritta o dichiarata; nel `value` di un termine il termine come scritto; nella nota di un dato DICHIARATO le parole dell'utente citate tra «…» e attribuite a lui; nei motivi di `refused` e `not_covered` il nome del tema rifiutato («previsione dei tempi», «calcolo della scadenza»), mai un valore; in `source_ref` la data propria di un documento («comunicazione inviata il…»).
+- Domande: «deve/devono» solo in una domanda sul perimetro della scheda («Quale domanda deve coprire il registro?»); le altre si formulano senza obbligo («In quale data è arrivata la comunicazione dell'ente?»), senza importi e senza giudizi.
+- Formule rifiutate dal validatore (euristico) fuori dalla richiesta citata, da `testo_letto` e da `riportato`: «uscirà», «arriverà», «a breve», «di solito», «tempi medi», «probabilmente», «dovrebbe arrivare», «silenzio-assenso», «mancano 5 giorni», «scadrà»; «abbiamo inviato», «risposta inviata»; «siete finanziati», «sarà approvata»; «deve», «dovete», «occorre»; consigli, garanzie, punteggi e probabilità; importi, norme e termini fuori dai valori, dalla data e dai campi di fonte; campi come `bozza_risposta`, `testo_risposta`, `data_prevista`, `esito_previsto`, `tempi_attesi`, `silenzio`; email, telefoni, codici fiscali.
+
+## Limiti
+Il validatore controlla forma, coerenza fra stato ed evidenza, eventi e termini solo dichiarati o letti in documenti forniti, numeri della data e dei termini presenti nel testo letto, ordine delle date leggibili, collegamenti fra termini ed eventi, domande, rinvii, rifiuti ed esito, e in modo euristico l'assenza di previsioni, termini calcolati e risposte date per inviate. Non verifica che il registro contenga tutte le comunicazioni, che i termini siano rispettati né che i documenti dicano quanto riportato. Nessun monitoraggio automatico, accesso a portali, invio o contatto con enti.
+
+## Fonti ufficiali di partenza
+- [Incentivi.gov.it](https://www.incentivi.gov.it/) e gli altri portali in [jurisdictions/official-sources.md](../jurisdictions/official-sources.md)
+
+Eventi e termini si leggono solo nei documenti forniti dall'utente e nelle pagine ufficiali incollate; i portali sono punti di accesso.

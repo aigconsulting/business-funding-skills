@@ -227,5 +227,41 @@ class Tema7Domande(unittest.TestCase):
         self.assertTrue(self.ask("Può fornire la ricevuta di presentazione?", closed={"e1"}))
 
 
+class Tema8NonApplicabileLetta(unittest.TestCase):
+    """NON_APPLICABILE per dichiarazione dell'utente: se la voce è letta, examined true con parole e punto; dato null."""
+
+    def clause(self, **kw):
+        m, ex = load("business-award-contract-manager")
+        s = copy.deepcopy(ex)
+        c = next(c for c in s["clausole"] if c["status"] == "VERIFICATO")
+        c.update(status="NON_APPLICABILE", termine=None,
+                 note="l'utente dichiara nel messaggio del 2026-12-12: «l'anticipo non lo chiediamo»; la skill non lo deduce", **kw)
+        return [e for e in m.validate(s) if e.startswith("clausola")]
+
+    def test_read_and_declared_not_applicable(self):
+        self.assertEqual(self.clause(), [])  # letta: examined, source_ref, data_fonte, testo e punto restano
+
+    def test_not_read_has_no_text(self):
+        self.assertEqual(self.clause(examined=False, source_ref=None, data_fonte=None, testo_letto=None,
+                                     riferimento_fonte=None), [])
+        self.assertTrue(self.clause(examined=False, source_ref=None, data_fonte=None))  # testo senza lettura
+
+    def test_needs_declaration_and_null_value(self):
+        m, ex = load("business-grants")
+        s = copy.deepcopy(ex)
+        c = s["condizioni"][0]
+        c.update(status="NON_APPLICABILE", note="voce non pertinente", numero=None)
+        self.assertTrue(any("NON_APPLICABILE solo per un'assenza dichiarata" in e for e in m.validate(s)))
+        c.update(note="l'utente dichiara nel messaggio del 2027-03-02 che non la chiede")
+        self.assertTrue(any("valore null" in e for e in m.validate(s)))
+        c.update(valore=None, unita=None)
+        self.assertEqual([e for e in m.validate(s) if e.startswith("condizione 1")], [])
+
+    def test_closure_example_shows_the_read_form(self):
+        m, ex = load("business-closure-obligations")
+        o = next(o for o in ex["obblighi"] if o["status"] == "NON_APPLICABILE")
+        self.assertTrue(o["examined"] and o["testo_letto"] and o["riferimento_fonte"])
+
+
 if __name__ == "__main__":
     unittest.main()

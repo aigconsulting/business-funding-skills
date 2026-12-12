@@ -30,7 +30,7 @@ Punti del documento: articolo, comma, paragrafo o allegato del testo incollato s
 - `tipo_obbligo` (etichette di lavoro): `mantenimento`, `conservazione_documenti`, `divieto`, `controlli`, `comunicazione`, `restituzione_o_rimborso`, `altro`.
 - `descrizione`: sintesi neutra. `testo_letto`: le parole del testo come sono. `riferimento_fonte`: punto. Entrambi solo se l'obbligo è letto in un testo esaminato, altrimenti `null`.
 - `periodo`: solo in un obbligo letto (`examined` true), come scritto («per 3 anni dalla data di erogazione del saldo»), con i numeri presenti in `testo_letto`; `null` se il testo non ne indica uno o se l'obbligo è dichiarato. Mai una data di fine ricavata.
-- Stati: VERIFICATO (letto, con testo, punto e un testo incollato collegato), DICHIARATO (resta aperto), DA_CONFERMARE, NON_VERIFICABILE, CONFLITTO_FONTI, NON_APPLICABILE (per dichiarazione dell'utente, nota che cita il messaggio). Mai MANCANTE: la skill non apre obblighi attesi.
+- Stati: VERIFICATO (letto, con testo, punto e un testo incollato collegato), DICHIARATO (resta aperto), DA_CONFERMARE, NON_VERIFICABILE, CONFLITTO_FONTI, NON_APPLICABILE (per dichiarazione dell'utente, nota che cita il messaggio; se la voce è letta nel testo incollato, `examined` true con `testo_letto`, `riferimento_fonte`, `source_ref` e `data_fonte` del testo e valore null (lo stato lo dà la dichiarazione, non il testo); se non è letta, `examined` false e testo e punto null). Mai MANCANTE: la skill non apre obblighi attesi.
 - Con un testo esaminato il registro riporta almeno un obbligo.
 
 ## `documenti[]`

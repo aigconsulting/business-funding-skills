@@ -28,7 +28,7 @@ Punti del documento: articolo, comma, paragrafo o allegato del testo incollato s
 `id`, `tipo`, `descrizione`, `testo_letto`, `riferimento_fonte`, `responsabile`, `termine_ids`, `fonti_ids`, `documenti_ids`, più i campi di stato e fonte.
 - `tipo` (etichette di lavoro): `sezione_domanda`, `allegato`, `dichiarazione`, `firma`, `registrazione_o_accesso`, `altro`.
 - `descrizione`: sintesi neutra di ciò che si prepara. `testo_letto`: le parole del testo incollato, come sono (qui sono ammessi «deve», termini e norme). `riferimento_fonte`: punto o sezione del testo. Entrambi solo se la voce è letta in un testo esaminato (`examined` true), altrimenti `null`.
-- Stati: VERIFICATO (letto, con `testo_letto`, `riferimento_fonte` e un testo incollato collegato in `fonti_ids` o `documenti_ids`), DICHIARATO, DA_CONFERMARE, NON_VERIFICABILE, CONFLITTO_FONTI, NON_APPLICABILE (per dichiarazione dell'utente, nota che cita il messaggio).
+- Stati: VERIFICATO (letto, con `testo_letto`, `riferimento_fonte` e un testo incollato collegato in `fonti_ids` o `documenti_ids`), DICHIARATO, DA_CONFERMARE, NON_VERIFICABILE, CONFLITTO_FONTI, NON_APPLICABILE (per dichiarazione dell'utente, nota che cita il messaggio; se la voce è letta nel testo incollato, `examined` true con `testo_letto`, `riferimento_fonte`, `source_ref` e `data_fonte` del testo e valore null (lo stato lo dà la dichiarazione, non il testo); se non è letta, `examined` false e testo e punto null).
 - `responsabile`: fatto con la funzione dichiarata dall'utente. Stati: DICHIARATO, MANCANTE (non indicato: la skill non lo assegna), DA_CONFERMARE, NON_APPLICABILE (solo con elemento NON_APPLICABILE).
 - `termine_ids`: id di `termini` (anche vuoto).
 - Con l'avviso esaminato il piano riporta almeno un elemento.

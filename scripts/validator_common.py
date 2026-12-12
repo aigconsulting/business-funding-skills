@@ -55,7 +55,8 @@ solo dato che identifica la misura o il documento (IDENTITY_FACTS e voci-nome di
 rimando a titolo, intestazione o frontespizio in source_ref è ammesso; Tema 4, regola invariata sui numeri di
 articolo fuori dai campi di fonte, con un messaggio che dice dove spostarli; Tema 5 nel validatore
 dell'internazionalizzazione; Tema 6, durate e importi ammessi dentro la citazione «…» dell'utente nella nota DICHIARATO; Tema 7, verbi di
-perimetro nelle domande con «deve» e domande che chiedono il documento di una voce DICHIARATO.
+perimetro nelle domande con «deve» e domande che chiedono il documento di una voce DICHIARATO; Tema 8, voce
+NON_APPLICABILE per dichiarazione dell'utente letta nel testo (examined true, parole e punto, dato null).
 
 NON valuta la correttezza giuridica o economica e NON verifica che le fonti esistano o dicano quanto riportato; i
 controlli sulle formule sono euristici.
@@ -618,12 +619,15 @@ def check_meta(o, label, errs, allowed, has_value, *, value_needs_value=True, id
             errs.append(f"{label}: CONFLITTO_FONTI ha data_fonte null: le date stanno nelle fonti in conflitto (fonti[].data_fonte), "
                         "ciascuna con la sua; la voce non sceglie una data")
     elif ex:
-        undated_ok = df is None and st in ("DA_CONFERMARE", "NON_VERIFICABILE")
+        # Tema 8: una voce NON_APPLICABILE per dichiarazione dell'utente può essere stata letta nel testo incollato
+        # (examined true, con parole e punto); lo stato lo dà la dichiarazione, il dato resta null.
+        undated_ok = df is None and st in ("DA_CONFERMARE", "NON_VERIFICABILE", "NON_APPLICABILE")
         if o.get("source_ref") is None or (df is None and not undated_ok):
             errs.append(f"{label}: fonte esaminata richiede source_ref e data_fonte (un documento esaminato senza data ha data_fonte null "
                         "solo con DA_CONFERMARE o NON_VERIFICABILE e nota che lo dice: mai VERIFICATO)")
-        if st not in ("VERIFICATO", "DA_CONFERMARE", "NON_VERIFICABILE", "CONFLITTO_FONTI"):
-            errs.append(f"{label}: examined true ma stato {st}: una fonte esaminata dà VERIFICATO, DA_CONFERMARE, NON_VERIFICABILE o CONFLITTO_FONTI")
+        if st not in ("VERIFICATO", "DA_CONFERMARE", "NON_VERIFICABILE", "CONFLITTO_FONTI", "NON_APPLICABILE"):
+            errs.append(f"{label}: examined true ma stato {st}: una fonte esaminata dà VERIFICATO, DA_CONFERMARE, NON_VERIFICABILE, "
+                        "CONFLITTO_FONTI o, se l'utente dichiara che la voce letta non lo riguarda, NON_APPLICABILE")
     elif df is not None:
         errs.append(f"{label}: data_fonte presente ma examined false (la data vale solo per una fonte esaminata)")
     if st == "VERIFICATO" and not ex:

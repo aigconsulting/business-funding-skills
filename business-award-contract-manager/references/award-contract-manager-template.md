@@ -29,7 +29,7 @@ Punti del documento: articolo, comma, paragrafo o allegato del testo incollato s
 - `tipo_clausola` (etichette di lavoro): `scadenza`, `garanzia`, `condizione_sospensiva`, `vincolo`, `obbligo_di_comunicazione`, `obbligo_di_rendicontazione`, `erogazione`, `revoca_o_risoluzione`, `altro`.
 - `descrizione`: sintesi neutra, senza interpretazione. `testo_letto`: le parole dell'atto come sono (qui sono ammessi «deve», importi, norme). `riferimento_fonte`: articolo, punto o pagina. Entrambi solo se la clausola è letta in un testo esaminato, altrimenti `null`.
 - `termine`: come scritto («entro 30 giorni dalla notifica del presente decreto») o `null`; in una clausola letta i suoi numeri compaiono in `testo_letto`; `null` con CONFLITTO_FONTI e NON_APPLICABILE.
-- Stati: VERIFICATO (letta, con testo, punto e un testo incollato collegato in `fonti_ids` o `documenti_ids`), DICHIARATO (resta aperta), DA_CONFERMARE, NON_VERIFICABILE, CONFLITTO_FONTI, NON_APPLICABILE (per dichiarazione dell'utente, nota che cita il messaggio). Mai MANCANTE: la skill non apre clausole attese.
+- Stati: VERIFICATO (letta, con testo, punto e un testo incollato collegato in `fonti_ids` o `documenti_ids`), DICHIARATO (resta aperta), DA_CONFERMARE, NON_VERIFICABILE, CONFLITTO_FONTI, NON_APPLICABILE (per dichiarazione dell'utente, nota che cita il messaggio; se la voce è letta nel testo incollato, `examined` true con `testo_letto`, `riferimento_fonte`, `source_ref` e `data_fonte` del testo e valore null (lo stato lo dà la dichiarazione, non il testo); se non è letta, `examined` false e testo e punto null). Mai MANCANTE: la skill non apre clausole attese.
 - Con l'atto esaminato il registro riporta almeno una clausola.
 
 ## `documenti[]`

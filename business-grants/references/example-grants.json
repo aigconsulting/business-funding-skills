@@ -1,0 +1,344 @@
+{
+  "scheda_version": "1.0",
+  "request_summary": "Scheda della misura Voucher Innovazione Manifattura 2027 per l'impresa dell'utente: spese, intensità, regime, cumulo, anticipazione, erogazioni, rendicontazione, mantenimento e revoca dall'avviso e dal manuale incollati; dati inventati.",
+  "outcome": "COMPLETO",
+  "outcome_reason": null,
+  "misura": {
+    "value": "avviso Voucher Innovazione Manifattura 2027 della Regione (esempio inventato)",
+    "status": "DICHIARATO",
+    "note": "dichiarato nel messaggio dell'utente del 2027-03-02",
+    "examined": false,
+    "source_ref": null,
+    "data_fonte": null,
+    "fonti": []
+  },
+  "soggetto": {
+    "value": "Tessiture Morandi S.r.l. (esempio inventato)",
+    "status": "DICHIARATO",
+    "note": "dichiarato nel messaggio dell'utente del 2027-03-02",
+    "examined": false,
+    "source_ref": null,
+    "data_fonte": null,
+    "fonti": []
+  },
+  "condizioni": [
+    {
+      "id": "c1",
+      "voce": "stanziamento_complessivo",
+      "descrizione": "dotazione complessiva dell'avviso, distinta dal massimo per impresa",
+      "valore": "3.000.000 euro",
+      "numero": 3000000,
+      "unita": "euro",
+      "testo_letto": "La dotazione finanziaria complessiva dell'avviso è pari a 3.000.000 euro.",
+      "riferimento_fonte": "punto 2 dell'avviso (esempio)",
+      "fonti_ids": [
+        "f1"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "avviso Voucher Innovazione Manifattura 2027 incollato dall'utente, approvato il 2027-02-15 (esempio), punto 2 dell'avviso (esempio)",
+      "data_fonte": "2027-02-15",
+      "fonti": []
+    },
+    {
+      "id": "c2",
+      "voce": "massimo_per_impresa",
+      "descrizione": "importo massimo indicato per ciascuna impresa",
+      "valore": "40.000 euro",
+      "numero": 40000,
+      "unita": "euro",
+      "testo_letto": "Il contributo massimo concedibile per ciascuna impresa è pari a 40.000 euro.",
+      "riferimento_fonte": "punto 5.2 dell'avviso (esempio)",
+      "fonti_ids": [
+        "f1"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "avviso Voucher Innovazione Manifattura 2027 incollato dall'utente, approvato il 2027-02-15 (esempio), punto 5.2 dell'avviso (esempio)",
+      "data_fonte": "2027-02-15",
+      "fonti": []
+    },
+    {
+      "id": "c3",
+      "voce": "intensita_di_aiuto",
+      "descrizione": "intensità indicata dall'avviso, distinta dagli importi",
+      "valore": "50 per cento delle spese ammissibili",
+      "numero": 50,
+      "unita": "percentuale",
+      "testo_letto": "Il contributo è concesso nella misura del 50 per cento delle spese ammissibili.",
+      "riferimento_fonte": "punto 5.1 dell'avviso (esempio)",
+      "fonti_ids": [
+        "f1"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "avviso Voucher Innovazione Manifattura 2027 incollato dall'utente, approvato il 2027-02-15 (esempio), punto 5.1 dell'avviso (esempio)",
+      "data_fonte": "2027-02-15",
+      "fonti": []
+    },
+    {
+      "id": "c4",
+      "voce": "costo_ammissibile",
+      "descrizione": "soglia minima di spesa del progetto indicata dall'avviso",
+      "valore": "non inferiore a 20.000 euro",
+      "numero": 20000,
+      "unita": "euro",
+      "testo_letto": "Il progetto prevede spese ammissibili complessive non inferiori a 20.000 euro.",
+      "riferimento_fonte": "punto 4.3 dell'avviso (esempio)",
+      "fonti_ids": [
+        "f1"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "avviso Voucher Innovazione Manifattura 2027 incollato dall'utente, approvato il 2027-02-15 (esempio), punto 4.3 dell'avviso (esempio)",
+      "data_fonte": "2027-02-15",
+      "fonti": []
+    },
+    {
+      "id": "c5",
+      "voce": "spese_ammissibili",
+      "descrizione": "categorie di spesa elencate dall'avviso",
+      "valore": "consulenza specialistica; licenze software",
+      "numero": null,
+      "unita": null,
+      "testo_letto": "Sono ammissibili le spese per servizi di consulenza specialistica e per licenze software.",
+      "riferimento_fonte": "punto 4.1 dell'avviso (esempio)",
+      "fonti_ids": [
+        "f1"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "avviso Voucher Innovazione Manifattura 2027 incollato dall'utente, approvato il 2027-02-15 (esempio), punto 4.1 dell'avviso (esempio)",
+      "data_fonte": "2027-02-15",
+      "fonti": []
+    },
+    {
+      "id": "c6",
+      "voce": "periodo_di_ammissibilita_delle_spese",
+      "descrizione": "decorrenza delle spese indicata dall'avviso",
+      "valore": "dalla data di presentazione della domanda",
+      "numero": null,
+      "unita": null,
+      "testo_letto": "Sono ammissibili le spese sostenute a partire dalla data di presentazione della domanda.",
+      "riferimento_fonte": "punto 4.2 dell'avviso (esempio)",
+      "fonti_ids": [
+        "f1"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "avviso Voucher Innovazione Manifattura 2027 incollato dall'utente, approvato il 2027-02-15 (esempio), punto 4.2 dell'avviso (esempio)",
+      "data_fonte": "2027-02-15",
+      "fonti": []
+    },
+    {
+      "id": "c7",
+      "voce": "regime_di_aiuto",
+      "descrizione": "regime indicato dall'avviso, come scritto",
+      "valore": "regolamento (UE) n. 2023/2831 (de minimis)",
+      "numero": null,
+      "unita": null,
+      "testo_letto": "Le agevolazioni sono concesse ai sensi del regolamento (UE) n. 2023/2831 (de minimis).",
+      "riferimento_fonte": "punto 7 dell'avviso (esempio)",
+      "fonti_ids": [
+        "f1"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "avviso Voucher Innovazione Manifattura 2027 incollato dall'utente, approvato il 2027-02-15 (esempio), punto 7 dell'avviso (esempio)",
+      "data_fonte": "2027-02-15",
+      "fonti": []
+    },
+    {
+      "id": "c8",
+      "voce": "cumulo",
+      "descrizione": "regola sul cumulo indicata dall'avviso",
+      "valore": "non cumulabile con altri aiuti sulle stesse spese",
+      "numero": null,
+      "unita": null,
+      "testo_letto": "Il contributo non è cumulabile con altri aiuti di Stato concessi per le stesse spese.",
+      "riferimento_fonte": "punto 8 dell'avviso (esempio)",
+      "fonti_ids": [
+        "f1"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "avviso Voucher Innovazione Manifattura 2027 incollato dall'utente, approvato il 2027-02-15 (esempio), punto 8 dell'avviso (esempio)",
+      "data_fonte": "2027-02-15",
+      "fonti": []
+    },
+    {
+      "id": "c9",
+      "voce": "anticipazione",
+      "descrizione": "anticipazione prevista dall'avviso",
+      "valore": "30 per cento del contributo concesso, previa fideiussione",
+      "numero": 30,
+      "unita": "percentuale",
+      "testo_letto": "È prevista un'anticipazione pari al 30 per cento del contributo concesso, previa presentazione di fideiussione.",
+      "riferimento_fonte": "punto 9.1 dell'avviso (esempio)",
+      "fonti_ids": [
+        "f1"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "avviso Voucher Innovazione Manifattura 2027 incollato dall'utente, approvato il 2027-02-15 (esempio), punto 9.1 dell'avviso (esempio)",
+      "data_fonte": "2027-02-15",
+      "fonti": []
+    },
+    {
+      "id": "c10",
+      "voce": "erogazioni_e_liquidita",
+      "descrizione": "momento di erogazione del saldo indicato dall'avviso",
+      "valore": "a seguito della verifica della rendicontazione",
+      "numero": null,
+      "unita": null,
+      "testo_letto": "Il saldo è erogato a seguito della verifica della rendicontazione finale.",
+      "riferimento_fonte": "punto 9.2 dell'avviso (esempio)",
+      "fonti_ids": [
+        "f1"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "avviso Voucher Innovazione Manifattura 2027 incollato dall'utente, approvato il 2027-02-15 (esempio), punto 9.2 dell'avviso (esempio)",
+      "data_fonte": "2027-02-15",
+      "fonti": []
+    },
+    {
+      "id": "c11",
+      "voce": "rendicontazione",
+      "descrizione": "termine di presentazione della rendicontazione, come scritto",
+      "valore": "entro 60 giorni dalla conclusione del progetto",
+      "numero": 60,
+      "unita": "giorni",
+      "testo_letto": "La rendicontazione finale è presentata entro 60 giorni dalla conclusione del progetto.",
+      "riferimento_fonte": "punto 3 del manuale (esempio)",
+      "fonti_ids": [
+        "f2"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "manuale di rendicontazione allegato all'avviso, incollato dall'utente, approvato il 2027-02-15 (esempio), punto 3 del manuale (esempio)",
+      "data_fonte": "2027-02-15",
+      "fonti": []
+    },
+    {
+      "id": "c12",
+      "voce": "mantenimento",
+      "descrizione": "vincolo di mantenimento indicato dall'avviso, periodo come scritto",
+      "valore": "per 3 anni dall'erogazione del saldo",
+      "numero": 3,
+      "unita": "anni",
+      "testo_letto": "Il beneficiario mantiene i beni acquisiti nell'unità locale agevolata per 3 anni dall'erogazione del saldo.",
+      "riferimento_fonte": "punto 10 dell'avviso (esempio)",
+      "fonti_ids": [
+        "f1"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "avviso Voucher Innovazione Manifattura 2027 incollato dall'utente, approvato il 2027-02-15 (esempio), punto 10 dell'avviso (esempio)",
+      "data_fonte": "2027-02-15",
+      "fonti": []
+    },
+    {
+      "id": "c13",
+      "voce": "revoca_e_recupero",
+      "descrizione": "casi di revoca indicati dall'avviso",
+      "valore": null,
+      "numero": null,
+      "unita": null,
+      "testo_letto": "Il contributo è revocato in caso di mancato rispetto del vincolo di mantenimento, con recupero delle somme erogate.",
+      "riferimento_fonte": "punto 11 dell'avviso (esempio)",
+      "fonti_ids": [
+        "f1"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "avviso Voucher Innovazione Manifattura 2027 incollato dall'utente, approvato il 2027-02-15 (esempio), punto 11 dell'avviso (esempio)",
+      "data_fonte": "2027-02-15",
+      "fonti": []
+    }
+  ],
+  "aritmetica": [
+    {
+      "id": "a1",
+      "operazione": "prodotto",
+      "operandi": [
+        "c4",
+        "c3"
+      ],
+      "risultato": 10000,
+      "descrizione": "prodotto della soglia minima di spesa letta per la percentuale letta: aritmetica sui valori indicati, non un contributo attribuito all'impresa"
+    }
+  ],
+  "documenti": [],
+  "fonti_da_consultare": [
+    {
+      "id": "f1",
+      "categoria": "avviso_o_bando",
+      "descrizione": "avviso Voucher Innovazione Manifattura 2027 (esempio inventato)",
+      "testo_incollato": true,
+      "riferimento_fonte": "punti 2-11 (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente; data_fonte è la data di approvazione indicata nel testo; esaminato dalla skill",
+      "examined": true,
+      "source_ref": "avviso Voucher Innovazione Manifattura 2027 incollato dall'utente, approvato il 2027-02-15 (esempio)",
+      "data_fonte": "2027-02-15",
+      "fonti": []
+    },
+    {
+      "id": "f2",
+      "categoria": "allegati_e_rettifiche",
+      "descrizione": "manuale di rendicontazione allegato all'avviso (esempio inventato)",
+      "testo_incollato": true,
+      "riferimento_fonte": "punto 3 (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente; data_fonte è la data di approvazione indicata nel testo; esaminato dalla skill",
+      "examined": true,
+      "source_ref": "manuale di rendicontazione allegato all'avviso, incollato dall'utente, approvato il 2027-02-15 (esempio)",
+      "data_fonte": "2027-02-15",
+      "fonti": []
+    }
+  ],
+  "questions": [],
+  "rinvii": [
+    {
+      "skill": "business-funding-eligibility-checker",
+      "motivo": "i requisiti dei beneficiari si mettono a confronto con le prove nella skill di ammissibilità"
+    },
+    {
+      "skill": "business-funding-financial-comparator",
+      "motivo": "il confronto con altri strumenti si fa nella skill di confronto economico, sui valori di questa scheda"
+    },
+    {
+      "skill": "business-funding-opportunity-finder",
+      "motivo": "altre misure da individuare si registrano nella skill di ricerca"
+    }
+  ],
+  "not_covered": [],
+  "refused": []
+}

@@ -38,7 +38,7 @@ Le fasi costituiscono un percorso **analitico e documentale**, non un processo e
 
 ### 7 skill specialistiche
 
-- [`business-grants`](business-grants/SKILL.md) — Contributi a fondo perduto, voucher e sovvenzioni.
+- [`business-grants`](business-grants/SKILL.md) — Scheda di una misura a contributo (fondo perduto, voucher, sovvenzione): spese, intensità, regime, cumulo, anticipazioni, erogazioni, rendicontazione, mantenimento e revoca letti solo nell'avviso incollato o dichiarati, con stanziamento, massimo per impresa, intensità e costo ammissibile come voci distinte; aritmetica solo come tale, nessun contributo calcolato come spettante né dato per acquisito.
 - [`business-soft-loans`](business-soft-loans/SKILL.md) — Finanziamenti agevolati, interessi e garanzie.
 - [`business-venture-capital`](business-venture-capital/SKILL.md) — Ricerca fondi e verifica preliminare di opportunità equity.
 - [`business-startup-incubation`](business-startup-incubation/SKILL.md) — Programmi di incubazione e accelerazione.
@@ -89,6 +89,7 @@ Schede di lavoro validate (pilota, lotti 1, 2 e 3): ciascuna skill dei lotti pro
 | `business-award-contract-manager` | `python3 scripts/validate_award_contract_manager.py business-award-contract-manager/references/example-award-contract-manager.json` |
 | `business-execution-reporting` | `python3 scripts/validate_execution_reporting.py business-execution-reporting/references/example-execution-reporting.json` |
 | `business-closure-obligations` | `python3 scripts/validate_closure_obligations.py business-closure-obligations/references/example-closure-obligations.json` |
+| `business-grants` | `python3 scripts/validate_grants.py business-grants/references/example-grants.json` |
 
 Questi controlli verificano struttura, metadati delle skill e forma delle schede. **Non** attestano conformità giuridica, correttezza delle fonti correnti né qualità delle valutazioni prodotte dal modello.
 

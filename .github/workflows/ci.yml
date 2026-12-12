@@ -40,6 +40,8 @@ jobs:
         run: python3 scripts/validate_execution_reporting.py business-execution-reporting/references/example-execution-reporting.json
       - name: Validazione della scheda di esempio di business-closure-obligations
         run: python3 scripts/validate_closure_obligations.py business-closure-obligations/references/example-closure-obligations.json
+      - name: Validazione della scheda di esempio di business-grants
+        run: python3 scripts/validate_grants.py business-grants/references/example-grants.json
       - name: Vocabolario di stati (skills-core, commit fissato)
         uses: actions/checkout@v4
         with:

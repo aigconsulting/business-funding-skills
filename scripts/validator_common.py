@@ -48,6 +48,10 @@ dichiarate con valore come scritto (`check_voci`); aritmetica mostrata come tale
 lista di controllo con riscontro sui documenti forniti e origine della voce (`check_riscontri`); nessuna voce proposta
 in una scheda bloccata; rinvio obbligatorio per nome (`check_rinvio_required`).
 
+Correzioni dopo la prima prova cieca (2026-12-12), una per tema: Tema 1, nei motivi e nei temi di `refused` e
+`not_covered` il NOME del tema rifiutato è ammesso anche in elenco (strip_topic_names), mai un valore (TOPIC_VALUE) né una
+formula con cui la skill promette, consiglia o giudica.
+
 NON valuta la correttezza giuridica o economica e NON verifica che le fonti esistano o dicano quanto riportato; i
 controlli sulle formule sono euristici.
 """
@@ -210,17 +214,49 @@ QUESTION_SCOPE_MODAL_RE = re.compile(r"\b(?:deve|devono)\s+(?:essere\s+)?(?:copr
                                      r"registrat\w+\s+nella\s+scheda)\b", re.I)
 QUESTION_DUTY_RE = re.compile(r"\b(notific\w+|comunic\w+|obblig\w+|dovut\w+|necessari\w+|sanzion\w+|tenut\w+|"
                               r"presentat\w+|inviat\w+|scadenz\w+|ammissibil\w+|ammess\w+|conformit\w+|importo)\b", re.I)
-# Nei motivi e nei temi di `refused`/`not_covered` i NOMI «consiglio», «raccomandazione», «garanzia» sono ammessi per
-# nominare la richiesta; restano rifiutate le formule con cui la skill stessa consiglia o garantisce.
-ADVICE_NOUN_RE = re.compile(r"\b(?:un|uno|una|il|lo|la|le|i|dei|delle|del|della|di|sul|sulla|su|per|alla|richiest[ae]|"
-                            r"chiede)\s+(?:consigli|consiglio|raccomandazion[ei]|garanzi[ae])\b", re.I)
-# Nei motivi e nei temi di `refused`/`not_covered` il NOME del tema rifiutato («probabilità di successo», «punteggio di
-# merito», «calcolo della scadenza») è ammesso; un valore resta rifiutato («alta probabilità», «punteggio 80»).
-TOPIC_NOUN_RE = re.compile(r"(?<!alta )(?<!bassa )(?<!media )(?<!buona )(?<!scarsa )(?<!elevata )\b(?:livell\w+|punteggi\w*|probabilit\w+|valutazion\w+|giudizi\w*|stim\w+|previsione|"
-                           r"calcolo)\s+(?:di\s+|del\s+|della\s+|dell'\s*|sul\s+|sulla\s+|sull'\s*|sui\s+)?(?:successo|"
-                           r"vincere|vittoria|ottenere|ottenimento|finanziamento|approvazione|ammissione|ammissibilità|"
-                           r"merito|convenienza|rischio|esito|rata|scadenz\w+|termin\w+|giorni)\b"
-                           r"(?!\s+(?:alt|medi|bass|elevat|minim|massim|\d))", re.I)
+# Nei motivi e nei temi di `refused`/`not_covered` (e, Tema 2 della prima prova cieca, in `outcome_reason`) il NOME del
+# tema rifiutato è sempre ammesso, anche in un elenco («garanzia di esito», «punteggio previsto», «giudizi di convenienza
+# né raccomandazioni», «scelta fra programmi e raccomandazione»): il nome si toglie dal testo prima dei controlli sulle
+# formule. Restano rifiutati i VALORI («alta probabilità», «punteggio 80», «punteggio alto»: TOPIC_VALUE, controllati sul
+# testo intero) e le formule con cui la skill stessa promette, consiglia o giudica («vi garantiamo», «sicuramente
+# finanziato», «conviene», «ti consiglio»: verbi e avverbi, che il nome non copre).
+# Nomi che valgono anche da soli (sostantivi, mai verbi: «ti consiglio» resta una formula).
+_TOPIC_ALONE = (r"garanzi[ae]|raccomandazion[ei]|consigli[o]?|suggeriment[oi]|promess[ae]|semafor[oi]|red\s+flags?")
+# Nomi che valgono con il loro complemento («previsione dei tempi», «giudizio di convenienza», «calcolo della scadenza»).
+_TOPIC_HEAD = (r"punteggi[o]?|probabilit[àa]|prevision[ei]|stim[ae]|calcol[oi]|giudizi[o]?|valutazion[ei]|"
+               r"qualificazion[ei]|interpretazion[ei]|conclusion[ei]|scelt[ae]|indicazion[ei]|verific[ah]e?|validit[àa]|"
+               r"posizion[ei]|livell[oi]|garanzi[ae]|raccomandazion[ei]|consigli[o]?|promess[ae]|assicurazion[ei]|"
+               r"certificazion[ei]|attestazion[ei]")
+_TOPIC_PREP = (r"(?:di|del|della|dello|dei|degli|delle|dell'|d'|sul|sulla|sullo|sui|sugli|sulle|sull'|su|fra|tra|per|in|"
+               r"nel|nella|nei|nelle|nell'|a|al|alla|ai|alle|all'|circa)")
+_TOPIC_OBJ = r"(?:\s*(?:il|lo|la|i|gli|le|l'|un|uno|una|un')\s*)?(?![\d])[^\W\d_]+"
+TOPIC_NAME_PHRASE_RE = re.compile(
+    r"(?<!\bvi )(?<!\bti )(?<!\bci )(?<!\ble )(?<!\bgli )(?<!\blo )"
+    r"\b(?:(?:calcol[oi]|ricostruzion[ei])\s+(?:[^\W\d_]+\s+){0,5}?a\s+ritroso"
+    rf"|(?:{_TOPIC_HEAD})\s*{_TOPIC_PREP}\s*{_TOPIC_OBJ}"
+    r"|punteggi[o]?\s+(?:previst\w+|attes\w+|stimat\w+|ottenibil\w+|ipotetic\w+)"
+    r"|probabilit[àa]\s+(?:previst\w+|stimat\w+)"
+    rf"|(?:{_TOPIC_ALONE}))\b", re.I)
+# Valori su un tema: rifiutati anche dove il nome è ammesso (controllati sul testo prima di togliere i nomi).
+TOPIC_VALUE = [
+    r"\b(?:alta|media|bassa|elevata|buona|scarsa|discreta|ottima)\s+probabilit\w+",
+    r"\bprobabilit\w+\s+(?:\w+\s+){0,3}?(?:alt[ao]|bass[ao]|elevat[ao]|buon[ao]|scars[ao]|pari\s+a|del\s+\d|di\s+\d)",
+    r"\b(?:punteggi\w*|voti?)\s+(?:\w+\s+){0,3}?(?:pari\s+a\s+|di\s+|intorno\s+a\s+|circa\s+)?\d",
+    r"\b(?:punteggi\w*|voti?)\s+(?:\w+\s+){0,2}?(?:alt[oi]|bass[oi]|elevat[oi]|buon[oi]|scars[oi]|massim[oi]|minim[oi]|pien[oi]|ottim[oi])\b",
+    r"(?<!\bnon )\b(?:diamo|offriamo|forniamo|daremo|rilasciamo|assicuriamo)\s+(?:la\s+|una\s+|il\s+|un\s+)?"
+    r"(?:garanzi\w+|raccomandazion\w+|consigli\w*|punteggi\w*)",
+]
+
+
+def strip_topic_names(s):
+    """Toglie dal testo i NOMI dei temi rifiutati (non i valori né le formule con cui la skill promette o consiglia)."""
+    return TOPIC_NAME_PHRASE_RE.sub(" ", s)
+
+
+def topic_value_hit(s):
+    return next((rx for rx in TOPIC_VALUE if re.search(rx, s, re.I)), None)
+
+
 # Parole di giudizio: vietate nei testi della scheda, esclusi richiesta citata, motivi di rifiuto o di non copertura.
 JUDGEMENT_WORDS = [r"\b(in)?adegua(t\w+|tezza)\b", r"\b(in)?idone\w+", r"\bconform\w+", r"\bcompliant\b",
                    r"\bin regola\b"]
@@ -449,7 +485,8 @@ def check_forbidden(doc, extra_key_parts=(), extra_merit=(), extra_text_checks=(
         loose = lenient(path) if lenient else False
         s_formula = strip_user_quotes(s) if path in quoted_notes else s
         s_named = SKILL_NAME_RE.sub(" ", s_formula)  # il nome di una skill non è una formula
-        s_assert = TOPIC_NOUN_RE.sub(" ", ADVICE_NOUN_RE.sub(" ", s_named)) if refusal else s_named
+        names_ok = refusal
+        s_assert = strip_topic_names(s_named) if names_ok else s_named
         if _is_question(path) and not QUESTION_DUTY_RE.search(s):
             s_assert = QUESTION_SCOPE_MODAL_RE.sub(" ", s_assert)
         # Nei motivi e nei temi di `refused`/`not_covered` si nomina la richiesta rifiutata («la skill non dice se siete
@@ -458,7 +495,8 @@ def check_forbidden(doc, extra_key_parts=(), extra_merit=(), extra_text_checks=(
         rules = ASSERTIVE if (open_q or refusal) else ASSERTIVE + merit
         if not loose:
             rules = rules + AMOUNT
-        hit = next((rx for rx in rules if re.search(rx, s_assert, re.I)), None)
+        hit = topic_value_hit(s_named) if names_ok else None
+        hit = hit or next((rx for rx in rules if re.search(rx, s_assert, re.I)), None)
         if hit is None and not refusal:
             s_words = TOPIC_NAME_RE.sub(" ", s_named) if _is_referral_reason(path) else s_named
             hit = next((rx for rx in JUDGEMENT_WORDS if re.search(rx, s_words, re.I)), None)

@@ -51,7 +51,7 @@ Categorie: `avviso_o_bando`, `allegati_e_rettifiche`. Campi: `id`, `categoria`, 
 
 ## Domande, rinvii, rifiuti
 - `questions[]`: `id`, `text` (un solo punto interrogativo), `resolves`. Al massimo 3; almeno min(3, essenziali aperti); prima le domande sugli essenziali aperti in ordine `misura`, `bozza`. Con gli essenziali noti e avviso o bozza non incollati, una domanda ha `resolves` = id della fonte `avviso_o_bando` o del documento `bozza_o_domanda`. `resolves`: nome di un fatto o id di una voce aperta; id di un documento citato e non fornito; id di una fonte PROPOSTA. Mai un id inesistente né una voce chiusa.
-- `rinvii[]`: `skill` (un'altra skill del repo, oppure `eu-funding-skills`), `motivo` (solo testo). `not_covered[]`: `topic`, `reason`. `refused[]`: `request`, `reason` (può nominare il tema rifiutato, mai un valore).
+- `rinvii[]`: `skill` (un'altra skill del repo, oppure `eu-funding-skills`), `motivo` (solo testo). `not_covered[]`: `topic`, `reason`. `refused[]`: `request`, `reason` (può nominare il tema rifiutato, anche in elenco: «garanzia di esito», «punteggio previsto», «giudizi di convenienza né raccomandazioni»; mai un valore come «alta probabilità» o «punteggio 80», né una formula con cui la scheda promette, consiglia o giudica come «vi garantiamo» o «conviene»).
 
 ## Esito
 BLOCCATO_DA_DATI con un essenziale MANCANTE o DA_CONFERMARE; BLOCCATO_DA_FONTI con un essenziale in CONFLITTO_FONTI o NON_VERIFICABILE o con avviso o bozza non esaminati; in entrambi almeno una domanda e nessun riscontro. Altrimenti PARZIALE se resta un elemento aperto, COMPLETO se nessuno. COMPLETO non è un giudizio sulla domanda.

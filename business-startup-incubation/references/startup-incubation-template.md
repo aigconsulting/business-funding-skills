@@ -49,7 +49,7 @@ Categorie: `regolamento_del_programma`, `allegati_e_rettifiche`. Campi: `id`, `c
 
 ## Domande, rinvii, rifiuti
 - `questions[]`: `id`, `text` (un solo punto interrogativo), `resolves`. Al massimo 3; almeno min(3, essenziali aperti); prima le domande sugli essenziali aperti in ordine `programmi`, `soggetto`. `resolves`: `programmi` se il registro è vuoto; nome di un fatto o id di un programma, condizione, documento o fonte aperti; id di un documento citato e non fornito; id di una fonte PROPOSTA; id di una condizione DICHIARATO solo se la domanda ne chiede il testo. Mai un id inesistente né una voce chiusa.
-- `rinvii[]`: `skill` (un'altra skill del repo, oppure `eu-funding-skills`), `motivo` (solo testo). `not_covered[]`: `topic`, `reason`. `refused[]`: `request`, `reason` (può nominare il tema rifiutato, mai un valore).
+- `rinvii[]`: `skill` (un'altra skill del repo, oppure `eu-funding-skills`), `motivo` (solo testo). `not_covered[]`: `topic`, `reason`. `refused[]`: `request`, `reason` (può nominare il tema rifiutato, anche in elenco: «garanzia di esito», «punteggio previsto», «giudizi di convenienza né raccomandazioni»; mai un valore come «alta probabilità» o «punteggio 80», né una formula con cui la scheda promette, consiglia o giudica come «vi garantiamo» o «conviene»).
 
 ## Esito
 BLOCCATO_DA_DATI con `programmi` vuoto o `soggetto` MANCANTE o DA_CONFERMARE; BLOCCATO_DA_FONTI con `soggetto` in CONFLITTO_FONTI o NON_VERIFICABILE; in entrambi almeno una domanda. Altrimenti PARZIALE se resta un elemento aperto (anche un programma senza condizioni o un regolamento non incollato), COMPLETO se nessuno. COMPLETO non dice che il programma convenga né che la startup sarà selezionata.

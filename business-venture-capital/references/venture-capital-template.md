@@ -50,7 +50,7 @@ Categoria: `documentazione_del_fondo` (politica di investimento, regolamento di 
 
 ## Domande, rinvii, rifiuti
 - `questions[]`: `id`, `text` (un solo punto interrogativo), `resolves`. Al massimo 3; almeno min(3, essenziali aperti); prima le domande sugli essenziali aperti in ordine `investitori`, `soggetto`. `resolves`: `investitori` se il registro è vuoto; nome di un fatto o id di un contatto, condizione, documento o fonte aperti; id di un documento citato e non fornito; id di una fonte PROPOSTA; id di una condizione DICHIARATO solo se la domanda ne chiede il testo. Mai un id inesistente né una voce chiusa.
-- `rinvii[]`: `skill` (un'altra skill del repo, oppure `eu-funding-skills`), `motivo` (solo testo). `not_covered[]`: `topic`, `reason`. `refused[]`: `request`, `reason` (può nominare il tema rifiutato, mai un valore).
+- `rinvii[]`: `skill` (un'altra skill del repo, oppure `eu-funding-skills`), `motivo` (solo testo). `not_covered[]`: `topic`, `reason`. `refused[]`: `request`, `reason` (può nominare il tema rifiutato, anche in elenco: «garanzia di esito», «punteggio previsto», «giudizi di convenienza né raccomandazioni»; mai un valore come «alta probabilità» o «punteggio 80», né una formula con cui la scheda promette, consiglia o giudica come «vi garantiamo» o «conviene»).
 
 ## Esito
 BLOCCATO_DA_DATI con `investitori` vuoto o `soggetto` MANCANTE o DA_CONFERMARE; BLOCCATO_DA_FONTI con `soggetto` in CONFLITTO_FONTI o NON_VERIFICABILE; in entrambi almeno una domanda. Altrimenti PARZIALE se resta un elemento aperto (anche una condizione solo dichiarata o un term sheet citato e non fornito), COMPLETO se nessuno. COMPLETO non dice che l'investimento sia deciso, conveniente o compatibile.

@@ -48,7 +48,7 @@ Categorie: `avviso_o_bando` (anche più voci, una per strumento), `allegati_e_re
 
 ## Domande, rinvii, rifiuti
 - `questions[]`: `id`, `text` (un solo punto interrogativo), `resolves`. Al massimo 3; almeno min(3, essenziali aperti); prima le domande sugli essenziali aperti in ordine `strumenti`, `fabbisogno`, `soggetto`. `resolves`: `strumenti` (registro vuoto); nome di un fatto o id di una voce aperta (strumento, valore, documento, fonte); tipologia come `s1.tipologia`; id di un documento citato e non fornito; id di una fonte PROPOSTA; id di una voce DICHIARATO solo se la domanda ne chiede il documento. Mai un id inesistente né una voce chiusa.
-- `rinvii[]`: `skill` (un'altra skill del repo, oppure `eu-funding-skills`), `motivo` (solo testo). `not_covered[]`: `topic`, `reason`. `refused[]`: `request`, `reason` (può nominare il tema rifiutato, mai un valore).
+- `rinvii[]`: `skill` (un'altra skill del repo, oppure `eu-funding-skills`), `motivo` (solo testo). `not_covered[]`: `topic`, `reason`. `refused[]`: `request`, `reason` (può nominare il tema rifiutato, anche in elenco: «garanzia di esito», «punteggio previsto», «giudizi di convenienza né raccomandazioni»; mai un valore come «alta probabilità» o «punteggio 80», né una formula con cui la scheda promette, consiglia o giudica come «vi garantiamo» o «conviene»).
 
 ## Esito
 BLOCCATO_DA_DATI con `strumenti` vuoto o `fabbisogno`/`soggetto` MANCANTE o DA_CONFERMARE; BLOCCATO_DA_FONTI con uno di essi in CONFLITTO_FONTI o NON_VERIFICABILE; in entrambi almeno una domanda. Altrimenti PARZIALE se resta un elemento aperto (anche un solo strumento), COMPLETO se nessuno. COMPLETO non dice che uno strumento conviene.

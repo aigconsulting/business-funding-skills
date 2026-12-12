@@ -511,7 +511,7 @@ class PerSkill(unittest.TestCase):
         for skill, m, ex in self.each():
             with self.subTest(skill=skill):
                 s = copy.deepcopy(ex)
-                s["rinvii"] = [{"skill": "eu-funding-skills", "motivo": "le call UE a gestione diretta si trattano nell'altro repo"}]
+                s["rinvii"] = s["rinvii"] + [{"skill": "eu-funding-skills", "motivo": "le call UE a gestione diretta si trattano nell'altro repo"}]
                 self.assertEqual(m.validate(s), [])
                 s["rinvii"] = [{"skill": "skill-inventata", "motivo": "motivo di prova abbastanza lungo"}]
                 self.assertTrue(any("non è una skill del repo" in x for x in m.validate(s)))

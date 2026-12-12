@@ -26,7 +26,7 @@ Le fasi costituiscono un percorso **analitico e documentale**, non un processo e
 2. [`business-funding-opportunity-finder`](business-funding-opportunity-finder/SKILL.md) — Registro delle misure indicate dall'utente o lette in un avviso incollato (ente, misura, stato dell'avviso, scadenza letta), senza misure a memoria né raccomandazioni.
 3. [`business-funding-eligibility-checker`](business-funding-eligibility-checker/SKILL.md) — Matrice requisito | prova | documento/sezione | stato, con i requisiti letti solo nell'avviso incollato; esito di lavoro, non giudizio di ammissibilità.
 4. [`business-funding-financial-comparator`](business-funding-financial-comparator/SKILL.md) — Tabella dei valori di più strumenti solo come dichiarati o letti, con aritmetica sui soli valori dichiarati; nessun calcolo di convenienza né raccomandazione.
-5. [`business-project-designer`](business-project-designer/SKILL.md) — Progettazione dell'intervento: contesto, obiettivi, attività, indicatori e budget.
+5. [`business-project-designer`](business-project-designer/SKILL.md) — Struttura del progetto (contesto, problemi, obiettivi, attività, output, risultati, impatti, indicatori, rischi, con i nomi dei campi `project` del dossier) solo con contenuti dichiarati o letti; voci proposte senza valori, nessun target, indicatore o budget inventato.
 6. [`business-application-planner`](business-application-planner/SKILL.md) — Pianificazione della candidatura, dei documenti e delle scadenze.
 7. [`business-application-drafter`](business-application-drafter/SKILL.md) — Redazione delle bozze secondo i formulari specifici della misura.
 8. [`business-application-reviewer`](business-application-reviewer/SKILL.md) — Revisione critica dei contenuti e della documentazione.
@@ -72,7 +72,7 @@ python3 core/test_export_eu_dossier.py
 python3 -m unittest discover -s tests
 ```
 
-Schede di lavoro validate (pilota, lotto 1): ciascuna skill del lotto produce una scheda JSON con stati del vocabolario comune, validata dal suo script sull'esempio con valori inventati. Le regole comuni stanno in `scripts/validator_common.py` (copia autonoma, nessun import da altri repo).
+Schede di lavoro validate (pilota, lotti 1 e 2): ciascuna skill dei lotti produce una scheda JSON con stati del vocabolario comune, validata dal suo script sull'esempio con valori inventati. Le regole comuni stanno in `scripts/validator_common.py` (copia autonoma, nessun import da altri repo).
 
 | Skill | Validazione dell'esempio |
 | --- | --- |
@@ -80,6 +80,7 @@ Schede di lavoro validate (pilota, lotto 1): ciascuna skill del lotto produce un
 | `business-funding-opportunity-finder` | `python3 scripts/validate_opportunity_finder.py business-funding-opportunity-finder/references/example-opportunity-finder.json` |
 | `business-funding-eligibility-checker` | `python3 scripts/validate_eligibility_checker.py business-funding-eligibility-checker/references/example-eligibility-checker.json` |
 | `business-funding-financial-comparator` | `python3 scripts/validate_financial_comparator.py business-funding-financial-comparator/references/example-financial-comparator.json` |
+| `business-project-designer` | `python3 scripts/validate_project_designer.py business-project-designer/references/example-project-designer.json` |
 
 Questi controlli verificano struttura, metadati delle skill e forma delle schede. **Non** attestano conformità giuridica, correttezza delle fonti correnti né qualità delle valutazioni prodotte dal modello.
 

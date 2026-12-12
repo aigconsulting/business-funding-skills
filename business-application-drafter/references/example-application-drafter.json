@@ -1,0 +1,220 @@
+{
+  "scheda_version": "1.0",
+  "request_summary": "Bozza del quadro B.1 «Descrizione del progetto» della domanda sull'avviso Transizione Verde Imprese 2027 per l'impianto di verniciatura; avviso, formulario, diagnosi e preventivo incollati; dati inventati.",
+  "outcome": "COMPLETO",
+  "outcome_reason": null,
+  "misura": {
+    "value": "Avviso Transizione Verde Imprese 2027 (esempio inventato)",
+    "status": "DICHIARATO",
+    "note": "dichiarato nel messaggio dell'utente del 2026-12-11",
+    "examined": false,
+    "source_ref": null,
+    "data_fonte": null,
+    "fonti": []
+  },
+  "sezioni": {
+    "value": "quadro B.1 «Descrizione del progetto» del formulario dell'allegato A",
+    "status": "DICHIARATO",
+    "note": "dichiarato nel messaggio dell'utente del 2026-12-11",
+    "examined": false,
+    "source_ref": null,
+    "data_fonte": null,
+    "fonti": []
+  },
+  "soggetto": {
+    "value": "Officine Valtorta S.r.l. (esempio inventato)",
+    "status": "DICHIARATO",
+    "note": "dichiarato nel messaggio dell'utente del 2026-12-11",
+    "examined": false,
+    "source_ref": null,
+    "data_fonte": null,
+    "fonti": []
+  },
+  "fatti": [
+    {
+      "id": "k1",
+      "contenuto": "l'impresa vernicia componenti metallici nel proprio stabilimento con un forno tradizionale a gas",
+      "fonti_ids": [],
+      "documenti_ids": [],
+      "status": "DICHIARATO",
+      "note": "dichiarato nel messaggio dell'utente del 2026-12-11",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    {
+      "id": "k2",
+      "contenuto": "consumi di gas del forno di verniciatura pari a 410.000 Smc nell'anno 2025",
+      "fonti_ids": [],
+      "documenti_ids": [
+        "d1"
+      ],
+      "status": "VERIFICATO",
+      "note": "letto nella diagnosi incollata",
+      "examined": true,
+      "source_ref": "diagnosi energetica incollata dall'utente, redatta il 2026-10-20 (esempio), sezione 2",
+      "data_fonte": "2026-10-20",
+      "fonti": []
+    },
+    {
+      "id": "k3",
+      "contenuto": "impianto di verniciatura a basso consumo, nuovo di fabbrica, con installazione inclusa, per 180.000 euro",
+      "fonti_ids": [],
+      "documenti_ids": [
+        "d2"
+      ],
+      "status": "VERIFICATO",
+      "note": "letto nel preventivo incollato",
+      "examined": true,
+      "source_ref": "preventivo del fornitore incollato dall'utente, emesso il 2026-11-28 (esempio), righe 1 e 2",
+      "data_fonte": "2026-11-28",
+      "fonti": []
+    },
+    {
+      "id": "k4",
+      "contenuto": "formazione degli addetti del reparto sull'uso del nuovo impianto",
+      "fonti_ids": [],
+      "documenti_ids": [],
+      "status": "DICHIARATO",
+      "note": "dichiarato nel messaggio dell'utente del 2026-12-11",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    {
+      "id": "k5",
+      "contenuto": "obiettivo dell'impresa: ridurre i consumi di gas del reparto a 250.000 Smc nel primo anno intero dopo il collaudo",
+      "fonti_ids": [],
+      "documenti_ids": [],
+      "status": "DICHIARATO",
+      "note": "dichiarato nel messaggio dell'utente del 2026-12-11",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    }
+  ],
+  "bozze": [
+    {
+      "id": "b1",
+      "sezione": "Quadro B.1 - Descrizione del progetto",
+      "riferimento_fonte": "allegato A, quadro B.1 (esempio)",
+      "versione": "1",
+      "marcatura": "BOZZA DA RIVEDERE: testo di lavoro, non approvato e non presentato",
+      "frasi": [
+        {
+          "id": "s1",
+          "testo": "Officine Valtorta S.r.l. vernicia componenti metallici nel proprio stabilimento con un forno tradizionale a gas.",
+          "fatti_ids": [
+            "soggetto",
+            "k1"
+          ]
+        },
+        {
+          "id": "s2",
+          "testo": "Nel 2025 il forno di verniciatura ha consumato 410.000 Smc di gas, come riportato nella diagnosi energetica.",
+          "fatti_ids": [
+            "k2"
+          ]
+        },
+        {
+          "id": "s3",
+          "testo": "Il progetto comprende l'acquisto e l'installazione di un impianto di verniciatura a basso consumo, nuovo di fabbrica, per 180.000 euro secondo il preventivo del fornitore.",
+          "fatti_ids": [
+            "k3"
+          ]
+        },
+        {
+          "id": "s4",
+          "testo": "Il progetto comprende inoltre la formazione degli addetti del reparto sull'uso del nuovo impianto.",
+          "fatti_ids": [
+            "k4"
+          ]
+        },
+        {
+          "id": "s5",
+          "testo": "L'obiettivo indicato dall'impresa è ridurre i consumi di gas del reparto a 250.000 Smc nel primo anno intero dopo il collaudo.",
+          "fatti_ids": [
+            "k5",
+            "k2"
+          ]
+        }
+      ],
+      "fonti_ids": [
+        "f2"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "sezione letta nel formulario incollato",
+      "examined": true,
+      "source_ref": "allegato A incollato dall'utente, versione approvata il 2026-11-14 (esempio), quadro B.1",
+      "data_fonte": "2026-11-14",
+      "fonti": []
+    }
+  ],
+  "documenti": [
+    {
+      "id": "d1",
+      "categoria": "studio_o_analisi",
+      "descrizione": "diagnosi energetica dello stabilimento",
+      "fornito": true,
+      "status": "VERIFICATO",
+      "note": null,
+      "examined": true,
+      "source_ref": "diagnosi energetica incollata dall'utente, redatta il 2026-10-20 (esempio)",
+      "data_fonte": "2026-10-20",
+      "fonti": []
+    },
+    {
+      "id": "d2",
+      "categoria": "preventivo_o_contratto",
+      "descrizione": "preventivo del fornitore dell'impianto",
+      "fornito": true,
+      "status": "VERIFICATO",
+      "note": null,
+      "examined": true,
+      "source_ref": "preventivo del fornitore incollato dall'utente, emesso il 2026-11-28 (esempio)",
+      "data_fonte": "2026-11-28",
+      "fonti": []
+    }
+  ],
+  "fonti_da_consultare": [
+    {
+      "id": "f1",
+      "categoria": "avviso_o_bando",
+      "descrizione": "testo dell'avviso Transizione Verde Imprese 2027 (esempio inventato)",
+      "testo_incollato": true,
+      "riferimento_fonte": "punto 6.1 sulla descrizione del progetto (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente; data_fonte è la data di approvazione indicata nel testo; esaminato dalla skill",
+      "examined": true,
+      "source_ref": "avviso incollato dall'utente, approvato il 2026-11-14 (esempio)",
+      "data_fonte": "2026-11-14",
+      "fonti": []
+    },
+    {
+      "id": "f2",
+      "categoria": "allegati_e_rettifiche",
+      "descrizione": "allegato A dell'avviso, formulario della domanda (esempio inventato)",
+      "testo_incollato": true,
+      "riferimento_fonte": "allegato A, quadro B.1 (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente; data_fonte è la data dell'avviso indicata nell'allegato; esaminato dalla skill",
+      "examined": true,
+      "source_ref": "allegato A incollato dall'utente, versione approvata il 2026-11-14 (esempio)",
+      "data_fonte": "2026-11-14",
+      "fonti": []
+    }
+  ],
+  "questions": [],
+  "rinvii": [
+    {
+      "skill": "business-application-reviewer",
+      "motivo": "il riscontro della bozza rispetto alle sezioni dell'avviso si fa nella skill di revisione"
+    }
+  ],
+  "not_covered": [],
+  "refused": []
+}

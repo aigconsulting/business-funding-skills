@@ -11,13 +11,19 @@ SKILLS = {
     "business-funding-eligibility-checker": ("validate_eligibility_checker", "example-eligibility-checker.json"),
     "business-funding-classifier": ("validate_classifier", "example-classifier.json"),
     "business-funding-financial-comparator": ("validate_financial_comparator", "example-financial-comparator.json"),
+    "business-project-designer": ("validate_project_designer", "example-project-designer.json"),
+    "business-application-planner": ("validate_application_planner", "example-application-planner.json"),
+    "business-application-drafter": ("validate_application_drafter", "example-application-drafter.json"),
+    "business-application-reviewer": ("validate_application_reviewer", "example-application-reviewer.json"),
 }
 # Solo le skill già presenti nel repo (il modulo comune precede le skill nei commit).
 SKILLS = {k: v for k, v in SKILLS.items() if (ROOT / k / "references" / v[1]).is_file()}
 NOTE = "dichiarato nel messaggio dell'utente del 2026-12-11"
 # Un fatto di primo livello di ciascuna skill, usato per le regole sui fatti.
 FACT = {"business-funding-opportunity-finder": "finalita", "business-funding-eligibility-checker": "soggetto",
-        "business-funding-classifier": "misura", "business-funding-financial-comparator": "fabbisogno"}
+        "business-funding-classifier": "misura", "business-funding-financial-comparator": "fabbisogno",
+        "business-project-designer": "soggetto", "business-application-planner": "soggetto",
+        "business-application-drafter": "soggetto", "business-application-reviewer": "misura"}
 
 
 def load(skill):
@@ -163,6 +169,46 @@ class Functions(unittest.TestCase):
     def test_forbidden_keys(self):
         for k in ("raccomandazione", "punteggio", "probabilita_successo", "ammissibile", "giorni_mancanti", "convenienza", "pmi"):
             self.assertTrue(vc.check_forbidden({k: "x"}), k)
+
+
+class Batch2Functions(unittest.TestCase):
+    """Regole comuni aggiunte con il lotto 2."""
+
+    def forbidden(self, text, path="note", **kw):
+        return vc.check_forbidden({"a": {path: text}}, **kw)
+
+    def test_timing_judgements(self):
+        for bad in ("siete in tempo per presentare", "c'è ancora tempo", "data ricavata a ritroso dalla chiusura",
+                    "documenti pronti in tempo utile"):
+            self.assertTrue(self.forbidden(bad), bad)
+        for ok in ("termine letto al punto 7 dell'avviso", "tempi di preparazione indicati dall'utente"):
+            self.assertEqual(self.forbidden(ok), [], ok)
+
+    def test_project_merit_keeps_conclusions(self):
+        text = "riduzione dei consumi e risparmio energetico dichiarati dall'utente, processo più sostenibile"
+        self.assertTrue(self.forbidden(text))
+        self.assertEqual(self.forbidden(text, merit=vc.MERIT_PROJECT), [])
+        self.assertTrue(self.forbidden("siete ammissibili al bando", merit=vc.MERIT_PROJECT))
+        self.assertTrue(self.forbidden("lo strumento più conveniente", merit=vc.MERIT_PROJECT))  # «convenien*» resta
+
+    def test_promise_and_quality_lists(self):
+        self.assertTrue(self.forbidden("il progetto sarà finanziato", extra_merit=vc.PROMISE))
+        self.assertEqual(self.forbidden("il progetto prevede l'installazione dell'impianto", extra_merit=vc.PROMISE), [])
+        for bad in ("sezione ottima", "argomentazione debole", "testo ben scritto", "punto di forza della domanda"):
+            self.assertTrue(self.forbidden(bad, extra_merit=vc.QUALITY), bad)
+        self.assertEqual(self.forbidden("sezione presente al paragrafo indicato della bozza", extra_merit=vc.QUALITY), [])
+
+    def test_check_ids(self):
+        e = []
+        self.assertEqual(vc.check_ids(["a"], {"a": {}}, "x", e, "fatti_ids", required=True), ["a"])
+        self.assertEqual(e, [])
+        vc.check_ids([], {"a": {}}, "x", e, "fatti_ids", required=True)
+        vc.check_ids(["b"], {"a": {}}, "x", e, "fatti_ids")
+        self.assertTrue(any("almeno un id" in x for x in e) and any("'b' non è l'id" in x for x in e))
+
+    def test_unbacked_numbers(self):
+        self.assertEqual(vc.unbacked_numbers("investimento di 120.000 euro nel 2027", ["120000 euro", "avvio nel 2027"]), [])
+        self.assertEqual(vc.unbacked_numbers("riduzione del 30% dei consumi", ["riduzione dei consumi"]), ["30"])
 
 
 class PerSkill(unittest.TestCase):

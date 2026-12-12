@@ -1,0 +1,313 @@
+{
+  "scheda_version": "1.0",
+  "request_summary": "Struttura del progetto per l'impianto di verniciatura a basso consumo da presentare sull'avviso Transizione Verde Imprese 2027; avviso, allegato, diagnosi energetica e preventivo incollati; dati inventati.",
+  "outcome": "COMPLETO",
+  "outcome_reason": null,
+  "intervento": {
+    "value": "acquisto e installazione di un impianto di verniciatura a basso consumo nello stabilimento esistente, con formazione degli addetti",
+    "status": "DICHIARATO",
+    "note": "dichiarato nel messaggio dell'utente del 2026-12-11",
+    "examined": false,
+    "source_ref": null,
+    "data_fonte": null,
+    "fonti": []
+  },
+  "soggetto": {
+    "value": "Officine Valtorta S.r.l. (esempio inventato)",
+    "status": "DICHIARATO",
+    "note": "dichiarato nel messaggio dell'utente del 2026-12-11",
+    "examined": false,
+    "source_ref": null,
+    "data_fonte": null,
+    "fonti": []
+  },
+  "misura": {
+    "value": "Avviso Transizione Verde Imprese 2027 (esempio inventato)",
+    "status": "DICHIARATO",
+    "note": "dichiarato nel messaggio dell'utente del 2026-12-11",
+    "examined": false,
+    "source_ref": null,
+    "data_fonte": null,
+    "fonti": []
+  },
+  "voci": [
+    {
+      "id": "v1",
+      "componente": "contesto",
+      "testo": "stabilimento di verniciatura di componenti metallici con un forno di verniciatura tradizionale a gas",
+      "collegata_a": [],
+      "indicatore": null,
+      "fonti_ids": [],
+      "documenti_ids": [],
+      "status": "DICHIARATO",
+      "note": "dichiarato nel messaggio dell'utente del 2026-12-11",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    {
+      "id": "v2",
+      "componente": "problemi",
+      "testo": "consumi di gas del forno di verniciatura pari a 410.000 Smc nell'anno 2025, come riportati nella diagnosi energetica",
+      "collegata_a": [],
+      "indicatore": null,
+      "fonti_ids": [],
+      "documenti_ids": [
+        "d1"
+      ],
+      "status": "VERIFICATO",
+      "note": "letto nella diagnosi incollata; la skill riporta il valore senza commentarlo",
+      "examined": true,
+      "source_ref": "diagnosi energetica incollata dall'utente, redatta il 2026-10-20 (esempio), sezione 2",
+      "data_fonte": "2026-10-20",
+      "fonti": []
+    },
+    {
+      "id": "v3",
+      "componente": "obiettivi_generali",
+      "testo": "ridurre l'impatto ambientale della produzione dello stabilimento",
+      "collegata_a": [],
+      "indicatore": null,
+      "fonti_ids": [],
+      "documenti_ids": [],
+      "status": "DICHIARATO",
+      "note": "dichiarato nel messaggio dell'utente del 2026-12-11",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    {
+      "id": "v4",
+      "componente": "obiettivi_specifici",
+      "testo": "ridurre i consumi di gas del reparto di verniciatura",
+      "collegata_a": [
+        "v2"
+      ],
+      "indicatore": null,
+      "fonti_ids": [],
+      "documenti_ids": [],
+      "status": "DICHIARATO",
+      "note": "dichiarato nel messaggio dell'utente del 2026-12-11",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    {
+      "id": "v5",
+      "componente": "attivita",
+      "testo": "acquisto e installazione di un impianto di verniciatura a basso consumo, come descritto nel preventivo",
+      "collegata_a": [
+        "v4"
+      ],
+      "indicatore": null,
+      "fonti_ids": [],
+      "documenti_ids": [
+        "d2"
+      ],
+      "status": "VERIFICATO",
+      "note": "letto nel preventivo incollato",
+      "examined": true,
+      "source_ref": "preventivo del fornitore incollato dall'utente, emesso il 2026-11-28 (esempio), righe 1 e 2",
+      "data_fonte": "2026-11-28",
+      "fonti": []
+    },
+    {
+      "id": "v6",
+      "componente": "attivita",
+      "testo": "formazione degli addetti del reparto sull'uso del nuovo impianto",
+      "collegata_a": [
+        "v4"
+      ],
+      "indicatore": null,
+      "fonti_ids": [],
+      "documenti_ids": [],
+      "status": "DICHIARATO",
+      "note": "dichiarato nel messaggio dell'utente del 2026-12-11",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    {
+      "id": "v7",
+      "componente": "output",
+      "testo": "impianto di verniciatura installato e collaudato",
+      "collegata_a": [
+        "v5"
+      ],
+      "indicatore": null,
+      "fonti_ids": [],
+      "documenti_ids": [],
+      "status": "DICHIARATO",
+      "note": "dichiarato nel messaggio dell'utente del 2026-12-11",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    {
+      "id": "v8",
+      "componente": "output",
+      "testo": "addetti del reparto formati sull'uso del nuovo impianto",
+      "collegata_a": [
+        "v6"
+      ],
+      "indicatore": null,
+      "fonti_ids": [],
+      "documenti_ids": [],
+      "status": "DICHIARATO",
+      "note": "dichiarato nel messaggio dell'utente del 2026-12-11",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    {
+      "id": "v9",
+      "componente": "risultati",
+      "testo": "riduzione dei consumi di gas del reparto di verniciatura",
+      "collegata_a": [
+        "v7",
+        "v8",
+        "v4"
+      ],
+      "indicatore": null,
+      "fonti_ids": [],
+      "documenti_ids": [],
+      "status": "DICHIARATO",
+      "note": "dichiarato nel messaggio dell'utente del 2026-12-11",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    {
+      "id": "v10",
+      "componente": "impatti",
+      "testo": "minori emissioni dello stabilimento",
+      "collegata_a": [
+        "v9",
+        "v3"
+      ],
+      "indicatore": null,
+      "fonti_ids": [],
+      "documenti_ids": [],
+      "status": "DICHIARATO",
+      "note": "dichiarato nel messaggio dell'utente del 2026-12-11",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    {
+      "id": "v11",
+      "componente": "indicatori",
+      "testo": "consumo annuo di gas del reparto di verniciatura",
+      "collegata_a": [
+        "v9"
+      ],
+      "indicatore": {
+        "unita": "Smc all'anno",
+        "baseline": "410.000 Smc nel 2025, come letto nella diagnosi energetica",
+        "target": "250.000 Smc",
+        "periodo": "primo anno intero dopo il collaudo",
+        "metodo_rilevazione": "letture del contatore dedicato al reparto"
+      },
+      "fonti_ids": [],
+      "documenti_ids": [],
+      "status": "DICHIARATO",
+      "note": "dichiarato nel messaggio dell'utente del 2026-12-11; la baseline coincide con il valore letto nella diagnosi (voce v2)",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    {
+      "id": "v12",
+      "componente": "rischi",
+      "testo": "ritardi nella consegna dell'impianto da parte del fornitore",
+      "collegata_a": [
+        "v5"
+      ],
+      "indicatore": null,
+      "fonti_ids": [],
+      "documenti_ids": [],
+      "status": "DICHIARATO",
+      "note": "dichiarato nel messaggio dell'utente del 2026-12-11",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    }
+  ],
+  "documenti": [
+    {
+      "id": "d1",
+      "categoria": "studio_o_analisi",
+      "descrizione": "diagnosi energetica dello stabilimento",
+      "fornito": true,
+      "status": "VERIFICATO",
+      "note": null,
+      "examined": true,
+      "source_ref": "diagnosi energetica incollata dall'utente, redatta il 2026-10-20 (esempio)",
+      "data_fonte": "2026-10-20",
+      "fonti": []
+    },
+    {
+      "id": "d2",
+      "categoria": "preventivo_o_contratto",
+      "descrizione": "preventivo del fornitore dell'impianto",
+      "fornito": true,
+      "status": "VERIFICATO",
+      "note": null,
+      "examined": true,
+      "source_ref": "preventivo del fornitore incollato dall'utente, emesso il 2026-11-28 (esempio)",
+      "data_fonte": "2026-11-28",
+      "fonti": []
+    }
+  ],
+  "fonti_da_consultare": [
+    {
+      "id": "f1",
+      "categoria": "avviso_o_bando",
+      "descrizione": "testo dell'avviso Transizione Verde Imprese 2027 (esempio inventato)",
+      "testo_incollato": true,
+      "riferimento_fonte": "punto 4 sul contenuto del progetto (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente; data_fonte è la data di approvazione indicata nel testo; esaminato dalla skill",
+      "examined": true,
+      "source_ref": "avviso incollato dall'utente, approvato il 2026-11-14 (esempio)",
+      "data_fonte": "2026-11-14",
+      "fonti": []
+    },
+    {
+      "id": "f2",
+      "categoria": "allegati_e_rettifiche",
+      "descrizione": "allegato A dell'avviso, schema di descrizione del progetto (esempio inventato)",
+      "testo_incollato": true,
+      "riferimento_fonte": "allegato A, quadri 1 e 2 (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente; data_fonte è la data dell'avviso indicata nell'allegato; esaminato dalla skill",
+      "examined": true,
+      "source_ref": "allegato A incollato dall'utente, versione approvata il 2026-11-14 (esempio)",
+      "data_fonte": "2026-11-14",
+      "fonti": []
+    }
+  ],
+  "questions": [],
+  "rinvii": [
+    {
+      "skill": "business-application-drafter",
+      "motivo": "il testo delle sezioni della domanda si redige nella skill di redazione, a partire da queste voci"
+    },
+    {
+      "skill": "business-application-planner",
+      "motivo": "sezioni, allegati, firme e termini della domanda si ordinano nella skill di pianificazione"
+    }
+  ],
+  "not_covered": [],
+  "refused": []
+}

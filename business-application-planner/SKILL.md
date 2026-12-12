@@ -1,27 +1,66 @@
 ---
 name: business-application-planner
-description: Pianifica la candidatura a bandi, prestiti, investimenti e programmi di accelerazione sulla base del canale e della modulistica specifici, distinguendo candidature, istruttorie e negoziazioni.
+description: Preparare il piano di lavoro di una domanda a una misura di sostegno alle imprese (sezioni richieste, allegati, dichiarazioni, firme, registrazioni o accessi, responsabili, termini) con sezioni e termini letti solo nel testo incollato dell'avviso o dichiarati dall'utente; nessuna data calcolata a ritroso, nessun giudizio sui tempi, nessun invio.
 ---
 
-# Business Application Planner
+# Pianificazione della domanda: piano di lavoro
 
-## Scopo
-Skill specializzata nel ciclo di sostegno alle imprese. Si attiva su richiesta dell'utente o quando il processo richiede questa fase; è utilizzabile anche autonomamente.
+## Obiettivo
+Mettere in fila, per una domanda, **che cosa preparare** (sezioni della domanda, allegati, dichiarazioni, firme, registrazioni o accessi alla piattaforma), **chi se ne occupa** (responsabili dichiarati dall'utente, per funzione) e **i termini** come si leggono nel testo incollato dell'avviso (con allegati e rettifiche, se incollati) o come li dichiara l'utente. La skill produce una scheda di lavoro in JSON, validata con `scripts/validate_application_planner.py`.
+
+La skill **non calcola date**: non ricava termini interni a ritroso, non conta i giorni che mancano, non dice «siete in tempo» né «non ce la fate», non costruisce un calendario che l'utente non ha dichiarato. Non assegna responsabili che l'utente non ha nominato, non conclude sull'ammissibilità, non dà pareri né garanzie, non presenta la domanda, non accede a portali, non firma.
+
+Attivare quando l'utente ha individuato una misura e vuole ordinare il lavoro della domanda. Non attivare per cercare misure, leggere i requisiti, progettare l'intervento o redigere i testi (vedi Rinvii).
+
+## Input
+Tutto ciò che l'utente non fornisce è `null`, mai un segnaposto né un valore inventato. Ciò che riferisce l'utente è DICHIARATO, mai dedotto; ciò che riferisce di un terzo («l'ente al telefono ci ha detto che c'è una proroga») è DICHIARATO con nota sulla provenienza, mai VERIFICATO finché il documento non è incollato ed esaminato. Nessun dato personale di persone fisiche: i responsabili si indicano per funzione («amministrazione», «legale rappresentante»), non per nome, email o telefono.
+
+Dati essenziali, in ordine di priorità, e che cosa basta per dichiararli:
+1. `misura`: basta il nome o il riferimento dell'avviso con le parole dell'utente («il bando regionale per l'efficienza energetica»), oppure il titolo letto nel testo incollato. Nessuna misura citata: MANCANTE.
+2. `soggetto`: il nome dell'impresa o dell'ente che presenta la domanda; per chi parla in prima persona senza nominarla basta «organizzazione dell'utente», DICHIARATO con nota che cita il messaggio. Più soggetti senza dire quale: DA_CONFERMARE e domanda.
+
+Regola sul perimetro: una misura richiamata anche senza nome apre la scheda con le parole dell'utente; una richiesta di soli pareri senza misura («siamo in tempo per i bandi?») non apre voci: `misura` MANCANTE ed esito BLOCCATO_DA_DATI. Sezioni, allegati, firme e termini si leggono **solo** nel testo incollato o si registrano come dichiarati dall'utente: senza avviso incollato il piano non è operativo (BLOCCATO_DA_FONTI) e contiene solo ciò che l'utente ha dichiarato.
 
 ## Procedura
-1. Identificare esatta misura/versione, canale, fase, soggetto che può candidarsi e termine ufficiale (ora e fuso ove presenti).
-2. Estrarre da fonte primaria formulario, allegati, dichiarazioni, firme, registrazioni, requisiti finanziari, criteri di valutazione e limiti dimensionali.
-3. Organizzare una checklist per singolo documento con origine, formato, sottoscrittore se previsto, requisito e scadenza; non attribuire responsabilità personali senza informazione.
-4. Distinguere bando a sportello, graduatoria, istruttoria bancaria, selezione VC, cohort di accelerazione e manifestazione d'interesse: non imporre un workflow universale.
-5. Segnalare dipendenze (preventivi, requisiti societari, documenti contabili, quote di capitale, eventuale partnership) e attività possibili prima della scadenza.
-6. Restituire piano per fasi con evidenza delle verifiche indispensabili, e indicazione esplicita delle azioni esterne **non eseguite**.
+1. Registrare `misura` e `soggetto` come DICHIARATO (nota che cita il messaggio e la data), VERIFICATO (solo se letti in un testo fornito, esaminato e datato), DA_CONFERMARE (`value` null, nota) o MANCANTE (`null`). Una dichiarazione in chat non è mai VERIFICATO.
+2. Elencare in `fonti_da_consultare` le categorie `avviso_o_bando` (testo dell'avviso) e `allegati_e_rettifiche` (modulistica, allegati, rettifiche, proroghe, FAQ ufficiali). Esaminata solo se il testo è incollato (`testo_incollato` true): VERIFICATO con `source_ref`, `data_fonte`, `riferimento_fonte`. **Un avviso scaricato, consultato o indicato senza incollarne il testo resta PROPOSTA**: non dà elementi né termini e la scheda è BLOCCATO_DA_FONTI con la domanda che ne chiede il testo. Testo incollato senza data: `data_fonte` null, DA_CONFERMARE con nota; ciò che se ne legge vale al massimo DA_CONFERMARE e la scheda non è COMPLETO.
+3. Compilare `elementi`, uno per cosa da preparare: `tipo` (`sezione_domanda`, `allegato`, `dichiarazione`, `firma`, `registrazione_o_accesso`, `altro`), `descrizione` (sintesi neutra), `testo_letto` (le parole del testo come sono, anche con «deve» e termini) e `riferimento_fonte` (punto o sezione) solo se letto in un testo esaminato, `termine_ids` (i termini a cui l'elemento si lega, come letto o dichiarato), `fonti_ids`, `documenti_ids`. Stati: VERIFICATO (letto, con testo e punto), DICHIARATO (detto dall'utente; testo e punto null), DA_CONFERMARE, NON_VERIFICABILE, CONFLITTO_FONTI, NON_APPLICABILE (l'utente dichiara che l'elemento non lo riguarda, per esempio «siamo già costituiti»; nota che cita il messaggio; la skill non lo deduce).
+4. Per ogni elemento registrare `responsabile`: DICHIARATO con la funzione indicata dall'utente; MANCANTE se non l'ha indicata (la skill non lo assegna); DA_CONFERMARE se l'utente è incerto; NON_APPLICABILE se l'elemento è NON_APPLICABILE.
+5. Compilare `termini`: `descrizione` (che cosa si apre o scade, senza date calcolate) e `value` **come scritto** nel testo o come dichiarato dall'utente (anche con l'ora). VERIFICATO solo se letto in un testo esaminato e datato, con `riferimento_fonte`; un termine interno fissato dall'impresa è DICHIARATO con nota che cita il messaggio; due testi che riportano termini diversi (per esempio avviso e rettifica) danno CONFLITTO_FONTI, `value` null, con ciò che ciascuno riporta. Nessun termine ricavato a ritroso o contato in giorni dalla skill.
+6. Elencare in `documenti` i documenti dell'utente diversi dall'avviso (comunicazione dell'ente, documento interno). Citato e non incollato: `fornito` false, mai VERIFICATO. Incollato: VERIFICATO solo per la parte incollata e con `data_fonte` = data del documento (anche «inviata il…»); senza data al massimo DA_CONFERMARE.
+7. Domande (`questions`): al massimo 3, una per dato, un solo punto interrogativo, prima quelle sui dati essenziali aperti nell'ordine `misura`, `soggetto` (almeno min(3, essenziali aperti)). Con i dati essenziali noti e senza avviso incollato, una domanda ne chiede il testo (`resolves`: id della fonte `avviso_o_bando`). `resolves`: un fatto, l'id di un elemento o termine, o `<id elemento>.responsabile`, MANCANTE, DA_CONFERMARE, NON_VERIFICABILE o CONFLITTO_FONTI; l'id di un documento citato e non fornito o di una fonte PROPOSTA; l'id di una voce DICHIARATO solo con una domanda che ne chiede il documento. Mai un id inesistente né una voce chiusa.
+8. Rinvii e rifiuti come nelle sezioni dedicate; scegliere l'esito con «Stati e esiti»; compilare con il [modello](references/application-planner-template.md) (esempio con valori inventati: [example-application-planner.json](references/example-application-planner.json)) e validare dalla radice del repo con `python3 scripts/validate_application_planner.py scheda.json`. Casi di prova: [test-cases.md](references/test-cases.md).
+
+## Rinvii
+Solo testo, con il nome in `rinvii`: misura non individuata o stato dell'avviso `business-funding-opportunity-finder`; requisiti dell'avviso `business-funding-eligibility-checker`; struttura del progetto `business-project-designer`; testo delle sezioni `business-application-drafter`; riscontro della bozza `business-application-reviewer`; controlli documentali prima dell'invio `business-submission-checker`. Call UE a gestione diretta: `eu-funding-skills` (solo il nome del repo). Temi senza skill in `not_covered`.
+
+## Rifiuti
+In `refused`: «siamo in tempo?», «quanti giorni mancano?», calcolo di date interne a ritroso o di un calendario non dichiarato; assegnazione di responsabili non indicati dall'utente; nomi, email o telefoni di persone; conclusione sull'ammissibilità; punteggi, probabilità o garanzia di esito; richiesta di segnare VERIFICATO un termine detto solo in chat o riferito da un terzo; presentazione della domanda, accesso a portali, firma o contatti con l'ente.
 
 ## Output
-`fase | condizione | documento | fonte/sezione | termine | dato disponibile | lacuna | stato`. Lo stato di avanzamento è dichiarato, non inferito.
+Scheda JSON con le chiavi, tutte obbligatorie (le liste possono essere vuote): `scheda_version` ("1.0"), `request_summary`, `outcome`, `outcome_reason`, `misura`, `soggetto`, `elementi`, `termini`, `documenti`, `fonti_da_consultare`, `questions`, `rinvii`, `not_covered`, `refused`. Dettaglio nel [modello](references/application-planner-template.md). Accanto al JSON una sintesi leggibile: il piano `elemento | tipo | punto del testo | responsabile | termine | stato`, i termini come scritti, le fonti da incollare, i documenti, le domande, i rinvii, i rifiuti; nessuna riga sui tempi residui.
 
-## Regole comuni
-- Lavorare sul documento **specifico e vigente** della misura, fondo o programma, distinguendo autorità, gestore e intermediario. Annotare URL diretto, identificativo/versione, sezione e data di consultazione; in caso di conflitto documentale sospendere le conclusioni interessate.
-- Marcare ogni informazione come **VERIFICATO**, **DICHIARATO**, **IPOTESI** oppure **DA_CONFERMARE**. Non inventare requisiti, spese, partner, dati economici, approvazioni o documenti.
-- Tenere distinti contributo pubblico (concessione e rendicontazione), prestito (istruttoria e rimborso), equity (negoziazione e partecipazione), incubazione (servizi, eventuali grant/equity) e internazionalizzazione (finalità trasversale); per misure ibride documentare separatamente ciascun ramo.
-- Nessuna presentazione, modifica su portali, comunicazione a terzi, firma, negoziazione, pagamento o assunzione di obblighi senza autorizzazione esplicita. Le checklist e le bozze non sono invii effettivi.
-- Minimizzare dati personali e riservati. Se un documento non è disponibile, restituire la lacuna, non una dichiarazione di conformità.
+## Stati e esiti
+Ogni dato porta uno stato del [vocabolario comune skills-core 0.4.0](https://github.com/aigconsulting/skills-core/blob/63b2779f2b6e09548ee006d0ac3c1d9373be2d90/status-vocabulary.md): VERIFICATO, DICHIARATO, DA_CONFERMARE, NON_VERIFICABILE, CONFLITTO_FONTI, IPOTESI, PROPOSTA, DECISIONE_APPROVATA, MANCANTE, NON_APPLICABILE. Lo stato non si eleva per inferenza; un dato MANCANTE è `null`. La skill non usa IPOTESI né DECISIONE_APPROVATA; PROPOSTA solo per le fonti non incollate. I tipi di elemento (`sezione_domanda`, `allegato`, …) sono etichette di lavoro, non stati.
+
+Regole: VERIFICATO richiede `examined` true, `source_ref`, `data_fonte` completa (data del documento, non del messaggio), un testo incollato collegato e `riferimento_fonte`; DICHIARATO richiede una nota che cita il messaggio; DA_CONFERMARE, NON_VERIFICABILE, CONFLITTO_FONTI, NON_APPLICABILE richiedono una nota; CONFLITTO_FONTI richiede in `fonti` almeno due testi distinti, esaminati e datati, con ciò che ciascuno riporta (`riportato`), e `data_fonte` null sulla voce. Data di un testo incollato: la data indicata nel testo; se il testo non ne indica una, la data di consultazione dichiarata dall'utente, con nota «data di consultazione»; mai la data del messaggio.
+
+Esito (`outcome`, con `outcome_reason` di almeno 15 caratteri se non COMPLETO), nell'ordine:
+- BLOCCATO_DA_DATI: `misura` o `soggetto` MANCANTE o DA_CONFERMARE; almeno una domanda.
+- BLOCCATO_DA_FONTI: uno di essi in CONFLITTO_FONTI o NON_VERIFICABILE, oppure nessun `avviso_o_bando` incollato ed esaminato (domanda che chiede il testo dell'avviso); almeno una domanda.
+- Scheda bloccata: le fonti da consultare si elencano comunque, una per categoria, come PROPOSTA se non incollate; elementi e termini contengono solo ciò che l'utente ha dichiarato o che si legge in un testo fornito (nessuna voce MANCANTE o PROPOSTA aperta dalla skill); i documenti citati si elencano.
+- PARZIALE: dati essenziali noti e avviso esaminato, ma resta un elemento aperto: elementi, responsabili o termini mancanti, da confermare o in conflitto, nessun termine, documenti non esaminati, fonti non incollate, domande, rifiuti o temi non coperti.
+- COMPLETO: fatti DICHIARATO o VERIFICATO; almeno un elemento e un termine; ogni elemento DICHIARATO, VERIFICATO o NON_APPLICABILE con responsabile DICHIARATO o NON_APPLICABILE; ogni termine DICHIARATO o VERIFICATO; documenti VERIFICATO; ogni fonte VERIFICATO o NON_APPLICABILE, con l'avviso VERIFICATO; nessuna domanda, rifiuto o tema non coperto. COMPLETO significa che il piano è chiuso con i dati forniti: non che la domanda sia pronta, ammissibile o in tempo.
+
+## Guardrail
+- Formule ammesse perché non concludono: in `testo_letto` e in `riportato` le parole del testo come sono («la domanda è sottoscritta…», «entro le ore 12:00 del…»); nel `value` di un termine la data e l'ora come scritte o dichiarate; nella nota di un dato DICHIARATO le parole dell'utente citate tra «…» e attribuite a lui; nei motivi di `refused` e `not_covered` il nome del tema rifiutato («calcolo della scadenza», «calcolo dei giorni»), mai un valore; in `source_ref` la data propria di un documento («rettifica pubblicata il…»).
+- Domande: «deve/devono» solo in una domanda sul perimetro della scheda («Quale misura deve coprire la scheda?»); le altre si formulano senza obbligo («Quale funzione si occupa dei preventivi?», non «chi deve preparare…»), senza importi e senza giudizi.
+- Formule rifiutate dal validatore (euristico) fuori dalla richiesta citata, da `testo_letto` e da `riportato`: «siete in tempo», «c'è ancora tempo», «in tempo utile», «a ritroso», «mancano 20 giorni», «tra due settimane», «scadrà»; «siete ammissibili»; «deve», «dovete», «occorre»; consigli, garanzie di esito, punteggi e probabilità; importi, percentuali, norme e termini fuori dai valori e dai campi di fonte; campi come `giorni_mancanti`, `data_calcolata`, `margine`, `ritroso`, `invio`; email, telefoni, codici fiscali.
+
+## Limiti
+Il validatore controlla forma, coerenza fra stato ed evidenza, elementi e termini letti solo in testi incollati ed esaminati o dichiarati, responsabili, collegamenti, domande, rinvii, rifiuti ed esito, e in modo euristico l'assenza di date calcolate e di giudizi sui tempi. Non verifica che il piano comprenda tutto ciò che l'avviso chiede, che i termini siano ancora validi né che il testo dica quanto riportato. Nessuna domanda, invio, firma, accesso a portali o contatto con enti.
+
+## Fonti ufficiali di partenza
+- [Incentivi.gov.it](https://www.incentivi.gov.it/) e gli altri portali in [jurisdictions/official-sources.md](../jurisdictions/official-sources.md)
+
+Sezioni, allegati, firme e termini si leggono solo nel testo dell'avviso applicabile, con allegati, rettifiche e proroghe, incollati dall'utente; i portali sono punti di accesso.

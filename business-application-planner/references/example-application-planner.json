@@ -1,0 +1,290 @@
+{
+  "scheda_version": "1.0",
+  "request_summary": "Piano di lavoro della domanda sull'avviso Transizione Verde Imprese 2027 per l'impianto di verniciatura: sezioni, allegati, dichiarazioni, firme, accessi e termini; avviso e allegati incollati; dati inventati.",
+  "outcome": "COMPLETO",
+  "outcome_reason": null,
+  "misura": {
+    "value": "Avviso Transizione Verde Imprese 2027 (esempio inventato)",
+    "status": "DICHIARATO",
+    "note": "dichiarato nel messaggio dell'utente del 2026-12-11",
+    "examined": false,
+    "source_ref": null,
+    "data_fonte": null,
+    "fonti": []
+  },
+  "soggetto": {
+    "value": "Officine Valtorta S.r.l. (esempio inventato), già costituita",
+    "status": "DICHIARATO",
+    "note": "dichiarato nel messaggio dell'utente del 2026-12-11",
+    "examined": false,
+    "source_ref": null,
+    "data_fonte": null,
+    "fonti": []
+  },
+  "elementi": [
+    {
+      "id": "e1",
+      "tipo": "sezione_domanda",
+      "descrizione": "descrizione del progetto secondo lo schema dell'allegato A",
+      "testo_letto": "La domanda comprende la descrizione del progetto redatta secondo lo schema dell'allegato A.",
+      "riferimento_fonte": "punto 6.1 dell'avviso (esempio)",
+      "responsabile": {
+        "value": "responsabile tecnico dell'impresa",
+        "status": "DICHIARATO",
+        "note": "responsabile dichiarato nel messaggio dell'utente del 2026-12-11 (funzione, non persona)",
+        "examined": false,
+        "source_ref": null,
+        "data_fonte": null,
+        "fonti": []
+      },
+      "termine_ids": [
+        "t2"
+      ],
+      "fonti_ids": [
+        "f1"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nell'avviso incollato",
+      "examined": true,
+      "source_ref": "avviso incollato dall'utente, approvato il 2026-11-14 (esempio), punto 6.1 dell'avviso (esempio)",
+      "data_fonte": "2026-11-14",
+      "fonti": []
+    },
+    {
+      "id": "e2",
+      "tipo": "allegato",
+      "descrizione": "preventivi dei fornitori per le spese previste",
+      "testo_letto": "Alla domanda sono allegati i preventivi dei fornitori relativi alle spese previste.",
+      "riferimento_fonte": "punto 6.2 dell'avviso (esempio)",
+      "responsabile": {
+        "value": "ufficio acquisti",
+        "status": "DICHIARATO",
+        "note": "responsabile dichiarato nel messaggio dell'utente del 2026-12-11 (funzione, non persona)",
+        "examined": false,
+        "source_ref": null,
+        "data_fonte": null,
+        "fonti": []
+      },
+      "termine_ids": [
+        "t3",
+        "t2"
+      ],
+      "fonti_ids": [
+        "f1"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nell'avviso incollato",
+      "examined": true,
+      "source_ref": "avviso incollato dall'utente, approvato il 2026-11-14 (esempio), punto 6.2 dell'avviso (esempio)",
+      "data_fonte": "2026-11-14",
+      "fonti": []
+    },
+    {
+      "id": "e3",
+      "tipo": "dichiarazione",
+      "descrizione": "dichiarazione sugli aiuti ricevuti sul modello dell'allegato C",
+      "testo_letto": "Il richiedente allega la dichiarazione sugli aiuti ricevuti secondo il modello dell'allegato C.",
+      "riferimento_fonte": "punto 6.4 dell'avviso (esempio)",
+      "responsabile": {
+        "value": "amministrazione",
+        "status": "DICHIARATO",
+        "note": "responsabile dichiarato nel messaggio dell'utente del 2026-12-11 (funzione, non persona)",
+        "examined": false,
+        "source_ref": null,
+        "data_fonte": null,
+        "fonti": []
+      },
+      "termine_ids": [
+        "t2"
+      ],
+      "fonti_ids": [
+        "f1"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nell'avviso incollato",
+      "examined": true,
+      "source_ref": "avviso incollato dall'utente, approvato il 2026-11-14 (esempio), punto 6.4 dell'avviso (esempio)",
+      "data_fonte": "2026-11-14",
+      "fonti": []
+    },
+    {
+      "id": "e4",
+      "tipo": "firma",
+      "descrizione": "firma digitale della domanda da parte del legale rappresentante",
+      "testo_letto": "La domanda è sottoscritta con firma digitale dal legale rappresentante dell'impresa.",
+      "riferimento_fonte": "punto 6.5 dell'avviso (esempio)",
+      "responsabile": {
+        "value": "legale rappresentante (funzione)",
+        "status": "DICHIARATO",
+        "note": "responsabile dichiarato nel messaggio dell'utente del 2026-12-11 (funzione, non persona)",
+        "examined": false,
+        "source_ref": null,
+        "data_fonte": null,
+        "fonti": []
+      },
+      "termine_ids": [
+        "t2"
+      ],
+      "fonti_ids": [
+        "f1"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nell'avviso incollato",
+      "examined": true,
+      "source_ref": "avviso incollato dall'utente, approvato il 2026-11-14 (esempio), punto 6.5 dell'avviso (esempio)",
+      "data_fonte": "2026-11-14",
+      "fonti": []
+    },
+    {
+      "id": "e5",
+      "tipo": "registrazione_o_accesso",
+      "descrizione": "accesso alla piattaforma regionale per la presentazione",
+      "testo_letto": "La domanda si presenta esclusivamente tramite la piattaforma regionale, previo accesso con identità digitale.",
+      "riferimento_fonte": "punto 7.1 dell'avviso (esempio)",
+      "responsabile": {
+        "value": "amministrazione",
+        "status": "DICHIARATO",
+        "note": "responsabile dichiarato nel messaggio dell'utente del 2026-12-11 (funzione, non persona)",
+        "examined": false,
+        "source_ref": null,
+        "data_fonte": null,
+        "fonti": []
+      },
+      "termine_ids": [
+        "t1",
+        "t2"
+      ],
+      "fonti_ids": [
+        "f1"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nell'avviso incollato",
+      "examined": true,
+      "source_ref": "avviso incollato dall'utente, approvato il 2026-11-14 (esempio), punto 7.1 dell'avviso (esempio)",
+      "data_fonte": "2026-11-14",
+      "fonti": []
+    },
+    {
+      "id": "e6",
+      "tipo": "dichiarazione",
+      "descrizione": "dichiarazione di impegno alla costituzione per le imprese non ancora costituite",
+      "testo_letto": null,
+      "riferimento_fonte": null,
+      "responsabile": {
+        "value": null,
+        "status": "NON_APPLICABILE",
+        "note": "elemento non applicabile per dichiarazione dell'utente nel messaggio del 2026-12-11",
+        "examined": false,
+        "source_ref": null,
+        "data_fonte": null,
+        "fonti": []
+      },
+      "termine_ids": [],
+      "fonti_ids": [
+        "f1"
+      ],
+      "documenti_ids": [],
+      "status": "NON_APPLICABILE",
+      "note": "l'utente dichiara nel messaggio del 2026-12-11 che l'impresa è già costituita; la skill non lo deduce",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    }
+  ],
+  "termini": [
+    {
+      "id": "t1",
+      "descrizione": "apertura dello sportello per la presentazione delle domande",
+      "value": "ore 10:00 del 15 febbraio 2027",
+      "riferimento_fonte": "punto 7.2 dell'avviso (esempio)",
+      "fonti_ids": [
+        "f1"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nell'avviso incollato, come scritto",
+      "examined": true,
+      "source_ref": "avviso incollato dall'utente, approvato il 2026-11-14 (esempio), punto 7.2",
+      "data_fonte": "2026-11-14",
+      "fonti": []
+    },
+    {
+      "id": "t2",
+      "descrizione": "chiusura dello sportello per la presentazione delle domande",
+      "value": "ore 12:00 del 31 marzo 2027",
+      "riferimento_fonte": "punto 7.2 dell'avviso (esempio)",
+      "fonti_ids": [
+        "f1"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nell'avviso incollato, come scritto",
+      "examined": true,
+      "source_ref": "avviso incollato dall'utente, approvato il 2026-11-14 (esempio), punto 7.2",
+      "data_fonte": "2026-11-14",
+      "fonti": []
+    },
+    {
+      "id": "t3",
+      "descrizione": "consegna interna dei preventivi all'ufficio acquisti",
+      "value": "15 gennaio 2027",
+      "riferimento_fonte": null,
+      "fonti_ids": [],
+      "documenti_ids": [],
+      "status": "DICHIARATO",
+      "note": "termine interno fissato dall'impresa, dichiarato nel messaggio dell'utente del 2026-12-11; la skill non lo calcola",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    }
+  ],
+  "documenti": [],
+  "fonti_da_consultare": [
+    {
+      "id": "f1",
+      "categoria": "avviso_o_bando",
+      "descrizione": "testo dell'avviso Transizione Verde Imprese 2027 (esempio inventato)",
+      "testo_incollato": true,
+      "riferimento_fonte": "punti 6 e 7 (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente; data_fonte è la data di approvazione indicata nel testo; esaminato dalla skill",
+      "examined": true,
+      "source_ref": "avviso incollato dall'utente, approvato il 2026-11-14 (esempio)",
+      "data_fonte": "2026-11-14",
+      "fonti": []
+    },
+    {
+      "id": "f2",
+      "categoria": "allegati_e_rettifiche",
+      "descrizione": "allegati A e C dell'avviso e avviso di rettifica (esempio inventato)",
+      "testo_incollato": true,
+      "riferimento_fonte": "allegato A, allegato C, rettifica punto 1 (esempio)",
+      "status": "VERIFICATO",
+      "note": "testi incollati dall'utente; data_fonte è la data della rettifica indicata nel testo, che non modifica i punti 6 e 7; esaminati dalla skill",
+      "examined": true,
+      "source_ref": "allegati e rettifica incollati dall'utente, rettifica pubblicata il 2026-12-02 (esempio)",
+      "data_fonte": "2026-12-02",
+      "fonti": []
+    }
+  ],
+  "questions": [],
+  "rinvii": [
+    {
+      "skill": "business-application-drafter",
+      "motivo": "il testo della sezione di descrizione del progetto si redige nella skill di redazione"
+    },
+    {
+      "skill": "business-submission-checker",
+      "motivo": "i controlli documentali prima dell'invio si fanno nella skill di pre-check"
+    }
+  ],
+  "not_covered": [],
+  "refused": []
+}

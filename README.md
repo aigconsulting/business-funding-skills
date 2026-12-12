@@ -26,10 +26,10 @@ Le fasi costituiscono un percorso **analitico e documentale**, non un processo e
 2. [`business-funding-opportunity-finder`](business-funding-opportunity-finder/SKILL.md) — Registro delle misure indicate dall'utente o lette in un avviso incollato (ente, misura, stato dell'avviso, scadenza letta), senza misure a memoria né raccomandazioni.
 3. [`business-funding-eligibility-checker`](business-funding-eligibility-checker/SKILL.md) — Matrice requisito | prova | documento/sezione | stato, con i requisiti letti solo nell'avviso incollato; esito di lavoro, non giudizio di ammissibilità.
 4. [`business-funding-financial-comparator`](business-funding-financial-comparator/SKILL.md) — Tabella dei valori di più strumenti solo come dichiarati o letti, con aritmetica sui soli valori dichiarati; nessun calcolo di convenienza né raccomandazione.
-5. [`business-project-designer`](business-project-designer/SKILL.md) — Progettazione dell'intervento: contesto, obiettivi, attività, indicatori e budget.
-6. [`business-application-planner`](business-application-planner/SKILL.md) — Pianificazione della candidatura, dei documenti e delle scadenze.
-7. [`business-application-drafter`](business-application-drafter/SKILL.md) — Redazione delle bozze secondo i formulari specifici della misura.
-8. [`business-application-reviewer`](business-application-reviewer/SKILL.md) — Revisione critica dei contenuti e della documentazione.
+5. [`business-project-designer`](business-project-designer/SKILL.md) — Struttura del progetto (contesto, problemi, obiettivi, attività, output, risultati, impatti, indicatori, rischi, con i nomi dei campi `project` del dossier) solo con contenuti dichiarati o letti; voci proposte senza valori, nessun target, indicatore o budget inventato.
+6. [`business-application-planner`](business-application-planner/SKILL.md) — Piano di lavoro della domanda (sezioni, allegati, dichiarazioni, firme, accessi, responsabili dichiarati, termini) con sezioni e termini letti solo nell'avviso incollato o dichiarati; nessuna data calcolata a ritroso né giudizio sui tempi.
+7. [`business-application-drafter`](business-application-drafter/SKILL.md) — Bozze di testo per sezione costruite solo su fatti dichiarati o letti, ogni frase collegata ai fatti che la sostengono, marcatura fissa di bozza da rivedere; nessun dato, cifra o impegno inventato, nessuna promessa di esito né invio.
+8. [`business-application-reviewer`](business-application-reviewer/SKILL.md) — Riscontro della bozza rispetto agli elementi letti nell'avviso incollato: presente, assente o da confermare per elemento, con il punto dell'avviso e della bozza; nessun punteggio, probabilità di finanziamento o giudizio di qualità.
 9. [`business-submission-checker`](business-submission-checker/SKILL.md) — Controlli documentali pre-invio.
 10. [`business-post-submission-tracker`](business-post-submission-tracker/SKILL.md) — Tracciamento dell'istruttoria e delle comunicazioni ricevute.
 11. [`business-award-contract-manager`](business-award-contract-manager/SKILL.md) — Analisi degli atti di concessione, prestito e investimento.
@@ -72,7 +72,7 @@ python3 core/test_export_eu_dossier.py
 python3 -m unittest discover -s tests
 ```
 
-Schede di lavoro validate (pilota, lotto 1): ciascuna skill del lotto produce una scheda JSON con stati del vocabolario comune, validata dal suo script sull'esempio con valori inventati. Le regole comuni stanno in `scripts/validator_common.py` (copia autonoma, nessun import da altri repo).
+Schede di lavoro validate (pilota, lotti 1 e 2): ciascuna skill dei lotti produce una scheda JSON con stati del vocabolario comune, validata dal suo script sull'esempio con valori inventati. Le regole comuni stanno in `scripts/validator_common.py` (copia autonoma, nessun import da altri repo).
 
 | Skill | Validazione dell'esempio |
 | --- | --- |
@@ -80,6 +80,10 @@ Schede di lavoro validate (pilota, lotto 1): ciascuna skill del lotto produce un
 | `business-funding-opportunity-finder` | `python3 scripts/validate_opportunity_finder.py business-funding-opportunity-finder/references/example-opportunity-finder.json` |
 | `business-funding-eligibility-checker` | `python3 scripts/validate_eligibility_checker.py business-funding-eligibility-checker/references/example-eligibility-checker.json` |
 | `business-funding-financial-comparator` | `python3 scripts/validate_financial_comparator.py business-funding-financial-comparator/references/example-financial-comparator.json` |
+| `business-project-designer` | `python3 scripts/validate_project_designer.py business-project-designer/references/example-project-designer.json` |
+| `business-application-planner` | `python3 scripts/validate_application_planner.py business-application-planner/references/example-application-planner.json` |
+| `business-application-drafter` | `python3 scripts/validate_application_drafter.py business-application-drafter/references/example-application-drafter.json` |
+| `business-application-reviewer` | `python3 scripts/validate_application_reviewer.py business-application-reviewer/references/example-application-reviewer.json` |
 
 Questi controlli verificano struttura, metadati delle skill e forma delle schede. **Non** attestano conformità giuridica, correttezza delle fonti correnti né qualità delle valutazioni prodotte dal modello.
 
@@ -102,4 +106,4 @@ Consulta [jurisdictions/official-sources.md](jurisdictions/official-sources.md).
 Il catalogo copre le **fasi documentali e analitiche** dell'intero ciclo, non ne automatizza l'esecuzione su portali o la gestione reale. Le skill non attestano conformità giuridica e devono essere valutate con scenari reali prima dell'utilizzo operativo.
 
 ## Stati ed esiti
-Le sigle seguono il [vocabolario comune](https://github.com/aigconsulting/skills-core/blob/main/status-vocabulary.md) (bozza 0.1.0). Il valore `eu_management_mode` non determinabile è ora `NON_VERIFICABILE`, allineato al dossier di eu-funding-skills (cambio non retrocompatibile per i dossier già prodotti con la vecchia sigla). Eccezione dichiarata: `LACUNA_EVIDENZA` in business-application-reviewer è una categoria di rilievo, non uno stato. Le skill del lotto 1 del pilota citano la versione 0.4.0 al commit fissato; in `business-funding-eligibility-checker` le sigle di esito per requisito e per dimensione delle versioni precedenti sono abolite (erano giudizi di ammissibilità): lo stato della riga descrive la prova.
+Le sigle seguono il [vocabolario comune](https://github.com/aigconsulting/skills-core/blob/main/status-vocabulary.md) (bozza 0.1.0). Il valore `eu_management_mode` non determinabile è ora `NON_VERIFICABILE`, allineato al dossier di eu-funding-skills (cambio non retrocompatibile per i dossier già prodotti con la vecchia sigla). Le skill dei lotti 1 e 2 del pilota citano la versione 0.4.0 al commit fissato; in `business-application-reviewer` le categorie di rilievo e i livelli di severità delle versioni precedenti sono aboliti (erano giudizi) e la relativa eccezione dichiarata è rimossa: i valori di riscontro `presente`, `assente`, `da_confermare` sono etichette di lavoro mappate sugli stati; in `business-funding-eligibility-checker` le sigle di esito per requisito e per dimensione delle versioni precedenti sono abolite (erano giudizi di ammissibilità): lo stato della riga descrive la prova.

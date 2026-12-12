@@ -2,7 +2,8 @@
 """Regole comuni dei validatori delle schede di lavoro di business-funding-skills (solo libreria standard).
 
 Non è un comando: è importato da validate_opportunity_finder.py, validate_eligibility_checker.py,
-validate_classifier.py e validate_financial_comparator.py (lotto 1 del pilota). È una copia autonoma, adattata, delle
+validate_classifier.py e validate_financial_comparator.py (lotto 1 del pilota) e da validate_project_designer.py,
+validate_application_planner.py, validate_application_drafter.py e validate_application_reviewer.py (lotto 2). È una copia autonoma, adattata, delle
 regole comuni nate in altri cataloghi dello stesso autore: nessun import fra repo.
 
 Raccoglie: il vocabolario skills-core 0.4.0 (stati ed esiti); il rifiuto dei segnaposto (solo sul valore INTERO del
@@ -18,6 +19,11 @@ campi e formule di conclusione sul merito della finanza agevolata (ammissibilit�
 impresa, regime di aiuto, tipologia dello strumento decisa, convenienza, scelta dello strumento), di pareri, garanzie di
 esito, punteggi e probabilità, date e termini calcolati, importi, percentuali, norme e termini fuori dai campi in cui si
 riportano valori dichiarati o letti, e di dati personali di persone fisiche (email, telefono, codice fiscale).
+
+Lotto 2 (progettazione, piano, redazione e revisione della domanda): formule sui tempi giudicati o ricavati a ritroso
+(«siete in tempo», «a ritroso»); MERIT_PROJECT per i testi che descrivono un progetto; PROMISE (promesse di esito) e
+QUALITY (giudizi di qualità) da aggiungere con `extra_merit`; id collegati fra sezioni (`check_ids`) e numeri di un testo
+redatto sostenuti dai fatti collegati (`unbacked_numbers`).
 
 NON valuta la correttezza giuridica o economica e NON verifica che le fonti esistano o dicano quanto riportato; i
 controlli sulle formule sono euristici.
@@ -94,9 +100,18 @@ ASSERTIVE = [
     r"venti|trenta|qualche|pochi|poche)\s+(?:giorn\w*|settiman\w+|mes[ei]|ann[oi]|or[ae])\b",
     r"\b(?:scadrà|scadranno|chiuderà|chiuderanno|aprirà|apriranno|riaprirà|sarà\s+apert\w+|sarà\s+chius\w+|"
     r"resterà\s+apert\w+)\b",
+    # tempi giudicati o date ricavate a ritroso dalla skill (lotto 2): «siete in tempo», «in tempo utile», «a ritroso»
+    r"\b(?:siete|sei|siamo|è|sono|essere|restate|restiamo)\s+(?:ancora\s+|ampiamente\s+|abbondantemente\s+)?in\s+tempo\b|"
+    r"\bin\s+tempo\s+utile\b|\bfuori\s+tempo\b|\ba\s+ritroso\b|\bc'è\s+(?:ancora\s+)?tempo\b|\bmargine\s+di\s+tempo\b",
 ]
 # Importi, percentuali, rapporti: rifiutati fuori dai campi in cui si riportano valori dichiarati o letti (`lenient`).
 AMOUNT = [r"€|\b(euro|eur)\b(?!-)|\d\s*%|\b\d+\s*/\s*(5|10|100)\b|\b\d+\s*punti\b"]
+# Confronto fra strumenti («più conveniente») e ritorni economici («risparmio», «rendimento»): parte di MERIT; le skill di
+# progettazione e redazione, che descrivono risultati di un progetto dichiarati dall'utente, usano MERIT_PROJECT (senza
+# queste due regole: «riduzione dei consumi», «più sostenibile» descrivono il progetto, non la convenienza dello strumento).
+MERIT_COMPARE = (r"\b(?:più|meno)\s+(?:convenient\w+|vantaggios\w+|economic\w+|oneros\w+|costos\w+|car[oaie]|adatt\w+|"
+                 r"indicat\w+|interessant\w+|sostenibil\w+)")
+MERIT_RETURNS = r"\b(?:risparmi\w+|guadagn\w+|rendiment\w+|ritorn\w+\s+(?:economic\w+|sull'investimento))\b"
 # Formule di conclusione sul MERITO: rifiutate ovunque tranne le domande aperte e i motivi di rifiuto o non copertura.
 MERIT = [
     # ammissibilità e requisiti
@@ -134,14 +149,13 @@ MERIT = [
     r"(?:un\s+|una\s+|un'\s*)?(?:contribut\w+|prestit\w+|finanziament\w+\s+agevolat\w+|garanzi\w+|equity|"
     r"investiment\w+\s+in\s+capitale|credit\w+\s+d'imposta|voucher|fondo\s+perduto|sovvenzion\w+)\b",
     # convenienza, scelta, previsioni
-    r"\b(?:più|meno)\s+(?:convenient\w+|vantaggios\w+|economic\w+|oneros\w+|costos\w+|car[oaie]|adatt\w+|indicat\w+|"
-    r"interessant\w+|sostenibil\w+)",
+    MERIT_COMPARE,
     r"\b(?:convenienz\w+|convenient\w+|preferibil\w+|vantaggios\w+)\b",
     r"\b(?:miglior\w*|peggior\w*)\s+(?:opzion\w+|strument\w+|scelt\w+|offert\w+|soluzion\w+|misur\w+|bando|bandi|"
     r"alternativ\w+)|\bla\s+(?:scelta|soluzione|opzione)\s+(?:migliore|giusta|ideale|preferibile)",
     r"\b(?:scegliete|sceglierei|sceglieremmo|optate|opterei|puntate\s+su|punterei\s+su|andrei\s+su|"
     r"meglio\s+(?:il|la|lo|l'|un|una|puntare|scegliere|optare))\b",
-    r"\b(?:risparmi\w+|guadagn\w+|rendiment\w+|ritorn\w+\s+(?:economic\w+|sull'investimento))\b",
+    MERIT_RETURNS,
     r"\b(?:rata|rate|tan|taeg|van|tir|irr|npv|costo\s+effettivo|costo\s+totale)\s+(?:stimat\w+|calcolat\w+|"
     r"ricalcolat\w+|previst\w+|attes\w+)",
     r"\b(?:previsione|prevediamo|prevedo|si\s+prevede|stimiamo|stimo|stima\s+(?:del|della|dei|delle|di))\b",
@@ -149,6 +163,21 @@ MERIT = [
     r"probabil\w+|attes\w+|stimat\w+)",
     r"\b(?:importo|contributo|agevolazione|finanziamento|credito)\s+(?:spettant\w+|ottenibil\w+|riconoscibil\w+|"
     r"attes\w+|stimat\w+|probabil\w+|massimo\s+ottenibil\w+)",
+]
+MERIT_PROJECT = [rx for rx in MERIT if rx not in (MERIT_COMPARE, MERIT_RETURNS)]
+# Promesse di esito e impegni in un testo redatto dalla skill (lotto 2): «il progetto sarà finanziato», «verrà approvato».
+PROMISE = [
+    r"\b(?:sarà|saranno|verrà|verranno|viene|vengono)\s+(?:sicuramente\s+|certamente\s+|senz'altro\s+)?(?:finanziat\w+|"
+    r"approvat\w+|ammess\w+|accolt\w+|premiat\w+|selezionat\w+|vincitric\w+|vincent\w+)",
+    r"\b(?:esito|successo|approvazione|finanziamento)\s+(?:garantit\w+|assicurat\w+|cert[oa]|sicur[oa])\b",
+]
+# Giudizi di qualità su un testo o una domanda (lotto 2, revisione): rifiutati nei testi della skill.
+QUALITY = [
+    r"\b(?:ottim\w+|eccellent\w+|debol\w+|scadent\w+|mediocr\w+|convincent\w+|persuasiv\w+|carent\w+|lacunos\w+|"
+    r"insufficient\w+|brillant\w+|eccezional\w+|impeccabil\w+|fragil\w+)\b",
+    r"\b(?:ben|mal|male|bene)\s+(?:scritt\w+|argomentat\w+|costruit\w+|struttur\w+|fatt\w+|redatt\w+)\b|"
+    r"\b(?:scritt\w+|argomentat\w+|redatt\w+)\s+(?:bene|male)\b",
+    r"\bpunt[oi]\s+(?:di\s+forza|deboli|debole|critic[oi])\b|\b(?:buona|scarsa|alta|bassa)\s+qualità\b|\bdi\s+qualità\b",
 ]
 # Domande all'utente: «deve/devono» ammessi solo con un verbo che chiede il perimetro della scheda («Quale misura deve
 # coprire la scheda?»), mai se la domanda nomina obblighi, requisiti posseduti, scadenze, invii o importi.
@@ -372,19 +401,20 @@ OPEN_QUESTION_RE = re.compile(r"^\s*(chi|quale|quali|qual|come|dove|quando|che c
                               r"a quale|a chi|di quale|su quale)\b", re.I)
 
 
-def check_forbidden(doc, extra_key_parts=(), extra_merit=(), extra_text_checks=(), lenient=is_value_path):
+def check_forbidden(doc, extra_key_parts=(), extra_merit=(), extra_text_checks=(), lenient=is_value_path, merit=None):
     """Campi e formule di conclusione, parere, garanzia, punteggio, convenienza, data calcolata; importi, norme e termini
     fuori posto; dati personali.
     `lenient(path)`: campi in cui si riportano valori dichiarati o letti (importi, percentuali, termini, date come scritti):
     lì non valgono i controlli su importi, norme e termini, ma valgono quelli sulle formule di conclusione.
-    `extra_text_checks`: funzioni (path, testo) -> messaggio|None, applicate ai testi non citati."""
+    `extra_text_checks`: funzioni (path, testo) -> messaggio|None, applicate ai testi non citati.
+    `merit`: elenco di base delle formule sul merito (default MERIT; MERIT_PROJECT per progettazione e redazione)."""
     errs = []
     key_parts = FORBIDDEN_KEY_PARTS + tuple(extra_key_parts)
     for path, key, _ in walk(doc):
         n = norm_key(key)
         if n in FORBIDDEN_KEYS_EXACT or any(p in n for p in key_parts):
             errs.append(f"campo di conclusione, punteggio, stima o azione non ammesso: {path}")
-    merit = MERIT + list(extra_merit)
+    merit = list(MERIT if merit is None else merit) + list(extra_merit)
     quoted_notes = declared_note_paths(doc)
     for path, s in strings_path(doc):
         for what, rx in PERSONAL_RE:
@@ -918,6 +948,38 @@ def common_blockers(doc, facts_status, fonte_categories, blockers, primary=None)
     sources_blockers(sources_by_category(doc["fonti_da_consultare"]), fonte_categories, blockers, primary)
     if doc["questions"] or doc["refused"] or doc["not_covered"]:
         blockers.append("domande aperte, richieste rifiutate o temi non coperti")
+
+
+def check_ids(ids, index, label, errs, field, *, required=False):
+    """Elenco di id di un'altra sezione della scheda (`index`: {id: voce}). Restituisce gli id validi."""
+    if not isinstance(ids, list) or any(not isinstance(x, str) for x in ids):
+        errs.append(f"{label}: {field} deve essere un elenco di id")
+        return []
+    if required and not ids:
+        errs.append(f"{label}: {field}: indicare almeno un id")
+    bad = [x for x in ids if x not in index]
+    for x in bad:
+        errs.append(f"{label}: {field} '{x}' non è l'id di una voce della scheda")
+    if len(set(ids)) != len(ids):
+        errs.append(f"{label}: {field} con id ripetuti")
+    return [x for x in ids if x in index]
+
+
+NUMBER_TOKEN_RE = re.compile(r"\d+(?:[.,\s]\d{3})*(?:[.,]\d+)?|\d+")
+
+
+def number_tokens(text):
+    """Numeri scritti nel testo, normalizzati alle sole cifre («120.000», «120 000» e «120000» coincidono)."""
+    return {re.sub(r"\D", "", t) for t in NUMBER_TOKEN_RE.findall(text or "")} - {""}
+
+
+def unbacked_numbers(text, sources):
+    """Numeri di `text` che non compaiono in nessuno dei testi `sources` (i fatti o le fonti che lo sostengono)."""
+    backed = set()
+    for src in sources:
+        if isinstance(src, str):
+            backed |= number_tokens(src)
+    return sorted(number_tokens(text) - backed)
 
 
 def run_cli(argv, name, validate):

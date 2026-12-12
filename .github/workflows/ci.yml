@@ -22,6 +22,14 @@ jobs:
         run: python3 scripts/validate_classifier.py business-funding-classifier/references/example-classifier.json
       - name: Validazione della scheda di esempio di business-funding-financial-comparator
         run: python3 scripts/validate_financial_comparator.py business-funding-financial-comparator/references/example-financial-comparator.json
+      - name: Validazione della scheda di esempio di business-project-designer
+        run: python3 scripts/validate_project_designer.py business-project-designer/references/example-project-designer.json
+      - name: Validazione della scheda di esempio di business-application-planner
+        run: python3 scripts/validate_application_planner.py business-application-planner/references/example-application-planner.json
+      - name: Validazione della scheda di esempio di business-application-drafter
+        run: python3 scripts/validate_application_drafter.py business-application-drafter/references/example-application-drafter.json
+      - name: Validazione della scheda di esempio di business-application-reviewer
+        run: python3 scripts/validate_application_reviewer.py business-application-reviewer/references/example-application-reviewer.json
       - name: Vocabolario di stati (skills-core, commit fissato)
         uses: actions/checkout@v4
         with:

@@ -25,10 +25,20 @@ Lotto 2 (progettazione, piano, redazione e revisione della domanda): formule sui
 QUALITY (giudizi di qualità) da aggiungere con `extra_merit`; id collegati fra sezioni (`check_ids`) e numeri di un testo
 redatto sostenuti dai fatti collegati (`unbacked_numbers`).
 
+Lotto 3 (pre-invio, istruttoria, concessione, attuazione e chiusura; validate_submission_checker.py,
+validate_post_submission_tracker.py, validate_award_contract_manager.py, validate_execution_reporting.py,
+validate_closure_obligations.py): elenchi di formule da aggiungere con `extra_merit` (READY_SENT: «pronto per l'invio» e
+controlli «superati»; ACTION_CLAIM: invii, firme, accettazioni o risposte date per fatte; TIME_FORECAST: previsioni di
+tempi o di esito dell'istruttoria; LEGAL_READING: interpretazione giuridica, validità delle clausole, invito a firmare;
+SPEND_DECIDED: spesa ammissibile o rendicontabile decisa dalla skill, saldo previsto; RISK_ESTIMATE: rischio di revoca
+stimato); voce letta con parole e punto (`check_read_point`); valore riportato come scritto, i cui numeri compaiono nel
+testo letto (`check_as_written`: nessuna data o termine calcolato); aritmetica sui soli valori dichiarati o letti,
+ricalcolata (`check_aritmetica`, spostata dal comparatore del lotto 1 senza cambiarne le regole).
+
 NON valuta la correttezza giuridica o economica e NON verifica che le fonti esistano o dicano quanto riportato; i
 controlli sulle formule sono euristici.
 """
-import datetime, json, pathlib, re
+import datetime, json, math, pathlib, re
 
 STATUSES = {"VERIFICATO", "DICHIARATO", "DA_CONFERMARE", "NON_VERIFICABILE", "CONFLITTO_FONTI",
             "IPOTESI", "PROPOSTA", "DECISIONE_APPROVATA", "MANCANTE", "NON_APPLICABILE"}
@@ -980,6 +990,220 @@ def unbacked_numbers(text, sources):
         if isinstance(src, str):
             backed |= number_tokens(src)
     return sorted(number_tokens(text) - backed)
+
+
+# ---------------------------------------------------------------------------------------------------------- Lotto 3
+# Formule da aggiungere con `extra_merit` (come PROMISE e QUALITY): valgono fuori dalla richiesta citata, dai campi di
+# fonte (`testo_letto`, `riportato`), dalle citazioni dell'utente nelle note DICHIARATO, dalle domande aperte e dai motivi
+# di rifiuto.
+# Pre-invio: nessun «pronto per l'invio» né controllo «superato» come giudizio della skill.
+READY_SENT = [
+    r"\bpront[oaie]\s+(?:per\s+l'\s*|per\s+la\s+|per\s+il\s+|all'\s*|alla\s+|al\s+)?(?:invio|inoltro|presentazione|"
+    r"caricamento|trasmissione|deposito)\b",
+    r"\b(?:domanda|pratica|candidatura|fascicolo|documentazione)\s+(?:è\s+|risulta\s+|appare\s+)?(?:pront\w+|complet[ao])\b",
+    r"\b(?:inviabil\w+|presentabil\w+)\b",
+    r"\b(?:può|possono|potete|puoi|si\s+può|potrete)\s+(?:già\s+|ora\s+|tranquillamente\s+)?(?:essere\s+)?(?:inviat\w+|"
+    r"presentat\w+|inoltrat\w+|trasmess\w+|caricat\w+|inviare|presentare|inoltrare|trasmettere|caricare|procedere)\b",
+    r"\bvia\s+libera\b|\btutto\s+(?:in\s+ordine|a\s+posto|ok)\b|\bnessun\s+(?:problema|ostacolo|impedimento)\b",
+    r"\b(?:controll\w+|verific\w+|check)\s+(?:superat\w+|passat\w+|riuscit\w+|ok)\b|\b(?:superat\w+|passat\w+)\s+"
+    r"(?:il\s+|i\s+|tutti\s+i\s+)?controll\w+",
+    r"\b(?:pass|fail)\b",
+]
+# Azioni date per fatte dalla skill: invio, firma, accettazione, risposta all'ente (le parole dell'utente si citano tra «…»
+# nella nota di un dato DICHIARATO e non si leggono).
+ACTION_CLAIM = [
+    r"\b(?:ho|abbiamo)\s+(?:già\s+)?(?:inviat\w*|trasmess\w*|spedit\w*|presentat\w*|firmat\w*|accettat\w*|sottoscritt\w*|"
+    r"caricat\w*|protocollat\w*|rispost\w*|risposto)\b",
+    r"\b(?:inviat\w+|trasmess\w+|presentat\w+|firmat\w+|accettat\w+|sottoscritt\w+|redatt\w+)\s+dalla\s+skill\b",
+    r"\b(?:risposta|integrazion\w+|replica)\s+(?:all'\s*ente\s+)?(?:inviat\w+|trasmess\w+|spedit\w+|pront\w+\s+da\s+inviare)\b",
+]
+# Istruttoria e attuazione: nessuna previsione di tempi o di esito, nessun silenzio-assenso presunto.
+TIME_FORECAST = [
+    r"\b(?:arriverà|arriveranno|uscirà|usciranno|risponderà|risponderanno|deciderà|decideranno|si\s+pronuncerà|"
+    r"concluderà|concluderanno|(?:verrà|verranno|sarà|saranno)\s+(?:pubblicat\w+|comunicat\w+|erogat\w+|liquidat\w+|"
+    r"versat\w+|pagat\w+|conclus\w+|decis\w+))\b",
+    r"\bdovrebbe(?:ro)?\s+(?:arrivare|uscire|essere|rispondere|concludersi|chiudersi|erogare|pagare|decidere)\b",
+    r"\b(?:a\s+breve|a\s+giorni|entro\s+poco|tra\s+poco|fra\s+poco)\b",
+    r"\btemp\w+\s+(?:medi|previst\w+|stimat\w+|attes\w+|tipic\w+|usual\w+|normal\w+|ragionevol\w+)\b|"
+    r"\b(?:di\s+solito|solitamente|normalmente|in\s+genere|generalmente)\b",
+    r"\b(?:probabilmente|verosimilmente|presumibilmente|con\s+ogni\s+probabilità|è\s+probabile|è\s+improbabile)\b",
+    r"\bsilenzio[\s-]+assenso\b",
+]
+# Atti di concessione e contratti: nessuna interpretazione giuridica, nessun giudizio sulle clausole, nessun invito a
+# firmare o accettare.
+LEGAL_READING = [
+    r"\b(?:si\s+interpreta|vanno?\s+interpretat\w+|interpretazion\w+|interpretiamo|interpreto|significa\s+che|"
+    r"vuol\s+dire\s+che|in\s+altre\s+parole|in\s+sostanza|ne\s+consegue\s+che|ciò\s+comporta\s+che)\b",
+    r"\b(?:clausol\w+|condizion\w+|patt\w+|obblig\w+|contratt\w+|att[oi])\s+(?:è\s+|sono\s+|risulta\s+|risultano\s+|"
+    r"appare\s+|appaiono\s+|sarebbe\s+|sarebbero\s+)?(?:non\s+)?(?:null[aoie]|valid[aoie]|invalid\w+|legittim\w+|"
+    r"illegittim\w+|vessatori\w+|abusiv\w+|inefficac\w+|annullabil\w+|vincolant\w+|opponibil\w+|contestabil\w+)\b",
+    r"\b(?:potete|puoi|si\s+può|potreste|possiamo)\s+(?:tranquillamente\s+|già\s+)?(?:firmare|accettare|sottoscrivere|"
+    r"rinunciare|contestare)\b",
+    r"\b(?:favorevol\w+|sfavorevol\w+|penalizzant\w+|svantaggios\w+|gravos\w+|squilibrat\w+)\b",
+]
+# Rendicontazione: la skill non decide che una spesa sia ammissibile, rendicontabile o riconoscibile e non prevede il saldo.
+SPEND_DECIDED = [
+    r"\bspes[ae]\s+(?:è\s+|sono\s+|risulta\s+|risultano\s+|sarebbe\s+|sarebbero\s+)?(?:non\s+)?(?:ammissibil\w+|ammess\w+|"
+    r"rendicontabil\w+|riconoscibil\w+|eleggibil\w+|finanziabil\w+)",
+    r"\b(?:rendicontabil\w+|riconoscibil\w+)\b",
+    r"\b(?:ammissibil\w+|ammess\w+)\s+(?:a\s+|al\s+|alla\s+)?(?:rendicont\w+|contribut\w+|finanziament\w+|rimborso)",
+    r"\bsaldo\s+(?:previst\w+|attes\w+|stimat\w+|spettant\w+|ottenibil\w+|da\s+ricevere|probabil\w+|finale\s+stimat\w+)|"
+    r"\b(?:riceverete|incasserete|vi\s+spetta|vi\s+spetterà|spetterà|spetteranno)\b",
+]
+# Chiusura: nessun rischio di revoca o di recupero stimato.
+RISK_ESTIMATE = [
+    r"\brischi\w*\s+(?:di\s+|della\s+|del\s+|dell'\s*)?(?:revoca|recupero|restituzion\w+|decadenz\w+|sanzion\w+|"
+    r"contestazion\w+|rimborso)",
+    r"\b(?:rischio|rischi)\s+(?:bass\w+|alt\w+|elevat\w+|limitat\w+|nullo|null\w+|minim\w+|moderat\w+|concret\w+|"
+    r"significativ\w+|residu\w+)",
+    r"\b(?:rischiate|rischiamo|rischia|rischiano|non\s+rischi\w*)\b",
+    r"\b(?:revoca|decadenza|recupero|restituzione)\s+(?:è\s+|sarebbe\s+)?(?:probabil\w+|improbabil\w+|possibil\w+|"
+    r"esclus\w+|scongiurat\w+|cert[ao]|sicur[ao]|evitat\w+)",
+    r"\b(?:al\s+sicuro|nessun\s+rischio|senza\s+rischi)\b",
+]
+
+
+def check_read_point(it, lab, errs, fields=("testo_letto", "riferimento_fonte")):
+    """Voce letta: parole del testo e punto solo se esaminata (una voce dichiarata li ha null); VERIFICATO li richiede.
+    `fields`: i campi della voce che contengono le parole e il punto letti (quelli presenti nella voce)."""
+    present = [k for k in fields if k in it]
+    if it.get("examined") is not True and any(it.get(k) is not None for k in present):
+        errs.append(f"{lab}: {' e '.join(present)} solo per una voce letta in un testo incollato ed esaminato "
+                    "(una voce dichiarata li ha null)")
+    if it.get("status") == "VERIFICATO":
+        for k in present:
+            if is_placeholder(it.get(k)):
+                errs.append(f"{lab}: VERIFICATO richiede {k} (dove e come si legge nel testo esaminato)")
+
+
+def int_tokens(text):
+    """Numeri interi scritti nel testo, senza zeri iniziali («05» e «5» coincidono; «120.000» e «120000» anche)."""
+    return {t.lstrip("0") or "0" for t in number_tokens(text)}
+
+
+def unbacked_as_written(value, sources):
+    """Numeri di `value` che non compaiono nei testi `sources` (confronto fra interi, senza zeri iniziali)."""
+    backed = set()
+    for src in sources:
+        if isinstance(src, str):
+            backed |= int_tokens(src)
+    return sorted(int_tokens(value) - backed)
+
+
+def check_as_written(it, field, lab, errs, sources=("testo_letto",)):
+    """Valore riportato COME SCRITTO: in una voce letta (examined true) i numeri del campo `field` (data, termine,
+    periodo, importo) compaiono nel testo letto (`sources`): la skill non calcola date né termini e non converte un
+    termine relativo («entro 10 giorni dal ricevimento») in una data."""
+    v = it.get(field)
+    if not isinstance(v, str) or it.get("examined") is not True:
+        return
+    extra = unbacked_as_written(v, [it.get(k) for k in sources])
+    if extra:
+        errs.append(f"{lab}: {field} riporta numeri che non compaiono nel testo letto ({', '.join(extra)}): si scrive come si "
+                    "legge, mai una data o un termine calcolato")
+
+
+NUM_RE = re.compile(r"\d[\d.\s]*(?:,\d+)?|\d+(?:\.\d+)?")
+OPERAZIONI = {"somma", "differenza", "prodotto", "rapporto"}
+ARI_KEYS = {"id", "operazione", "operandi", "risultato", "descrizione"}
+
+
+def numbers_in(text):
+    """Numeri scritti nel testo, letti sia con il punto delle migliaia (250.000) sia con il punto decimale (0.5)."""
+    out = set()
+    for tok in NUM_RE.findall(text or ""):
+        tok = tok.strip().replace(" ", "")
+        for cand in (tok.replace(".", "").replace(",", "."), tok.replace(",", ".")):
+            try:
+                out.add(float(cand))
+            except ValueError:
+                pass
+    return out
+
+
+def is_number(v):
+    return isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v)
+
+
+def compute_arithmetic(op, vals, units):
+    if op == "somma":
+        return sum(vals)
+    if op == "differenza":
+        return vals[0] - vals[1]
+    if op == "rapporto":
+        return None if vals[1] == 0 else vals[0] / vals[1]
+    r = 1.0
+    for v, u in zip(vals, units):
+        r *= v / 100 if u == "percentuale" else v
+    return r
+
+
+def check_number_as_written(v, lab, errs, text_field="valore"):
+    """`numero` di una voce: un numero che compare nel valore scritto (dichiarato o letto), mai ricavato o stimato."""
+    n = v.get("numero")
+    if n is None:
+        return
+    if not is_number(n):
+        errs.append(f"{lab}: numero deve essere un numero oppure null")
+    elif v.get(text_field) is None:
+        errs.append(f"{lab}: numero senza valore: il numero si ricava solo dal valore dichiarato o letto")
+    elif not any(math.isclose(n, x, rel_tol=1e-9, abs_tol=1e-9) for x in numbers_in(v[text_field])):
+        errs.append(f"{lab}: il numero {n} non compare nel valore scritto: si riporta il numero dichiarato o letto, "
+                    "mai un numero ricavato o stimato")
+
+
+def check_aritmetica(items, valori, errs, *, homogeneous=None):
+    """Operazioni (somma, differenza, prodotto, rapporto) SOLO fra voci della scheda (`valori`: {id: voce con status,
+    numero, unita}) DICHIARATO o VERIFICATO, con il risultato ricalcolato. `homogeneous`: campo della voce che deve
+    coincidere fra gli addendi di una somma (grandezze non omogenee non si sommano)."""
+    for i, a in enumerate(items, 1):
+        lab = f"aritmetica {i}"
+        if not keys_exact(a, ARI_KEYS, lab, errs):
+            continue
+        op, ops = a.get("operazione"), a.get("operandi")
+        if op not in OPERAZIONI:
+            errs.append(f"{lab}: operazione '{op}' non ammessa (ammesse: {', '.join(sorted(OPERAZIONI))})")
+            continue
+        if is_placeholder(a.get("descrizione")):
+            errs.append(f"{lab}: descrizione reale richiesta (che cosa mostra l'operazione, senza giudizi)")
+        if not isinstance(ops, list) or len(ops) < 2 or any(not isinstance(x, str) for x in ops):
+            errs.append(f"{lab}: operandi: almeno due id di valori")
+            continue
+        if op in ("differenza", "rapporto") and len(ops) != 2:
+            errs.append(f"{lab}: {op} richiede esattamente due operandi")
+            continue
+        vs = [valori.get(x) for x in ops]
+        if any(v is None for v in vs):
+            errs.append(f"{lab}: operandi devono essere id di valori della scheda (nessuna costante, tasso o importo aggiunto)")
+            continue
+        if any(v.get("status") not in KNOWN or not is_number(v.get("numero")) for v in vs):
+            errs.append(f"{lab}: l'aritmetica usa solo valori DICHIARATO o VERIFICATO con il loro numero")
+            continue
+        units = [v.get("unita") for v in vs]
+        if op in ("somma", "differenza") and len(set(units)) != 1:
+            errs.append(f"{lab}: {op} solo fra valori con la stessa unità")
+            continue
+        if op == "somma" and homogeneous and len({v.get(homogeneous) for v in vs}) != 1:
+            errs.append(f"{lab}: somma solo fra valori con lo stesso {homogeneous} (grandezze non omogenee non si sommano)")
+            continue
+        if op == "prodotto" and units.count("percentuale") > 1:
+            errs.append(f"{lab}: prodotto con al massimo una percentuale")
+            continue
+        res = compute_arithmetic(op, [float(v["numero"]) for v in vs], units)
+        r = a.get("risultato")
+        if res is None:
+            errs.append(f"{lab}: rapporto con divisore zero")
+        elif not is_number(r) or not math.isclose(r, res, rel_tol=1e-6, abs_tol=0.01):
+            errs.append(f"{lab}: risultato {r} diverso dall'aritmetica sugli operandi ({round(res, 6)})")
+    unique_ids(items, "aritmetica", errs)
+
+
+def text_request_question(doc, wanted, errs, what):
+    """Con i dati essenziali noti e un testo da leggere non incollato, una domanda ne chiede il testo (`resolves` fra
+    `wanted`: id della fonte o del documento)."""
+    if not any(isinstance(q, dict) and q.get("resolves") in wanted for q in doc.get("questions") or []):
+        errs.append(f"questions: senza {what} incollato serve una domanda che ne chieda il testo (resolves: "
+                    + (", ".join(sorted(wanted)) or "id della fonte da incollare") + ")")
 
 
 def run_cli(argv, name, validate):

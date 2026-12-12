@@ -34,16 +34,8 @@ RESP_STATUSES = {"DICHIARATO", "MANCANTE", "DA_CONFERMARE", "NON_APPLICABILE"}
 EXTRA_KEY_PARTS = ("ritroso", "margine", "tempo_resid", "giorni_rest", "countdown", "in_tempo", "cronoprogramma_calcolat")
 
 
-def check_read_point(it, lab, errs):
-    """Voce letta: parole del testo e punto solo se esaminata; VERIFICATO li richiede."""
-    if it.get("examined") is not True:
-        if it.get("riferimento_fonte") is not None or it.get("testo_letto") is not None:
-            errs.append(f"{lab}: testo_letto e riferimento_fonte solo per una voce letta in un testo incollato ed esaminato "
-                        "(una voce dichiarata li ha null)")
-    if it.get("status") == "VERIFICATO":
-        for k in ("riferimento_fonte",) + (("testo_letto",) if "testo_letto" in it else ()):
-            if vc.is_placeholder(it.get(k)):
-                errs.append(f"{lab}: VERIFICATO richiede {k} (dove e come si legge nel testo esaminato)")
+# Voce letta con parole e punto: regola comune (validator_common.check_read_point, lotto 3).
+check_read_point = vc.check_read_point
 
 
 def validate(doc, skills=None):

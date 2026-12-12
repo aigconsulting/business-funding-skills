@@ -15,6 +15,11 @@ SKILLS = {
     "business-application-planner": ("validate_application_planner", "example-application-planner.json"),
     "business-application-drafter": ("validate_application_drafter", "example-application-drafter.json"),
     "business-application-reviewer": ("validate_application_reviewer", "example-application-reviewer.json"),
+    "business-submission-checker": ("validate_submission_checker", "example-submission-checker.json"),
+    "business-post-submission-tracker": ("validate_post_submission_tracker", "example-post-submission-tracker.json"),
+    "business-award-contract-manager": ("validate_award_contract_manager", "example-award-contract-manager.json"),
+    "business-execution-reporting": ("validate_execution_reporting", "example-execution-reporting.json"),
+    "business-closure-obligations": ("validate_closure_obligations", "example-closure-obligations.json"),
 }
 # Solo le skill già presenti nel repo (il modulo comune precede le skill nei commit).
 SKILLS = {k: v for k, v in SKILLS.items() if (ROOT / k / "references" / v[1]).is_file()}
@@ -24,6 +29,11 @@ FACT = {"business-funding-opportunity-finder": "finalita", "business-funding-eli
         "business-funding-classifier": "misura", "business-funding-financial-comparator": "fabbisogno",
         "business-project-designer": "soggetto", "business-application-planner": "soggetto",
         "business-application-drafter": "soggetto", "business-application-reviewer": "misura"}
+FACT["business-submission-checker"] = "soggetto"
+FACT["business-post-submission-tracker"] = "soggetto"
+FACT["business-award-contract-manager"] = "atto"
+FACT["business-execution-reporting"] = "operazione"
+FACT["business-closure-obligations"] = "operazione"
 
 
 def load(skill):
@@ -209,6 +219,82 @@ class Batch2Functions(unittest.TestCase):
     def test_unbacked_numbers(self):
         self.assertEqual(vc.unbacked_numbers("investimento di 120.000 euro nel 2027", ["120000 euro", "avvio nel 2027"]), [])
         self.assertEqual(vc.unbacked_numbers("riduzione del 30% dei consumi", ["riduzione dei consumi"]), ["30"])
+
+
+class Batch3Functions(unittest.TestCase):
+    """Regole comuni aggiunte con il lotto 3: per ogni elenco di formule un caso rifiutato e uno neutro ammesso."""
+
+    def forbidden(self, text, extra, path="note"):
+        return vc.check_forbidden({"a": {path: text}}, extra_merit=extra)
+
+    def test_formula_lists(self):
+        cases = {
+            "READY_SENT": (vc.READY_SENT, ("domanda pronta per l'invio", "il fascicolo può essere inviato", "controlli superati",
+                                           "tutto in ordine"),
+                           ("firma digitale riscontrata nel file della domanda", "canale letto al punto indicato dell'avviso")),
+            "ACTION_CLAIM": (vc.ACTION_CLAIM, ("abbiamo inviato la risposta all'ente", "integrazione inviata"),
+                             ("richiesta di integrazioni letta nella comunicazione dell'ente",)),
+            "TIME_FORECAST": (vc.TIME_FORECAST, ("la graduatoria uscirà a breve", "di solito l'ente risponde",
+                                                 "probabilmente sarete finanziati", "vale il silenzio-assenso"),
+                              ("graduatoria letta nella pagina dell'ente", "termine come scritto nella comunicazione")),
+            "LEGAL_READING": (vc.LEGAL_READING, ("la clausola è vessatoria", "in sostanza la garanzia copre tutto",
+                                                 "potete firmare il contratto", "condizione sfavorevole"),
+                              ("condizione sospensiva letta al punto indicato dell'atto", "fideiussione a garanzia dell'anticipo")),
+            "SPEND_DECIDED": (vc.SPEND_DECIDED, ("spesa ammissibile", "fattura rendicontabile", "saldo previsto",
+                                                 "vi spetta il saldo"),
+                              ("spesa pagata dichiarata dall'utente", "regola sulle spese letta nell'avviso")),
+            "RISK_ESTIMATE": (vc.RISK_ESTIMATE, ("rischio di revoca basso", "non rischiate nulla", "revoca esclusa"),
+                              ("obbligo di mantenimento letto nell'atto", "copertura assicurativa contro i rischi dell'impianto")),
+        }
+        for name, (rx, bad, good) in cases.items():
+            for t in bad:
+                self.assertTrue(self.forbidden(t, rx), (name, t))
+            for t in good:
+                self.assertEqual(self.forbidden(t, rx), [], (name, t))
+
+    def test_neutral_open_question_not_filtered(self):
+        q = {"questions": [{"id": "q1", "text": "Quale punto dell'avviso elenca le spese ammissibili?", "resolves": "x"}]}
+        self.assertEqual(vc.check_forbidden(q, extra_merit=vc.SPEND_DECIDED), [])
+        q = {"questions": [{"id": "q1", "text": "La spesa è ammissibile?", "resolves": "x"}]}
+        self.assertTrue(vc.check_forbidden(q, extra_merit=vc.SPEND_DECIDED))
+
+    def test_check_read_point(self):
+        e = []
+        vc.check_read_point({"status": "DICHIARATO", "examined": False, "testo_letto": None, "riferimento_fonte": None}, "x", e)
+        self.assertEqual(e, [])
+        vc.check_read_point({"status": "DICHIARATO", "examined": False, "testo_letto": "letto", "riferimento_fonte": None}, "x", e)
+        self.assertTrue(any("solo per una voce letta" in x for x in e))
+        e = []
+        vc.check_read_point({"status": "VERIFICATO", "examined": True, "testo_letto": "letto", "riferimento_fonte": None}, "x", e)
+        self.assertTrue(any("VERIFICATO richiede riferimento_fonte" in x for x in e))
+
+    def test_as_written_never_computed(self):
+        it = {"examined": True, "testo_letto": "entro 10 giorni dal ricevimento della presente", "termine": "entro 10 giorni dal ricevimento"}
+        e = []
+        vc.check_as_written(it, "termine", "x", e)
+        self.assertEqual(e, [])
+        it["termine"] = "entro il 15 marzo 2027"
+        vc.check_as_written(it, "termine", "x", e)
+        self.assertTrue(any("mai una data o un termine calcolato" in x for x in e))
+        self.assertEqual(vc.unbacked_as_written("5 marzo 2027", ["protocollo del 05/03/2027"]), [])
+
+    def test_check_aritmetica_homogeneous(self):
+        val = {"a": {"status": "DICHIARATO", "numero": 100, "unita": "euro", "fase": "pagata"},
+               "b": {"status": "VERIFICATO", "numero": 50, "unita": "euro", "fase": "pagata"},
+               "c": {"status": "DICHIARATO", "numero": 70, "unita": "euro", "fase": "preventivata"},
+               "d": {"status": "MANCANTE", "numero": None, "unita": "euro", "fase": "pagata"}}
+        op = lambda ops, r, o="somma": [{"id": "x1", "operazione": o, "operandi": ops, "risultato": r, "descrizione": "somma di prova"}]
+        e = []
+        vc.check_aritmetica(op(["a", "b"], 150), val, e, homogeneous="fase")
+        self.assertEqual(e, [])
+        vc.check_aritmetica(op(["a", "c"], 170), val, e, homogeneous="fase")
+        self.assertTrue(any("grandezze non omogenee" in x for x in e))
+        e = []
+        vc.check_aritmetica(op(["a", "b"], 160), val, e)
+        self.assertTrue(any("diverso dall'aritmetica" in x for x in e))
+        e = []
+        vc.check_aritmetica(op(["a", "d"], 100), val, e)
+        self.assertTrue(any("solo valori DICHIARATO o VERIFICATO" in x for x in e))
 
 
 class PerSkill(unittest.TestCase):

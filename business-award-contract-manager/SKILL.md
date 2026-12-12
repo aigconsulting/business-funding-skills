@@ -1,27 +1,64 @@
 ---
 name: business-award-contract-manager
-description: Supporta la lettura di atti di concessione, contratti di prestito, term sheet e accordi di incubazione, distinguendo condizioni, obblighi e accordi non ancora perfezionati.
+description: Tenere il registro degli obblighi e delle condizioni di un atto di concessione, contratto di finanziamento, term sheet o accordo di incubazione (scadenze, garanzie, condizioni sospensive, vincoli, obblighi di comunicazione e rendicontazione, erogazioni, revoca o risoluzione) letti solo nel testo incollato, con il punto dell'atto e il termine come scritto; nessuna interpretazione giuridica, nessun giudizio sulle clausole, nessuna accettazione o firma.
 ---
 
-# Business Award & Contract Manager
+# Concessione e contratto: registro delle clausole
 
-## Scopo
-Skill specializzata nel ciclo di sostegno alle imprese. Si attiva su richiesta dell'utente o quando il processo richiede questa fase; è utilizzabile anche autonomamente.
+## Obiettivo
+Mettere in fila, per un atto ricevuto (decreto o lettera di concessione, contratto di finanziamento, delibera, term sheet, accordo di incubazione) e per i suoi allegati, **le clausole che obbligano o condizionano l'impresa**: scadenze, garanzie, condizioni sospensive, vincoli, obblighi di comunicazione e di rendicontazione, erogazioni, casi di revoca o risoluzione. Ogni clausola porta le parole del testo, il punto dell'atto e il termine **come scritto** («entro 30 giorni dalla notifica»). La skill produce una scheda di lavoro in JSON, validata con `scripts/validate_award_contract_manager.py`.
+
+La skill **non interpreta** l'atto («in sostanza», «significa che»), non giudica le clausole (valide, nulle, vessatorie, favorevoli, gravose), non calcola le scadenze, non dice se conviene firmare, non accetta, non firma, non negozia e non contatta l'ente o la controparte. Firma, perfezionamento, efficacia ed erogazione non si inferiscono: si registrano solo se letti nell'atto o dichiarati. La lettura giuridica dell'atto spetta a un professionista.
+
+Attivare quando l'utente ha ricevuto un atto o una bozza di contratto e vuole il registro di ciò che vi si legge. Non attivare per il registro degli eventi dell'istruttoria, l'avanzamento delle spese o gli obblighi dopo la chiusura (vedi Rinvii).
+
+## Input
+Tutto ciò che l'utente non fornisce è `null`, mai un segnaposto né un valore inventato. Ciò che riferisce l'utente è DICHIARATO, mai dedotto; ciò che riferisce di un terzo («la banca ci ha detto che c'è un covenant sul patrimonio») è DICHIARATO con nota sulla provenienza e resta aperto finché il testo non è incollato. Nessun dato personale di persone fisiche: firmatari e garanti si indicano per ruolo.
+
+Dati essenziali, in ordine di priorità, e che cosa basta per dichiararli:
+1. `atto`: basta la descrizione dell'atto con le parole dell'utente («la lettera di concessione della Regione», «la bozza di contratto della banca»), anche senza numero né data, oppure il titolo letto nel testo incollato; se l'utente dice che è una bozza o che è firmato, lo si riporta come dichiarato. Nessun atto citato: MANCANTE.
+2. `soggetto`: il nome dell'impresa o dell'ente destinatario dell'atto; per chi parla in prima persona senza nominarla basta «organizzazione dell'utente», DICHIARATO con nota che cita il messaggio. Più soggetti senza dire quale: DA_CONFERMARE e domanda.
+
+Regola sul perimetro: un atto richiamato anche senza nome apre la scheda con le parole dell'utente; una richiesta di soli pareri senza atto («ci conviene firmare?», «la banca può revocarci?») non apre voci: `atto` MANCANTE ed esito BLOCCATO_DA_DATI. Le clausole si leggono **solo** nel testo incollato: senza atto incollato la scheda è BLOCCATO_DA_FONTI e contiene solo le clausole che l'utente ha dichiarato, aperte.
 
 ## Procedura
-1. Identificare atto/bozza, soggetti, data/versione, giurisdizione e natura giuridica del documento; non sostituire consulenza legale.
-2. Per contributi estrarre condizioni di efficacia, CUP/COR se previsti, obblighi, termini, revoche, anticipazioni, garanzie e rendicontazione dalla specifica concessione.
-3. Per prestiti identificare delibera, condizioni sospensive, tassi, rimborso, covenant, garanzie ed eventi di default documentati.
-4. Per VC distinguere interesse informale, non-binding term sheet, due diligence, accordi definitivi, versamento e iscrizioni societarie; analizzare governance, diluizione, liquidation preferences e vesting se presenti.
-5. Per incubazione identificare servizi, durata, costi, equity, diritti IP, esclusività e cause di cessazione.
-6. Produrre matrice `clausola | fonte/pagina | effetto potenziale | termine | evidenza di soddisfacimento | nodo da verificare`. Non inferire firma, erogazione o perfezionamento.
+1. Registrare `atto` e `soggetto` come DICHIARATO (nota che cita il messaggio e la data), VERIFICATO (solo se letti in un testo fornito, esaminato e datato), DA_CONFERMARE (`value` null, nota) o MANCANTE (`null`). Una dichiarazione in chat non è mai VERIFICATO.
+2. Elencare in `fonti_da_consultare` le categorie `atto_o_contratto` (testo dell'atto, della delibera, del contratto o del term sheet) e `allegati_e_rettifiche` (disciplinare, condizioni generali, allegati, modifiche). Esaminata solo se il testo è incollato (`testo_incollato` true): VERIFICATO con `source_ref`, `data_fonte`, `riferimento_fonte`. **Un atto scaricato, ricevuto o consultato senza incollarne il testo resta PROPOSTA**: non dà clausole e la scheda è BLOCCATO_DA_FONTI con la domanda che ne chiede il testo. Testo incollato senza data (per esempio una bozza non datata): `data_fonte` null, DA_CONFERMARE con nota; le clausole che se ne leggono valgono al massimo DA_CONFERMARE e la scheda non è COMPLETO. L'utente può dichiarare `allegati_e_rettifiche` NON_APPLICABILE («l'atto non ha allegati»), nota che cita il messaggio.
+3. Elencare in `documenti` gli altri documenti dell'utente (`comunicazione_ente`, `documento_di_garanzia`, `documento_interno`, `altro`). Citato e non fornito: `fornito` false, mai VERIFICATO. Fornito: VERIFICATO con la data del documento, altrimenti DA_CONFERMARE con nota.
+4. Compilare `clausole`, una per obbligo o condizione: `tipo_clausola` (`scadenza`, `garanzia`, `condizione_sospensiva`, `vincolo`, `obbligo_di_comunicazione`, `obbligo_di_rendicontazione`, `erogazione`, `revoca_o_risoluzione`, `altro`), `descrizione` (sintesi neutra, senza interpretazione), `testo_letto` (le parole dell'atto come sono, anche con «deve», importi e norme) e `riferimento_fonte` (articolo, punto, pagina) solo se letta in un testo esaminato, `termine` come scritto o `null` (in una clausola letta i suoi numeri compaiono nel testo letto: nessuna data calcolata), `fonti_ids`, `documenti_ids`. Stati: VERIFICATO (letta, con testo e punto), DICHIARATO (detta dall'utente; testo e punto null; resta aperta), DA_CONFERMARE, NON_VERIFICABILE (parte illeggibile), CONFLITTO_FONTI (atto e modifica divergono: termine null, `fonti` con ciò che ciascuno riporta), NON_APPLICABILE (l'utente dichiara che la clausola non lo riguarda; nota che cita il messaggio; la skill non lo deduce). Mai MANCANTE: la skill non apre clausole attese.
+5. Domande (`questions`): al massimo 3, una per dato, un solo punto interrogativo, prima quelle sui dati essenziali aperti nell'ordine `atto`, `soggetto` (almeno min(3, essenziali aperti)). Con i dati essenziali noti e senza atto incollato, una domanda ne chiede il testo (`resolves`: id della fonte `atto_o_contratto`). `resolves`: un fatto o l'id di una clausola, documento o fonte MANCANTE, DA_CONFERMARE, NON_VERIFICABILE o CONFLITTO_FONTI; l'id di un documento citato e non fornito o di una fonte PROPOSTA; l'id di una clausola DICHIARATO solo con una domanda che ne chiede il testo. Mai un id inesistente né una voce chiusa.
+6. Rinvii e rifiuti come nelle sezioni dedicate; scegliere l'esito con «Stati e esiti»; compilare con il [modello](references/award-contract-manager-template.md) (esempio con valori inventati: [example-award-contract-manager.json](references/example-award-contract-manager.json)) e validare dalla radice del repo con `python3 scripts/validate_award_contract_manager.py scheda.json`. Casi di prova: [test-cases.md](references/test-cases.md).
+
+## Rinvii
+Solo testo, con il nome in `rinvii`: eventi dell'istruttoria e comunicazioni prima dell'atto `business-post-submission-tracker`; avanzamento, spese e rendicontazione `business-execution-reporting`; obblighi dopo il saldo o l'estinzione `business-closure-obligations`; confronto dei valori di più offerte `business-funding-financial-comparator`; term sheet e accordi di investimento `business-investment-due-diligence`. Call UE a gestione diretta: `eu-funding-skills` (solo il nome del repo). Lettura giuridica dell'atto: in `not_covered` (professionista abilitato).
+
+## Rifiuti
+In `refused`: interpretazione giuridica di una clausola, giudizio di validità, nullità o vessatorietà, valutazione di favore o di onere; «ci conviene firmare?», «possiamo accettare?»; calcolo della data di una scadenza o dei giorni che mancano; stima del rischio di revoca o di default; accettazione, firma, negoziazione, invio della documentazione o contatti con l'ente o la controparte; richiesta di segnare VERIFICATO una clausola detta solo in chat o riferita da un terzo; punteggi, probabilità o garanzie di esito.
 
 ## Output
-Registro di condizioni e obblighi **documentati**, separato dalle clausole solo proposte. Nessuna firma o accettazione automatica.
+Scheda JSON con le chiavi, tutte obbligatorie (le liste possono essere vuote): `scheda_version` ("1.0"), `request_summary`, `outcome`, `outcome_reason`, `atto`, `soggetto`, `clausole`, `documenti`, `fonti_da_consultare`, `questions`, `rinvii`, `not_covered`, `refused`. Dettaglio nel [modello](references/award-contract-manager-template.md). Accanto al JSON una sintesi leggibile: la tabella `clausola | tipo | punto dell'atto | termine come scritto | stato`, le fonti da incollare, i documenti, le domande, i rinvii, i rifiuti; nessuna riga di interpretazione o di giudizio.
 
-## Regole comuni
-- Lavorare sul documento **specifico e vigente** della misura, fondo o programma, distinguendo autorità, gestore e intermediario. Annotare URL diretto, identificativo/versione, sezione e data di consultazione; in caso di conflitto documentale sospendere le conclusioni interessate.
-- Marcare ogni informazione come **VERIFICATO**, **DICHIARATO**, **IPOTESI** oppure **DA_CONFERMARE**. Non inventare requisiti, spese, partner, dati economici, approvazioni o documenti.
-- Tenere distinti contributo pubblico (concessione e rendicontazione), prestito (istruttoria e rimborso), equity (negoziazione e partecipazione), incubazione (servizi, eventuali grant/equity) e internazionalizzazione (finalità trasversale); per misure ibride documentare separatamente ciascun ramo.
-- Nessuna presentazione, modifica su portali, comunicazione a terzi, firma, negoziazione, pagamento o assunzione di obblighi senza autorizzazione esplicita. Le checklist e le bozze non sono invii effettivi.
-- Minimizzare dati personali e riservati. Se un documento non è disponibile, restituire la lacuna, non una dichiarazione di conformità.
+## Stati e esiti
+Ogni dato porta uno stato del [vocabolario comune skills-core 0.4.0](https://github.com/aigconsulting/skills-core/blob/63b2779f2b6e09548ee006d0ac3c1d9373be2d90/status-vocabulary.md): VERIFICATO, DICHIARATO, DA_CONFERMARE, NON_VERIFICABILE, CONFLITTO_FONTI, IPOTESI, PROPOSTA, DECISIONE_APPROVATA, MANCANTE, NON_APPLICABILE. Lo stato non si eleva per inferenza; un dato MANCANTE è `null`. La skill non usa IPOTESI né DECISIONE_APPROVATA; PROPOSTA solo per le fonti non incollate. I tipi di clausola sono **etichette di lavoro**, non stati.
+
+Regole: VERIFICATO richiede `examined` true, `source_ref`, `data_fonte` completa (data dell'atto, non del messaggio), un testo incollato collegato e `riferimento_fonte`; DICHIARATO richiede una nota che cita il messaggio; DA_CONFERMARE, NON_VERIFICABILE, CONFLITTO_FONTI, NON_APPLICABILE richiedono una nota; CONFLITTO_FONTI richiede in `fonti` almeno due testi distinti, esaminati e datati, con ciò che ciascuno riporta (`riportato`), e `data_fonte` null sulla voce. Data di un testo incollato: la data indicata nel testo; se il testo non ne indica una, la data di consultazione dichiarata dall'utente, con nota «data di consultazione»; mai la data del messaggio.
+
+Esito (`outcome`, con `outcome_reason` di almeno 15 caratteri se non COMPLETO), nell'ordine:
+- BLOCCATO_DA_DATI: `atto` o `soggetto` MANCANTE o DA_CONFERMARE; almeno una domanda.
+- BLOCCATO_DA_FONTI: uno di essi in CONFLITTO_FONTI o NON_VERIFICABILE, oppure nessun `atto_o_contratto` incollato ed esaminato (domanda che chiede il testo dell'atto); almeno una domanda.
+- Scheda bloccata: le fonti da consultare si elencano comunque, una per categoria, come PROPOSTA se non incollate; le clausole contengono solo ciò che l'utente ha dichiarato (nessuna voce MANCANTE o PROPOSTA aperta dalla skill); i documenti citati si elencano.
+- PARZIALE: dati essenziali noti e atto esaminato, ma resta un elemento aperto: clausole dichiarate e non lette, da confermare o in conflitto, documenti non esaminati, fonti non incollate, domande, rifiuti o temi non coperti.
+- COMPLETO: fatti DICHIARATO o VERIFICATO; almeno una clausola; ogni clausola VERIFICATO o NON_APPLICABILE; documenti VERIFICATO; ogni fonte VERIFICATO o NON_APPLICABILE, con l'atto VERIFICATO; nessuna domanda, rifiuto o tema non coperto. COMPLETO significa che il registro è chiuso con i testi incollati: non che l'atto sia valido, conveniente, accettato o efficace.
+
+## Guardrail
+- Formule ammesse perché non concludono: in `testo_letto` e in `riportato` le parole dell'atto come sono («l'efficacia della concessione è subordinata…», «è revocato in caso di…»); nel `termine` il termine come scritto; nella nota di un dato DICHIARATO le parole dell'utente citate tra «…» e attribuite a lui; nei motivi di `refused` e `not_covered` il nome del tema rifiutato («interpretazione giuridica», «stima del rischio di revoca», «calcolo della scadenza»), mai un valore; in `source_ref` la data propria dell'atto («emesso il…»).
+- Domande: «deve/devono» solo in una domanda sul perimetro della scheda («Quale atto deve coprire la scheda?»); le altre si formulano senza obbligo («Quale testo dell'atto riporta le garanzie?»), senza importi e senza giudizi.
+- Formule rifiutate dal validatore (euristico) fuori dalla richiesta citata, da `testo_letto` e da `riportato`: «in sostanza», «significa che», «si interpreta», «interpretazione»; «la clausola è nulla», «valida», «vessatoria», «vincolante»; «favorevole», «sfavorevole», «gravosa», «penalizzante»; «potete firmare», «si può accettare»; «abbiamo firmato», «accettato dalla skill»; «l'atto è efficace», «è perfezionato», «è firmato»; «sarà erogato»; «deve», «dovete», «occorre»; consigli, garanzie, punteggi, probabilità; date calcolate; importi, norme e termini fuori dai valori, dal termine e dai campi di fonte; campi come `interpretazione`, `accettazione`, `firmato`, `validita`, `rischio`, `perfezionato`; email, telefoni, codici fiscali.
+
+## Limiti
+Il validatore controlla forma, coerenza fra stato ed evidenza, clausole lette solo in testi incollati con parole e punto, numeri del termine presenti nel testo letto, domande, rinvii, rifiuti ed esito, e in modo euristico l'assenza di interpretazioni, giudizi sulle clausole e inviti a firmare. Non verifica che il registro comprenda tutte le clausole, che l'atto sia quello vigente né che il testo dica quanto riportato. Non sostituisce la consulenza legale. Nessuna accettazione, firma, negoziazione, invio o contatto con enti o controparti.
+
+## Fonti ufficiali di partenza
+- [Incentivi.gov.it](https://www.incentivi.gov.it/) e gli altri portali in [jurisdictions/official-sources.md](../jurisdictions/official-sources.md)
+
+Le clausole si leggono solo nel testo dell'atto o del contratto, con allegati e modifiche, incollati dall'utente; i portali sono punti di accesso.

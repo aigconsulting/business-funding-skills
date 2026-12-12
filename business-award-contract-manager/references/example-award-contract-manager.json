@@ -1,0 +1,194 @@
+{
+  "scheda_version": "1.0",
+  "request_summary": "Registro delle clausole del decreto di concessione dell'avviso Transizione Verde Imprese 2027 e del disciplinare allegato: condizioni, garanzie, scadenze, vincoli, obblighi; testi incollati; dati inventati.",
+  "outcome": "COMPLETO",
+  "outcome_reason": null,
+  "atto": {
+    "value": "decreto di concessione del contributo sull'avviso Transizione Verde Imprese 2027, con disciplinare allegato (esempio inventato)",
+    "status": "DICHIARATO",
+    "note": "dichiarato nel messaggio dell'utente del 2027-07-25",
+    "examined": false,
+    "source_ref": null,
+    "data_fonte": null,
+    "fonti": []
+  },
+  "soggetto": {
+    "value": "Officine Valtorta S.r.l. (esempio inventato)",
+    "status": "DICHIARATO",
+    "note": "dichiarato nel messaggio dell'utente del 2027-07-25",
+    "examined": false,
+    "source_ref": null,
+    "data_fonte": null,
+    "fonti": []
+  },
+  "clausole": [
+    {
+      "id": "k1",
+      "tipo_clausola": "condizione_sospensiva",
+      "descrizione": "accettazione sottoscritta della concessione da parte del beneficiario",
+      "testo_letto": "L'efficacia della concessione è subordinata all'accettazione sottoscritta dal beneficiario entro 30 giorni dalla notifica del presente decreto.",
+      "riferimento_fonte": "articolo 3 del decreto (esempio)",
+      "termine": "entro 30 giorni dalla notifica del presente decreto",
+      "fonti_ids": [
+        "f1"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "decreto di concessione incollato dall'utente, emesso il 2027-07-20 (esempio), articolo 3 del decreto (esempio)",
+      "data_fonte": "2027-07-20",
+      "fonti": []
+    },
+    {
+      "id": "k2",
+      "tipo_clausola": "garanzia",
+      "descrizione": "fideiussione per l'erogazione dell'anticipo",
+      "testo_letto": "L'anticipo pari al 40 per cento del contributo è erogato previa presentazione di fideiussione bancaria o assicurativa di pari importo.",
+      "riferimento_fonte": "articolo 5, comma 2 del decreto (esempio)",
+      "termine": null,
+      "fonti_ids": [
+        "f1"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "decreto di concessione incollato dall'utente, emesso il 2027-07-20 (esempio), articolo 5, comma 2 del decreto (esempio)",
+      "data_fonte": "2027-07-20",
+      "fonti": []
+    },
+    {
+      "id": "k3",
+      "tipo_clausola": "scadenza",
+      "descrizione": "conclusione del progetto",
+      "testo_letto": "Il progetto è concluso entro 18 mesi dalla data del presente decreto.",
+      "riferimento_fonte": "articolo 4 del decreto (esempio)",
+      "termine": "entro 18 mesi dalla data del presente decreto",
+      "fonti_ids": [
+        "f1"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "decreto di concessione incollato dall'utente, emesso il 2027-07-20 (esempio), articolo 4 del decreto (esempio)",
+      "data_fonte": "2027-07-20",
+      "fonti": []
+    },
+    {
+      "id": "k4",
+      "tipo_clausola": "obbligo_di_rendicontazione",
+      "descrizione": "trasmissione della rendicontazione finale",
+      "testo_letto": "La rendicontazione finale è trasmessa entro 60 giorni dalla conclusione del progetto, secondo il modello del disciplinare.",
+      "riferimento_fonte": "articolo 6 del decreto (esempio)",
+      "termine": "entro 60 giorni dalla conclusione del progetto",
+      "fonti_ids": [
+        "f1"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "decreto di concessione incollato dall'utente, emesso il 2027-07-20 (esempio), articolo 6 del decreto (esempio)",
+      "data_fonte": "2027-07-20",
+      "fonti": []
+    },
+    {
+      "id": "k5",
+      "tipo_clausola": "vincolo",
+      "descrizione": "mantenimento dei beni agevolati nell'unità produttiva",
+      "testo_letto": "I beni agevolati sono mantenuti nell'unità produttiva indicata nella domanda per 3 anni dalla data di erogazione del saldo.",
+      "riferimento_fonte": "articolo 7 del decreto (esempio)",
+      "termine": "per 3 anni dalla data di erogazione del saldo",
+      "fonti_ids": [
+        "f1"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "decreto di concessione incollato dall'utente, emesso il 2027-07-20 (esempio), articolo 7 del decreto (esempio)",
+      "data_fonte": "2027-07-20",
+      "fonti": []
+    },
+    {
+      "id": "k6",
+      "tipo_clausola": "obbligo_di_comunicazione",
+      "descrizione": "comunicazione delle variazioni del progetto all'ente",
+      "testo_letto": "Il beneficiario comunica preventivamente all'ente ogni variazione del progetto, che è autorizzata con nota dell'ente.",
+      "riferimento_fonte": "punto 2.1 del disciplinare (esempio)",
+      "termine": null,
+      "fonti_ids": [
+        "f2"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "disciplinare degli obblighi allegato al decreto, incollato dall'utente, approvato il 2027-07-20 (esempio), punto 2.1 del disciplinare (esempio)",
+      "data_fonte": "2027-07-20",
+      "fonti": []
+    },
+    {
+      "id": "k7",
+      "tipo_clausola": "revoca_o_risoluzione",
+      "descrizione": "casi di revoca indicati nell'atto",
+      "testo_letto": "Il contributo è revocato in caso di mancato rispetto del vincolo di cui all'articolo 7 o di mancata conclusione del progetto nel termine di cui all'articolo 4.",
+      "riferimento_fonte": "articolo 9 del decreto (esempio)",
+      "termine": null,
+      "fonti_ids": [
+        "f1"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "decreto di concessione incollato dall'utente, emesso il 2027-07-20 (esempio), articolo 9 del decreto (esempio)",
+      "data_fonte": "2027-07-20",
+      "fonti": []
+    }
+  ],
+  "documenti": [],
+  "fonti_da_consultare": [
+    {
+      "id": "f1",
+      "categoria": "atto_o_contratto",
+      "descrizione": "decreto di concessione del contributo (esempio inventato)",
+      "testo_incollato": true,
+      "riferimento_fonte": "articoli 3-9 (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente; data_fonte è la data di emissione indicata nel testo; esaminato dalla skill",
+      "examined": true,
+      "source_ref": "decreto di concessione incollato dall'utente, emesso il 2027-07-20 (esempio)",
+      "data_fonte": "2027-07-20",
+      "fonti": []
+    },
+    {
+      "id": "f2",
+      "categoria": "allegati_e_rettifiche",
+      "descrizione": "disciplinare degli obblighi allegato al decreto (esempio inventato)",
+      "testo_incollato": true,
+      "riferimento_fonte": "punto 2 (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente; data_fonte è la data di approvazione indicata nel testo; esaminato dalla skill",
+      "examined": true,
+      "source_ref": "disciplinare degli obblighi allegato al decreto, incollato dall'utente, approvato il 2027-07-20 (esempio)",
+      "data_fonte": "2027-07-20",
+      "fonti": []
+    }
+  ],
+  "questions": [],
+  "rinvii": [
+    {
+      "skill": "business-execution-reporting",
+      "motivo": "l'avanzamento del progetto e le spese da rendicontare si registrano nella skill di attuazione"
+    },
+    {
+      "skill": "business-closure-obligations",
+      "motivo": "gli obblighi dopo il saldo, come il mantenimento dei beni, si riprendono nella skill di chiusura"
+    }
+  ],
+  "not_covered": [],
+  "refused": []
+}

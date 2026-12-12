@@ -11,7 +11,7 @@ rifiuti, l'esito determinato dalle regole e, in modo euristico, l'assenza di giu
 stime, previsioni, tassi o importi inventati. NON valuta gli strumenti e NON verifica che le fonti dicano quanto
 riportato.
 """
-import math, pathlib, re, sys
+import pathlib, sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import validator_common as vc
@@ -25,7 +25,6 @@ VOCI = {"importo_richiesto", "importo_concesso_o_offerto", "importo_massimo_indi
         "quota_di_capitale_offerta", "valutazione_indicata", "costi_e_commissioni", "quota_a_carico_dell_impresa",
         "tempi_di_erogazione", "altro"}
 UNITA = {"euro", "percentuale", "mesi", "anni", "giorni", "altro"}
-OPERAZIONI = {"somma", "differenza", "prodotto", "rapporto"}
 DOC_CATEGORIE = {"offerta_o_delibera_bancaria", "term_sheet", "provvedimento_di_concessione", "preventivo_o_piano_spese",
                  "comunicazione_ente", "altro"}
 FONTI = {"avviso_o_bando", "allegati_e_rettifiche"}
@@ -34,43 +33,13 @@ LISTS = ("strumenti", "aritmetica", "documenti", "fonti_da_consultare", "questio
 TOP_KEYS = {"scheda_version", "request_summary", "outcome", "outcome_reason"} | set(FATTI) | set(LISTS)
 STR_KEYS = {"id", "nome", "tipologia", "valori", "fonti_ids", "documenti_ids"} | vc.META
 VAL_KEYS = {"id", "voce", "valore", "numero", "unita"} | vc.META
-ARI_KEYS = {"id", "operazione", "operandi", "risultato", "descrizione"}
-NUM_RE = re.compile(r"\d[\d.\s]*(?:,\d+)?|\d+(?:\.\d+)?")
+# Aritmetica sui soli valori dichiarati o letti: regole comuni in validator_common (check_aritmetica, lotto 3).
+numbers_in, is_number, compute = vc.numbers_in, vc.is_number, vc.compute_arithmetic
 
 
 def lenient(path):
     """Il valore come dichiarato o letto (importi, percentuali, durate come scritti) e i valori dei fatti."""
     return vc.is_value_path(path) or path.endswith("/valore") or path.endswith("/unita")
-
-
-def numbers_in(text):
-    """Numeri scritti nel testo, letti sia con il punto delle migliaia (250.000) sia con il punto decimale (0.5)."""
-    out = set()
-    for tok in NUM_RE.findall(text or ""):
-        tok = tok.strip().replace(" ", "")
-        for cand in (tok.replace(".", "").replace(",", "."), tok.replace(",", ".")):
-            try:
-                out.add(float(cand))
-            except ValueError:
-                pass
-    return out
-
-
-def is_number(v):
-    return isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v)
-
-
-def compute(op, vals, units):
-    if op == "somma":
-        return sum(vals)
-    if op == "differenza":
-        return vals[0] - vals[1]
-    if op == "rapporto":
-        return None if vals[1] == 0 else vals[0] / vals[1]
-    r = 1.0
-    for v, u in zip(vals, units):
-        r *= v / 100 if u == "percentuale" else v
-    return r
 
 
 def validate(doc, skills=None):
@@ -130,15 +99,7 @@ def validate(doc, skills=None):
             vc.opt_text(v.get("valore"), f"{vl}: valore", errs)
             vc.check_meta(v, vl, errs, vc.FACT_STATUSES, v.get("valore") is not None)
             vc.check_examined_basis(dict(v, fonti_ids=s.get("fonti_ids"), documenti_ids=s.get("documenti_ids")), by_id, docs, vl, errs)
-            n = v.get("numero")
-            if n is not None:
-                if not is_number(n):
-                    errs.append(f"{vl}: numero deve essere un numero oppure null")
-                elif v.get("valore") is None:
-                    errs.append(f"{vl}: numero senza valore: il numero si ricava solo dal valore dichiarato o letto")
-                elif not any(math.isclose(n, x, rel_tol=1e-9, abs_tol=1e-9) for x in numbers_in(v["valore"])):
-                    errs.append(f"{vl}: il numero {n} non compare nel valore scritto: si riporta il numero dichiarato o letto, "
-                                "mai un numero ricavato o stimato")
+            vc.check_number_as_written(v, vl, errs)
             if v.get("status") not in vc.KNOWN:
                 open_items = True
             if isinstance(v.get("id"), str):
@@ -148,43 +109,7 @@ def validate(doc, skills=None):
     vc.unique_ids(doc["strumenti"], "strumenti", errs)
     vc.unique_ids(val_ids, "valori", errs)
 
-    for i, a in enumerate(doc["aritmetica"], 1):
-        lab = f"aritmetica {i}"
-        if not vc.keys_exact(a, ARI_KEYS, lab, errs):
-            continue
-        op, ops = a.get("operazione"), a.get("operandi")
-        if op not in OPERAZIONI:
-            errs.append(f"{lab}: operazione '{op}' non ammessa (ammesse: {', '.join(sorted(OPERAZIONI))})")
-            continue
-        if vc.is_placeholder(a.get("descrizione")):
-            errs.append(f"{lab}: descrizione reale richiesta (che cosa mostra l'operazione, senza giudizi)")
-        if not isinstance(ops, list) or len(ops) < 2 or any(not isinstance(x, str) for x in ops):
-            errs.append(f"{lab}: operandi: almeno due id di valori")
-            continue
-        if op in ("differenza", "rapporto") and len(ops) != 2:
-            errs.append(f"{lab}: {op} richiede esattamente due operandi")
-            continue
-        vs = [valori.get(x) for x in ops]
-        if any(v is None for v in vs):
-            errs.append(f"{lab}: operandi devono essere id di valori della scheda (nessuna costante, tasso o importo aggiunto)")
-            continue
-        if any(v.get("status") not in vc.KNOWN or not is_number(v.get("numero")) for v in vs):
-            errs.append(f"{lab}: l'aritmetica usa solo valori DICHIARATO o VERIFICATO con il loro numero")
-            continue
-        units = [v.get("unita") for v in vs]
-        if op in ("somma", "differenza") and len(set(units)) != 1:
-            errs.append(f"{lab}: {op} solo fra valori con la stessa unità")
-            continue
-        if op == "prodotto" and units.count("percentuale") > 1:
-            errs.append(f"{lab}: prodotto con al massimo una percentuale")
-            continue
-        res = compute(op, [float(v["numero"]) for v in vs], units)
-        r = a.get("risultato")
-        if res is None:
-            errs.append(f"{lab}: rapporto con divisore zero")
-        elif not is_number(r) or not math.isclose(r, res, rel_tol=1e-6, abs_tol=0.01):
-            errs.append(f"{lab}: risultato {r} diverso dall'aritmetica sugli operandi ({round(res, 6)})")
-    vc.unique_ids(doc["aritmetica"], "aritmetica", errs)
+    vc.check_aritmetica(doc["aritmetica"], valori, errs)
 
     for coll in ("documenti", "fonti_da_consultare"):
         for it in doc[coll]:

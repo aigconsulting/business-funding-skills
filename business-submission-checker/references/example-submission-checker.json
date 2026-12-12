@@ -1,0 +1,236 @@
+{
+  "scheda_version": "1.0",
+  "request_summary": "Lista di controllo prima dell'invio della domanda sull'avviso Transizione Verde Imprese 2027: allegati, firme, formati, limiti e canale letti nell'avviso incollato, riscontrati sui file forniti; dati inventati.",
+  "outcome": "COMPLETO",
+  "outcome_reason": null,
+  "misura": {
+    "value": "Avviso Transizione Verde Imprese 2027 (esempio inventato)",
+    "status": "DICHIARATO",
+    "note": "dichiarato nel messaggio dell'utente del 2027-03-20",
+    "examined": false,
+    "source_ref": null,
+    "data_fonte": null,
+    "fonti": []
+  },
+  "soggetto": {
+    "value": "Officine Valtorta S.r.l. (esempio inventato), già costituita",
+    "status": "DICHIARATO",
+    "note": "dichiarato nel messaggio dell'utente del 2027-03-20",
+    "examined": false,
+    "source_ref": null,
+    "data_fonte": null,
+    "fonti": []
+  },
+  "controlli": [
+    {
+      "id": "c1",
+      "tipo_controllo": "allegato",
+      "requisito": "preventivi dei fornitori per le spese previste",
+      "testo_letto": "Alla domanda sono allegati i preventivi dei fornitori relativi alle spese previste.",
+      "fonte_id": "f1",
+      "riferimento_fonte": "punto 6.2 dell'avviso (esempio)",
+      "riscontro": "riscontrato",
+      "evidenza": "file preventivi_fornitori.pdf con tre preventivi intestati all'impresa",
+      "documenti_ids": [
+        "d2"
+      ],
+      "status": "VERIFICATO",
+      "note": "preventivi trovati nel file fornito; la skill non ne valuta il contenuto",
+      "examined": true,
+      "source_ref": "preventivi forniti dall'utente, datati 2027-03-05 (esempio)",
+      "data_fonte": "2027-03-05",
+      "fonti": []
+    },
+    {
+      "id": "c2",
+      "tipo_controllo": "dichiarazione",
+      "requisito": "dichiarazione sugli aiuti ricevuti sul modello dell'allegato C",
+      "testo_letto": "Il richiedente allega la dichiarazione sugli aiuti ricevuti secondo il modello dell'allegato C.",
+      "fonte_id": "f1",
+      "riferimento_fonte": "punto 6.4 dell'avviso (esempio)",
+      "riscontro": "riscontrato",
+      "evidenza": "file dichiarazione_aiuti.pdf.p7m, intestazione «Allegato C» nella prima pagina",
+      "documenti_ids": [
+        "d3"
+      ],
+      "status": "VERIFICATO",
+      "note": "dichiarazione trovata nel file fornito, sul modello indicato",
+      "examined": true,
+      "source_ref": "dichiarazione sugli aiuti fornita dall'utente, datata 2027-03-16 (esempio)",
+      "data_fonte": "2027-03-16",
+      "fonti": []
+    },
+    {
+      "id": "c3",
+      "tipo_controllo": "firma",
+      "requisito": "firma digitale della domanda da parte del legale rappresentante",
+      "testo_letto": "La domanda è sottoscritta con firma digitale dal legale rappresentante dell'impresa.",
+      "fonte_id": "f1",
+      "riferimento_fonte": "punto 6.5 dell'avviso (esempio)",
+      "riscontro": "riscontrato",
+      "evidenza": "file domanda.pdf.p7m: busta di firma digitale presente; la validità del certificato non si accerta dalla skill",
+      "documenti_ids": [
+        "d1"
+      ],
+      "status": "VERIFICATO",
+      "note": "firma digitale riscontrata come estensione e busta del file; la validità resta all'ente e agli strumenti di verifica della firma",
+      "examined": true,
+      "source_ref": "modulo di domanda fornito dall'utente, generato dalla piattaforma il 2027-03-18 (esempio)",
+      "data_fonte": "2027-03-18",
+      "fonti": []
+    },
+    {
+      "id": "c4",
+      "tipo_controllo": "formato",
+      "requisito": "file caricati in PDF entro la dimensione indicata",
+      "testo_letto": "I file sono caricati in formato PDF o PDF firmato, ciascuno di dimensione non superiore a 5 MB.",
+      "fonte_id": "f1",
+      "riferimento_fonte": "punto 7.3 dell'avviso (esempio)",
+      "riscontro": "riscontrato",
+      "evidenza": "tre file PDF o PDF firmato: 1,2 MB, 0,8 MB e 0,4 MB secondo le proprietà dei file forniti",
+      "documenti_ids": [
+        "d1",
+        "d2",
+        "d3"
+      ],
+      "status": "VERIFICATO",
+      "note": "formato e dimensione letti nelle proprietà dei file forniti",
+      "examined": true,
+      "source_ref": "modulo di domanda fornito dall'utente, generato dalla piattaforma il 2027-03-18 (esempio)",
+      "data_fonte": "2027-03-18",
+      "fonti": []
+    },
+    {
+      "id": "c5",
+      "tipo_controllo": "limite",
+      "requisito": "lunghezza della descrizione del progetto secondo lo schema dell'allegato A",
+      "testo_letto": "La descrizione del progetto non supera le dieci pagine.",
+      "fonte_id": "f2",
+      "riferimento_fonte": "allegato A, punto 2 (esempio)",
+      "riscontro": "non_riscontrato",
+      "evidenza": "nel modulo fornito la descrizione del progetto occupa dodici pagine (da pagina 3 a pagina 14)",
+      "documenti_ids": [
+        "d1"
+      ],
+      "status": "VERIFICATO",
+      "note": "il limite letto nell'allegato A non si ritrova nel modulo fornito: la skill registra il riscontro, non corregge il testo",
+      "examined": true,
+      "source_ref": "modulo di domanda fornito dall'utente, generato dalla piattaforma il 2027-03-18 (esempio)",
+      "data_fonte": "2027-03-18",
+      "fonti": []
+    },
+    {
+      "id": "c6",
+      "tipo_controllo": "canale",
+      "requisito": "presentazione tramite la piattaforma regionale con identità digitale",
+      "testo_letto": "La domanda si presenta esclusivamente tramite la piattaforma regionale, previo accesso con identità digitale.",
+      "fonte_id": "f1",
+      "riferimento_fonte": "punto 7.1 dell'avviso (esempio)",
+      "riscontro": "dichiarato",
+      "evidenza": null,
+      "documenti_ids": [],
+      "status": "DICHIARATO",
+      "note": "l'utente scrive nel messaggio del 2027-03-20 «il legale rappresentante ha già fatto l'accesso alla piattaforma»; l'accesso non si accerta dalla skill",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    {
+      "id": "c7",
+      "tipo_controllo": "dichiarazione",
+      "requisito": "dichiarazione di impegno alla costituzione per le imprese non ancora costituite",
+      "testo_letto": "Le imprese non ancora costituite allegano la dichiarazione di impegno alla costituzione.",
+      "fonte_id": "f1",
+      "riferimento_fonte": "punto 6.6 dell'avviso (esempio)",
+      "riscontro": null,
+      "evidenza": null,
+      "documenti_ids": [],
+      "status": "NON_APPLICABILE",
+      "note": "l'utente dichiara nel messaggio del 2027-03-20 che l'impresa è già costituita; la skill non lo deduce",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    }
+  ],
+  "documenti": [
+    {
+      "id": "d1",
+      "categoria": "file_della_domanda",
+      "descrizione": "modulo di domanda firmato digitalmente (domanda.pdf.p7m)",
+      "fornito": true,
+      "status": "VERIFICATO",
+      "note": "documento fornito dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "modulo di domanda fornito dall'utente, generato dalla piattaforma il 2027-03-18 (esempio)",
+      "data_fonte": "2027-03-18",
+      "fonti": []
+    },
+    {
+      "id": "d2",
+      "categoria": "file_della_domanda",
+      "descrizione": "preventivi dei fornitori (preventivi_fornitori.pdf)",
+      "fornito": true,
+      "status": "VERIFICATO",
+      "note": "documento fornito dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "preventivi forniti dall'utente, datati 2027-03-05 (esempio)",
+      "data_fonte": "2027-03-05",
+      "fonti": []
+    },
+    {
+      "id": "d3",
+      "categoria": "file_della_domanda",
+      "descrizione": "dichiarazione sugli aiuti ricevuti (dichiarazione_aiuti.pdf.p7m)",
+      "fornito": true,
+      "status": "VERIFICATO",
+      "note": "documento fornito dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "dichiarazione sugli aiuti fornita dall'utente, datata 2027-03-16 (esempio)",
+      "data_fonte": "2027-03-16",
+      "fonti": []
+    }
+  ],
+  "fonti_da_consultare": [
+    {
+      "id": "f1",
+      "categoria": "avviso_o_bando",
+      "descrizione": "testo dell'avviso Transizione Verde Imprese 2027 (esempio inventato)",
+      "testo_incollato": true,
+      "riferimento_fonte": "punti 6 e 7 (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente; data_fonte è la data di approvazione indicata nel testo; esaminato dalla skill",
+      "examined": true,
+      "source_ref": "avviso incollato dall'utente, approvato il 2026-11-14 (esempio)",
+      "data_fonte": "2026-11-14",
+      "fonti": []
+    },
+    {
+      "id": "f2",
+      "categoria": "allegati_e_rettifiche",
+      "descrizione": "allegati A e C dell'avviso e avviso di rettifica (esempio inventato)",
+      "testo_incollato": true,
+      "riferimento_fonte": "allegato A, punto 2; rettifica, punto 1 (esempio)",
+      "status": "VERIFICATO",
+      "note": "testi incollati dall'utente; data_fonte è la data della rettifica indicata nel testo, che non modifica i punti 6 e 7; esaminati dalla skill",
+      "examined": true,
+      "source_ref": "allegati e rettifica incollati dall'utente, rettifica pubblicata il 2026-12-02 (esempio)",
+      "data_fonte": "2026-12-02",
+      "fonti": []
+    }
+  ],
+  "questions": [],
+  "rinvii": [
+    {
+      "skill": "business-application-drafter",
+      "motivo": "la riduzione del testo della descrizione del progetto si redige nella skill di redazione"
+    },
+    {
+      "skill": "business-post-submission-tracker",
+      "motivo": "dopo la presentazione, ricevuta e comunicazioni dell'ente si registrano nella skill di tracciamento"
+    }
+  ],
+  "not_covered": [],
+  "refused": []
+}

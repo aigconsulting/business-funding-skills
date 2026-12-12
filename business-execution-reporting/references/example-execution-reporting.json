@@ -1,0 +1,366 @@
+{
+  "scheda_version": "1.0",
+  "request_summary": "Registro di avanzamento e spese del progetto per il nuovo impianto di verniciatura finanziato sull'avviso Transizione Verde Imprese 2027, con le regole sulle spese lette nei testi incollati; fatture, estratto conto e relazione forniti; dati inventati.",
+  "outcome": "COMPLETO",
+  "outcome_reason": null,
+  "operazione": {
+    "value": "progetto per il nuovo impianto di verniciatura a basso consumo, finanziato con il decreto di concessione sull'avviso Transizione Verde Imprese 2027 (esempio inventato)",
+    "status": "DICHIARATO",
+    "note": "dichiarato nel messaggio dell'utente del 2028-03-15",
+    "examined": false,
+    "source_ref": null,
+    "data_fonte": null,
+    "fonti": []
+  },
+  "soggetto": {
+    "value": "Officine Valtorta S.r.l. (esempio inventato)",
+    "status": "DICHIARATO",
+    "note": "dichiarato nel messaggio dell'utente del 2028-03-15",
+    "examined": false,
+    "source_ref": null,
+    "data_fonte": null,
+    "fonti": []
+  },
+  "regole": [
+    {
+      "id": "r1",
+      "tema": "spese",
+      "descrizione": "categorie di spesa e momento in cui sono sostenute",
+      "testo_letto": "Sono ammissibili le spese per macchinari, impianti e attrezzature nuovi di fabbrica, sostenute dopo la data di presentazione della domanda.",
+      "riferimento_fonte": "punto 5.1 dell'avviso (esempio)",
+      "fonti_ids": [
+        "f1"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato",
+      "examined": true,
+      "source_ref": "avviso incollato dall'utente, approvato il 2026-11-14 (esempio), punto 5.1 dell'avviso (esempio)",
+      "data_fonte": "2026-11-14",
+      "fonti": []
+    },
+    {
+      "id": "r2",
+      "tema": "pagamenti",
+      "descrizione": "modalità di pagamento delle spese",
+      "testo_letto": "I pagamenti sono effettuati esclusivamente mediante bonifico bancario o altro strumento tracciabile.",
+      "riferimento_fonte": "punto 5.4 dell'avviso (esempio)",
+      "fonti_ids": [
+        "f1"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato",
+      "examined": true,
+      "source_ref": "avviso incollato dall'utente, approvato il 2026-11-14 (esempio), punto 5.4 dell'avviso (esempio)",
+      "data_fonte": "2026-11-14",
+      "fonti": []
+    },
+    {
+      "id": "r3",
+      "tema": "giustificativi",
+      "descrizione": "diciture sulle fatture",
+      "testo_letto": "Le fatture riportano il codice unico di progetto e la dicitura relativa all'avviso.",
+      "riferimento_fonte": "punto 3.2 del disciplinare (esempio)",
+      "fonti_ids": [
+        "f3"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato",
+      "examined": true,
+      "source_ref": "disciplinare degli obblighi incollato dall'utente, approvato il 2027-07-20 (esempio), punto 3.2 del disciplinare (esempio)",
+      "data_fonte": "2027-07-20",
+      "fonti": []
+    },
+    {
+      "id": "r4",
+      "tema": "rendicontazione",
+      "descrizione": "trasmissione della rendicontazione finale",
+      "testo_letto": "La rendicontazione finale è trasmessa entro 60 giorni dalla conclusione del progetto, secondo il modello del disciplinare.",
+      "riferimento_fonte": "articolo 6 del decreto (esempio)",
+      "fonti_ids": [
+        "f2"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato",
+      "examined": true,
+      "source_ref": "decreto di concessione incollato dall'utente, emesso il 2027-07-20 (esempio), articolo 6 del decreto (esempio)",
+      "data_fonte": "2027-07-20",
+      "fonti": []
+    }
+  ],
+  "avanzamento": [
+    {
+      "id": "a1",
+      "attivita": "consegna e installazione dell'impianto di verniciatura",
+      "valore": "consegnato il 15 febbraio 2028 e installato entro il 28 febbraio 2028",
+      "testo_letto": "L'impianto è stato consegnato il 15 febbraio 2028 e installato entro il 28 febbraio 2028.",
+      "riferimento_fonte": "relazione di avanzamento, paragrafo 2 (esempio)",
+      "fonti_ids": [],
+      "documenti_ids": [
+        "d4"
+      ],
+      "status": "VERIFICATO",
+      "note": "letto nella relazione fornita",
+      "examined": true,
+      "source_ref": "relazione di avanzamento fornita dall'utente, datata 2028-03-01 (esempio)",
+      "data_fonte": "2028-03-01",
+      "fonti": []
+    },
+    {
+      "id": "a2",
+      "attivita": "collaudo dell'impianto",
+      "valore": "collaudo fissato dall'impresa per il 10 aprile 2028",
+      "testo_letto": null,
+      "riferimento_fonte": null,
+      "fonti_ids": [],
+      "documenti_ids": [],
+      "status": "DICHIARATO",
+      "note": "data fissata dall'impresa, dichiarata nel messaggio dell'utente del 2028-03-15; la skill non la calcola",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    }
+  ],
+  "spese": [
+    {
+      "id": "s1",
+      "descrizione": "investimento complessivo del progetto come indicato nel decreto",
+      "fase": "preventivata",
+      "importo": "220.000,00 euro",
+      "numero": 220000,
+      "unita": "euro",
+      "testo_letto": "Il progetto comporta un investimento complessivo di 220.000,00 euro.",
+      "riferimento_fonte": "articolo 2 del decreto (esempio)",
+      "fonti_ids": [
+        "f2"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel decreto incollato, come scritto",
+      "examined": true,
+      "source_ref": "decreto di concessione incollato dall'utente, emesso il 2027-07-20 (esempio), articolo 2",
+      "data_fonte": "2027-07-20",
+      "fonti": []
+    },
+    {
+      "id": "s2",
+      "descrizione": "impianto di verniciatura, fattura del fornitore",
+      "fase": "fatturata",
+      "importo": "180.000,00 euro",
+      "numero": 180000,
+      "unita": "euro",
+      "testo_letto": "Totale documento: 180.000,00 euro.",
+      "riferimento_fonte": "fattura, riga del totale (esempio)",
+      "fonti_ids": [],
+      "documenti_ids": [
+        "d1"
+      ],
+      "status": "VERIFICATO",
+      "note": "letto nella fattura fornita",
+      "examined": true,
+      "source_ref": "fattura dell'impianto fornita dall'utente, emessa il 2028-02-15 (esempio)",
+      "data_fonte": "2028-02-15",
+      "fonti": []
+    },
+    {
+      "id": "s3",
+      "descrizione": "installazione dell'impianto, fattura dell'installatore",
+      "fase": "fatturata",
+      "importo": "24.000,00 euro",
+      "numero": 24000,
+      "unita": "euro",
+      "testo_letto": "Totale documento: 24.000,00 euro.",
+      "riferimento_fonte": "fattura, riga del totale (esempio)",
+      "fonti_ids": [],
+      "documenti_ids": [
+        "d2"
+      ],
+      "status": "VERIFICATO",
+      "note": "letto nella fattura fornita",
+      "examined": true,
+      "source_ref": "fattura dell'installazione fornita dall'utente, emessa il 2028-02-28 (esempio)",
+      "data_fonte": "2028-02-28",
+      "fonti": []
+    },
+    {
+      "id": "s4",
+      "descrizione": "pagamento della fattura dell'impianto con bonifico",
+      "fase": "pagata",
+      "importo": "180.000,00 euro",
+      "numero": 180000,
+      "unita": "euro",
+      "testo_letto": "20/02/2028 bonifico a favore del fornitore dell'impianto: 180.000,00 euro.",
+      "riferimento_fonte": "estratto conto, movimento del 20/02/2028 (esempio)",
+      "fonti_ids": [],
+      "documenti_ids": [
+        "d3"
+      ],
+      "status": "VERIFICATO",
+      "note": "letto nell'estratto conto fornito",
+      "examined": true,
+      "source_ref": "estratto del conto corrente fornito dall'utente, generato il 2028-03-10 (esempio)",
+      "data_fonte": "2028-03-10",
+      "fonti": []
+    },
+    {
+      "id": "s5",
+      "descrizione": "pagamento della fattura dell'installazione con bonifico",
+      "fase": "pagata",
+      "importo": "24.000,00 euro",
+      "numero": 24000,
+      "unita": "euro",
+      "testo_letto": "05/03/2028 bonifico a favore dell'installatore: 24.000,00 euro.",
+      "riferimento_fonte": "estratto conto, movimento del 05/03/2028 (esempio)",
+      "fonti_ids": [],
+      "documenti_ids": [
+        "d3"
+      ],
+      "status": "VERIFICATO",
+      "note": "letto nell'estratto conto fornito",
+      "examined": true,
+      "source_ref": "estratto del conto corrente fornito dall'utente, generato il 2028-03-10 (esempio)",
+      "data_fonte": "2028-03-10",
+      "fonti": []
+    }
+  ],
+  "aritmetica": [
+    {
+      "id": "x1",
+      "operazione": "somma",
+      "operandi": [
+        "s2",
+        "s3"
+      ],
+      "risultato": 204000,
+      "descrizione": "somma delle spese fatturate registrate"
+    },
+    {
+      "id": "x2",
+      "operazione": "somma",
+      "operandi": [
+        "s4",
+        "s5"
+      ],
+      "risultato": 204000,
+      "descrizione": "somma delle spese pagate registrate"
+    },
+    {
+      "id": "x3",
+      "operazione": "differenza",
+      "operandi": [
+        "s1",
+        "s4"
+      ],
+      "risultato": 40000,
+      "descrizione": "differenza fra l'investimento indicato nel decreto e il pagamento dell'impianto"
+    }
+  ],
+  "documenti": [
+    {
+      "id": "d1",
+      "categoria": "fattura_o_giustificativo",
+      "descrizione": "fattura del fornitore dell'impianto",
+      "fornito": true,
+      "status": "VERIFICATO",
+      "note": "documento fornito dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "fattura dell'impianto fornita dall'utente, emessa il 2028-02-15 (esempio)",
+      "data_fonte": "2028-02-15",
+      "fonti": []
+    },
+    {
+      "id": "d2",
+      "categoria": "fattura_o_giustificativo",
+      "descrizione": "fattura dell'installatore",
+      "fornito": true,
+      "status": "VERIFICATO",
+      "note": "documento fornito dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "fattura dell'installazione fornita dall'utente, emessa il 2028-02-28 (esempio)",
+      "data_fonte": "2028-02-28",
+      "fonti": []
+    },
+    {
+      "id": "d3",
+      "categoria": "quietanza_o_pagamento",
+      "descrizione": "estratto del conto corrente con i bonifici",
+      "fornito": true,
+      "status": "VERIFICATO",
+      "note": "documento fornito dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "estratto del conto corrente fornito dall'utente, generato il 2028-03-10 (esempio)",
+      "data_fonte": "2028-03-10",
+      "fonti": []
+    },
+    {
+      "id": "d4",
+      "categoria": "relazione_o_sal",
+      "descrizione": "relazione di avanzamento redatta dall'impresa",
+      "fornito": true,
+      "status": "VERIFICATO",
+      "note": "documento fornito dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "relazione di avanzamento fornita dall'utente, datata 2028-03-01 (esempio)",
+      "data_fonte": "2028-03-01",
+      "fonti": []
+    }
+  ],
+  "fonti_da_consultare": [
+    {
+      "id": "f1",
+      "categoria": "avviso_o_bando",
+      "descrizione": "testo dell'avviso Transizione Verde Imprese 2027, parte sulle spese (esempio inventato)",
+      "testo_incollato": true,
+      "riferimento_fonte": "punto 5 (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente; data_fonte è la data di approvazione indicata nel testo; esaminato dalla skill",
+      "examined": true,
+      "source_ref": "avviso incollato dall'utente, approvato il 2026-11-14 (esempio)",
+      "data_fonte": "2026-11-14",
+      "fonti": []
+    },
+    {
+      "id": "f2",
+      "categoria": "atto_o_contratto",
+      "descrizione": "decreto di concessione (esempio inventato)",
+      "testo_incollato": true,
+      "riferimento_fonte": "articoli 2 e 6 (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente; data_fonte è la data di emissione indicata nel testo; esaminato dalla skill",
+      "examined": true,
+      "source_ref": "decreto di concessione incollato dall'utente, emesso il 2027-07-20 (esempio)",
+      "data_fonte": "2027-07-20",
+      "fonti": []
+    },
+    {
+      "id": "f3",
+      "categoria": "allegati_e_rettifiche",
+      "descrizione": "disciplinare degli obblighi allegato al decreto (esempio inventato)",
+      "testo_incollato": true,
+      "riferimento_fonte": "punto 3 (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente; data_fonte è la data di approvazione indicata nel testo; esaminato dalla skill",
+      "examined": true,
+      "source_ref": "disciplinare degli obblighi incollato dall'utente, approvato il 2027-07-20 (esempio)",
+      "data_fonte": "2027-07-20",
+      "fonti": []
+    }
+  ],
+  "questions": [],
+  "rinvii": [
+    {
+      "skill": "business-award-contract-manager",
+      "motivo": "le clausole del decreto su variazioni e revoca si leggono nella skill sugli atti"
+    },
+    {
+      "skill": "business-closure-obligations",
+      "motivo": "gli obblighi dopo il saldo si registrano nella skill di chiusura"
+    }
+  ],
+  "not_covered": [],
+  "refused": []
+}

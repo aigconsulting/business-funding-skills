@@ -1,0 +1,121 @@
+{
+  "scheda_version": "1.0",
+  "request_summary": "Tipologia dei componenti del Programma Avvio Digitale come letta nell'avviso e nella pagina ufficiale incollati; dati inventati.",
+  "outcome": "COMPLETO",
+  "outcome_reason": null,
+  "misura": {
+    "value": "Programma Avvio Digitale (esempio inventato)",
+    "status": "VERIFICATO",
+    "note": "titolo letto nell'avviso incollato",
+    "examined": true,
+    "source_ref": "avviso incollato dall'utente, approvato il 2026-10-30 (esempio), punto 1",
+    "data_fonte": "2026-10-30",
+    "fonti": []
+  },
+  "ente_erogatore": {
+    "value": "Agenzia regionale per l'innovazione (esempio inventato), ente gestore",
+    "status": "VERIFICATO",
+    "note": "ente letto nell'avviso incollato",
+    "examined": true,
+    "source_ref": "avviso incollato dall'utente, approvato il 2026-10-30 (esempio), punto 1",
+    "data_fonte": "2026-10-30",
+    "fonti": []
+  },
+  "regime_indicato": {
+    "value": "de minimis, come scritto al punto 2 dell'avviso (esempio)",
+    "status": "VERIFICATO",
+    "note": "regime riportato come scritto nell'avviso; la skill non lo qualifica",
+    "examined": true,
+    "source_ref": "avviso incollato dall'utente, approvato il 2026-10-30 (esempio), punto 2",
+    "data_fonte": "2026-10-30",
+    "fonti": []
+  },
+  "componenti": [
+    {
+      "id": "c1",
+      "tipologia": "contributo",
+      "descrizione": "quota a fondo perduto sulle spese del progetto",
+      "testo_letto": "L'agevolazione è concessa in parte come contributo a fondo perduto e in parte come finanziamento agevolato.",
+      "fonti_ids": [
+        "f1"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "tipologia letta nell'avviso incollato; la skill non la decide",
+      "examined": true,
+      "source_ref": "avviso incollato dall'utente, approvato il 2026-10-30 (esempio), punto 4",
+      "data_fonte": "2026-10-30",
+      "fonti": []
+    },
+    {
+      "id": "c2",
+      "tipologia": "prestito_agevolato",
+      "descrizione": "quota a finanziamento agevolato da restituire",
+      "testo_letto": "L'agevolazione è concessa in parte come contributo a fondo perduto e in parte come finanziamento agevolato.",
+      "fonti_ids": [
+        "f1"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "tipologia letta nell'avviso incollato; la skill non la decide",
+      "examined": true,
+      "source_ref": "avviso incollato dall'utente, approvato il 2026-10-30 (esempio), punto 4",
+      "data_fonte": "2026-10-30",
+      "fonti": []
+    },
+    {
+      "id": "c3",
+      "tipologia": "accompagnamento",
+      "descrizione": "servizi di tutoraggio per le imprese beneficiarie",
+      "testo_letto": "Le imprese beneficiarie accedono a un percorso di tutoraggio erogato dall'Agenzia.",
+      "fonti_ids": [
+        "f2"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "tipologia letta nella pagina ufficiale incollata; la skill non la decide",
+      "examined": true,
+      "source_ref": "pagina ufficiale del programma incollata dall'utente, aggiornata il 2026-12-03 (esempio), sezione 3",
+      "data_fonte": "2026-12-03",
+      "fonti": []
+    }
+  ],
+  "documenti": [],
+  "fonti_da_consultare": [
+    {
+      "id": "f1",
+      "categoria": "avviso_o_bando",
+      "descrizione": "testo dell'avviso del Programma Avvio Digitale (esempio inventato)",
+      "testo_incollato": true,
+      "riferimento_fonte": "punti 1, 2 e 4 (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente; data_fonte è la data di approvazione indicata nel testo; esaminato dalla skill",
+      "examined": true,
+      "source_ref": "avviso incollato dall'utente, approvato il 2026-10-30 (esempio)",
+      "data_fonte": "2026-10-30",
+      "fonti": []
+    },
+    {
+      "id": "f2",
+      "categoria": "pagina_ufficiale_misura",
+      "descrizione": "pagina del programma sul sito dell'ente gestore (esempio inventato)",
+      "testo_incollato": true,
+      "riferimento_fonte": "sezione 3 sui servizi (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo della pagina incollato dall'utente; data_fonte è la data di aggiornamento indicata nella pagina; esaminato dalla skill",
+      "examined": true,
+      "source_ref": "pagina ufficiale del programma incollata dall'utente, aggiornata il 2026-12-03 (esempio)",
+      "data_fonte": "2026-12-03",
+      "fonti": []
+    }
+  ],
+  "questions": [],
+  "rinvii": [
+    {
+      "skill": "business-funding-eligibility-checker",
+      "motivo": "i requisiti dell'avviso si mettono in matrice con le prove dell'utente nella skill di verifica preliminare"
+    }
+  ],
+  "not_covered": [],
+  "refused": []
+}

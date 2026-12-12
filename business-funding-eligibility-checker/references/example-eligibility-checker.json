@@ -1,0 +1,193 @@
+{
+  "scheda_version": "1.0",
+  "request_summary": "Matrice dei requisiti dell'avviso Transizione Verde Imprese 2027 con le prove dell'impresa per un impianto di verniciatura; avviso, allegato, atto richiamato e documenti incollati; dati inventati.",
+  "outcome": "COMPLETO",
+  "outcome_reason": null,
+  "misura": {
+    "value": "Avviso Transizione Verde Imprese 2027 (esempio inventato)",
+    "status": "DICHIARATO",
+    "note": "dichiarato nel messaggio dell'utente del 2026-12-11",
+    "examined": false,
+    "source_ref": null,
+    "data_fonte": null,
+    "fonti": []
+  },
+  "soggetto": {
+    "value": "Officine Valtorta S.r.l. (esempio inventato), già costituita",
+    "status": "DICHIARATO",
+    "note": "dichiarato nel messaggio dell'utente del 2026-12-11",
+    "examined": false,
+    "source_ref": null,
+    "data_fonte": null,
+    "fonti": []
+  },
+  "progetto": {
+    "value": "acquisto e installazione di un impianto di verniciatura a basso consumo nello stabilimento esistente",
+    "status": "DICHIARATO",
+    "note": "dichiarato nel messaggio dell'utente del 2026-12-11",
+    "examined": false,
+    "source_ref": null,
+    "data_fonte": null,
+    "fonti": []
+  },
+  "requisiti": [
+    {
+      "id": "r1",
+      "ambito": "beneficiario",
+      "requisito": "sede operativa attiva nel territorio regionale",
+      "testo_letto": "Possono presentare domanda le imprese con sede operativa attiva nel territorio regionale alla data della domanda.",
+      "fonte_id": "f1",
+      "riferimento_fonte": "punto 3.1 dell'avviso (esempio)",
+      "prova": "sede operativa attiva nel comune dello stabilimento, come riportata nella visura",
+      "documenti_ids": [
+        "d1"
+      ],
+      "status": "VERIFICATO",
+      "note": "prova letta nella visura incollata; la skill non la confronta con il requisito",
+      "examined": true,
+      "source_ref": "visura camerale incollata dall'utente, estratta il 2026-12-01 (esempio), sezione sulle sedi",
+      "data_fonte": "2026-12-01",
+      "fonti": []
+    },
+    {
+      "id": "r2",
+      "ambito": "beneficiario",
+      "requisito": "requisiti per le imprese da costituire",
+      "testo_letto": "Le imprese non ancora costituite possono presentare domanda purché si costituiscano prima della concessione.",
+      "fonte_id": "f1",
+      "riferimento_fonte": "punto 3.2 dell'avviso (esempio)",
+      "prova": null,
+      "documenti_ids": [],
+      "status": "NON_APPLICABILE",
+      "note": "l'utente dichiara nel messaggio del 2026-12-11 che l'impresa è già costituita; la skill non lo deduce",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    {
+      "id": "r3",
+      "ambito": "spese",
+      "requisito": "spese per impianti e macchinari nuovi di fabbrica",
+      "testo_letto": "Sono ammissibili le spese per l'acquisto di impianti e macchinari nuovi di fabbrica, come elencate nell'allegato B.",
+      "fonte_id": "f2",
+      "riferimento_fonte": "allegato B, voce 1 (esempio)",
+      "prova": "preventivo del fornitore per un impianto di verniciatura nuovo di fabbrica",
+      "documenti_ids": [
+        "d2"
+      ],
+      "status": "VERIFICATO",
+      "note": "prova letta nel preventivo incollato; la skill non la confronta con il requisito",
+      "examined": true,
+      "source_ref": "preventivo del fornitore incollato dall'utente, emesso il 2026-11-28 (esempio), riga 1",
+      "data_fonte": "2026-11-28",
+      "fonti": []
+    },
+    {
+      "id": "r4",
+      "ambito": "regime_e_cumulo",
+      "requisito": "dichiarazione sugli aiuti ricevuti allegata alla domanda",
+      "testo_letto": "Le agevolazioni sono concesse ai sensi dell'atto richiamato al punto 2; il richiedente allega la dichiarazione sugli aiuti ricevuti secondo il modello dell'allegato C.",
+      "fonte_id": "f1",
+      "riferimento_fonte": "punto 2 e punto 6.4 dell'avviso (esempio)",
+      "prova": "dichiarazione sugli aiuti ricevuti compilata sul modello dell'allegato C",
+      "documenti_ids": [
+        "d3"
+      ],
+      "status": "VERIFICATO",
+      "note": "dichiarazione letta nel documento incollato; la skill non fa calcoli sugli aiuti dichiarati",
+      "examined": true,
+      "source_ref": "dichiarazione sugli aiuti ricevuti incollata dall'utente, firmata il 2026-12-05 (esempio), quadro A",
+      "data_fonte": "2026-12-05",
+      "fonti": []
+    }
+  ],
+  "documenti": [
+    {
+      "id": "d1",
+      "categoria": "visura_o_atto_costitutivo",
+      "descrizione": "visura camerale dell'impresa",
+      "fornito": true,
+      "status": "VERIFICATO",
+      "note": null,
+      "examined": true,
+      "source_ref": "visura camerale incollata dall'utente, estratta il 2026-12-01 (esempio)",
+      "data_fonte": "2026-12-01",
+      "fonti": []
+    },
+    {
+      "id": "d2",
+      "categoria": "preventivo_o_contratto",
+      "descrizione": "preventivo del fornitore dell'impianto",
+      "fornito": true,
+      "status": "VERIFICATO",
+      "note": null,
+      "examined": true,
+      "source_ref": "preventivo del fornitore incollato dall'utente, emesso il 2026-11-28 (esempio)",
+      "data_fonte": "2026-11-28",
+      "fonti": []
+    },
+    {
+      "id": "d3",
+      "categoria": "dichiarazione_aiuti_ricevuti",
+      "descrizione": "dichiarazione sugli aiuti ricevuti sul modello dell'avviso",
+      "fornito": true,
+      "status": "VERIFICATO",
+      "note": null,
+      "examined": true,
+      "source_ref": "dichiarazione sugli aiuti ricevuti incollata dall'utente, firmata il 2026-12-05 (esempio)",
+      "data_fonte": "2026-12-05",
+      "fonti": []
+    }
+  ],
+  "fonti_da_consultare": [
+    {
+      "id": "f1",
+      "categoria": "avviso_o_bando",
+      "descrizione": "testo dell'avviso Transizione Verde Imprese 2027 (esempio inventato)",
+      "testo_incollato": true,
+      "riferimento_fonte": "punti 2, 3 e 6 (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente; data_fonte è la data di approvazione indicata nel testo; esaminato dalla skill",
+      "examined": true,
+      "source_ref": "avviso incollato dall'utente, approvato il 2026-11-14 (esempio)",
+      "data_fonte": "2026-11-14",
+      "fonti": []
+    },
+    {
+      "id": "f2",
+      "categoria": "allegati_e_rettifiche",
+      "descrizione": "allegato B dell'avviso sulle spese (esempio inventato)",
+      "testo_incollato": true,
+      "riferimento_fonte": "allegato B, voce 1 (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente; data_fonte è la data dell'avviso di cui l'allegato fa parte, indicata nell'allegato; esaminato dalla skill",
+      "examined": true,
+      "source_ref": "allegato B incollato dall'utente, versione approvata il 2026-11-14 (esempio)",
+      "data_fonte": "2026-11-14",
+      "fonti": []
+    },
+    {
+      "id": "f3",
+      "categoria": "normativa_richiamata",
+      "descrizione": "atto richiamato dall'avviso sul regime delle agevolazioni (esempio)",
+      "testo_incollato": true,
+      "riferimento_fonte": "parti richiamate dal punto 2 dell'avviso (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente senza una data di versione propria: data_fonte è la data di consultazione dichiarata dall'utente (data di consultazione); esaminato dalla skill",
+      "examined": true,
+      "source_ref": "atto richiamato incollato dall'utente, data di consultazione 2026-12-10 (esempio)",
+      "data_fonte": "2026-12-10",
+      "fonti": []
+    }
+  ],
+  "questions": [],
+  "rinvii": [
+    {
+      "skill": "business-project-designer",
+      "motivo": "la descrizione dell'intervento e del budget si sviluppa nella skill di progettazione"
+    }
+  ],
+  "not_covered": [],
+  "refused": []
+}

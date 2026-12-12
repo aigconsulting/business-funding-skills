@@ -13,6 +13,15 @@ jobs:
           python-version: '3.12'
       - run: python3 scripts/check_skills.py
       - run: python3 core/test_export_eu_dossier.py
+      - run: python3 -m unittest discover -s tests -v
+      - name: Validazione della scheda di esempio di business-funding-opportunity-finder
+        run: python3 scripts/validate_opportunity_finder.py business-funding-opportunity-finder/references/example-opportunity-finder.json
+      - name: Validazione della scheda di esempio di business-funding-eligibility-checker
+        run: python3 scripts/validate_eligibility_checker.py business-funding-eligibility-checker/references/example-eligibility-checker.json
+      - name: Validazione della scheda di esempio di business-funding-classifier
+        run: python3 scripts/validate_classifier.py business-funding-classifier/references/example-classifier.json
+      - name: Validazione della scheda di esempio di business-funding-financial-comparator
+        run: python3 scripts/validate_financial_comparator.py business-funding-financial-comparator/references/example-financial-comparator.json
       - name: Vocabolario di stati (skills-core, commit fissato)
         uses: actions/checkout@v4
         with:

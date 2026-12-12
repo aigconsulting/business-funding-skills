@@ -1,0 +1,268 @@
+{
+  "scheda_version": "1.0",
+  "request_summary": "Confronto dei valori di un contributo regionale e di un finanziamento agevolato per un impianto di verniciatura, come letti nei testi incollati o dichiarati; dati inventati.",
+  "outcome": "COMPLETO",
+  "outcome_reason": null,
+  "soggetto": {
+    "value": "Officine Valtorta S.r.l. (esempio inventato)",
+    "status": "DICHIARATO",
+    "note": "dichiarato nel messaggio dell'utente del 2026-12-11",
+    "examined": false,
+    "source_ref": null,
+    "data_fonte": null,
+    "fonti": []
+  },
+  "fabbisogno": {
+    "value": "impianto di verniciatura a basso consumo, spesa indicata dall'utente di 200.000 euro",
+    "status": "DICHIARATO",
+    "note": "dichiarato nel messaggio dell'utente del 2026-12-11",
+    "examined": false,
+    "source_ref": null,
+    "data_fonte": null,
+    "fonti": []
+  },
+  "strumenti": [
+    {
+      "id": "s1",
+      "nome": "Avviso Transizione Verde Imprese 2027 (esempio inventato)",
+      "tipologia": {
+        "value": "contributo",
+        "status": "VERIFICATO",
+        "note": "tipologia letta nell'avviso incollato; la skill non la decide",
+        "examined": true,
+        "source_ref": "avviso incollato dall'utente, approvato il 2026-11-14 (esempio), punto 4",
+        "data_fonte": "2026-11-14",
+        "fonti": []
+      },
+      "valori": [
+        {
+          "id": "v1",
+          "voce": "spesa_ammissibile_indicata",
+          "valore": "200.000 euro, spesa del progetto indicata dall'utente",
+          "numero": 200000,
+          "unita": "euro",
+          "status": "DICHIARATO",
+          "note": "dichiarato nel messaggio dell'utente del 2026-12-11",
+          "examined": false,
+          "source_ref": null,
+          "data_fonte": null,
+          "fonti": []
+        },
+        {
+          "id": "v2",
+          "voce": "intensita_o_percentuale",
+          "valore": "40% delle spese, come scritto al punto 5 dell'avviso",
+          "numero": 40,
+          "unita": "percentuale",
+          "status": "VERIFICATO",
+          "note": "valore letto nell'avviso incollato",
+          "examined": true,
+          "source_ref": "avviso incollato dall'utente, approvato il 2026-11-14 (esempio), punto 5",
+          "data_fonte": "2026-11-14",
+          "fonti": []
+        },
+        {
+          "id": "v3",
+          "voce": "importo_massimo_indicato",
+          "valore": "100.000 euro per impresa, come scritto al punto 5 dell'avviso",
+          "numero": 100000,
+          "unita": "euro",
+          "status": "VERIFICATO",
+          "note": "valore letto nell'avviso incollato",
+          "examined": true,
+          "source_ref": "avviso incollato dall'utente, approvato il 2026-11-14 (esempio), punto 5",
+          "data_fonte": "2026-11-14",
+          "fonti": []
+        },
+        {
+          "id": "v4",
+          "voce": "tempi_di_erogazione",
+          "valore": "erogazione a saldo dopo la rendicontazione, come scritto al punto 9 dell'avviso",
+          "numero": null,
+          "unita": "altro",
+          "status": "VERIFICATO",
+          "note": "valore letto nell'avviso incollato",
+          "examined": true,
+          "source_ref": "avviso incollato dall'utente, approvato il 2026-11-14 (esempio), punto 9",
+          "data_fonte": "2026-11-14",
+          "fonti": []
+        }
+      ],
+      "fonti_ids": [
+        "f1"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "titolo letto nell'avviso incollato",
+      "examined": true,
+      "source_ref": "avviso incollato dall'utente, approvato il 2026-11-14 (esempio), punto 1",
+      "data_fonte": "2026-11-14",
+      "fonti": []
+    },
+    {
+      "id": "s2",
+      "nome": "Finanziamento del Fondo rotativo regionale tramite Banca Esempio (esempio inventato)",
+      "tipologia": {
+        "value": "prestito_agevolato",
+        "status": "VERIFICATO",
+        "note": "tipologia letta nel regolamento del fondo incollato; la skill non la decide",
+        "examined": true,
+        "source_ref": "regolamento del fondo incollato dall'utente, approvato il 2026-09-30 (esempio), punto 2",
+        "data_fonte": "2026-09-30",
+        "fonti": []
+      },
+      "valori": [
+        {
+          "id": "v5",
+          "voce": "importo_concesso_o_offerto",
+          "valore": "200.000 euro, come scritto nella delibera",
+          "numero": 200000,
+          "unita": "euro",
+          "status": "VERIFICATO",
+          "note": "valore letto nella delibera incollata",
+          "examined": true,
+          "source_ref": "delibera della banca incollata dall'utente, emessa il 2026-12-04 (esempio), punto 1",
+          "data_fonte": "2026-12-04",
+          "fonti": []
+        },
+        {
+          "id": "v6",
+          "voce": "tasso_di_interesse",
+          "valore": "0,8% annuo fisso, come scritto nella delibera",
+          "numero": 0.8,
+          "unita": "percentuale",
+          "status": "VERIFICATO",
+          "note": "valore letto nella delibera incollata",
+          "examined": true,
+          "source_ref": "delibera della banca incollata dall'utente, emessa il 2026-12-04 (esempio), punto 2",
+          "data_fonte": "2026-12-04",
+          "fonti": []
+        },
+        {
+          "id": "v7",
+          "voce": "durata",
+          "valore": "72 mesi complessivi, come scritti nella delibera",
+          "numero": 72,
+          "unita": "mesi",
+          "status": "VERIFICATO",
+          "note": "valore letto nella delibera incollata",
+          "examined": true,
+          "source_ref": "delibera della banca incollata dall'utente, emessa il 2026-12-04 (esempio), punto 3",
+          "data_fonte": "2026-12-04",
+          "fonti": []
+        },
+        {
+          "id": "v8",
+          "voce": "preammortamento",
+          "valore": "12 mesi, come scritti nella delibera",
+          "numero": 12,
+          "unita": "mesi",
+          "status": "VERIFICATO",
+          "note": "valore letto nella delibera incollata",
+          "examined": true,
+          "source_ref": "delibera della banca incollata dall'utente, emessa il 2026-12-04 (esempio), punto 3",
+          "data_fonte": "2026-12-04",
+          "fonti": []
+        }
+      ],
+      "fonti_ids": [
+        "f2"
+      ],
+      "documenti_ids": [
+        "d1"
+      ],
+      "status": "VERIFICATO",
+      "note": "nome letto nella delibera incollata",
+      "examined": true,
+      "source_ref": "delibera della banca incollata dall'utente, emessa il 2026-12-04 (esempio), punto 1",
+      "data_fonte": "2026-12-04",
+      "fonti": []
+    }
+  ],
+  "aritmetica": [
+    {
+      "id": "a1",
+      "operazione": "prodotto",
+      "operandi": [
+        "v1",
+        "v2"
+      ],
+      "risultato": 80000,
+      "descrizione": "prodotto della spesa indicata dall'utente per la percentuale letta nell'avviso: aritmetica sui valori indicati, non il contributo che l'ente concederà"
+    },
+    {
+      "id": "a2",
+      "operazione": "differenza",
+      "operandi": [
+        "v7",
+        "v8"
+      ],
+      "risultato": 60,
+      "descrizione": "differenza fra la durata complessiva e il preammortamento letti nella delibera: aritmetica sui valori indicati"
+    }
+  ],
+  "documenti": [
+    {
+      "id": "d1",
+      "categoria": "offerta_o_delibera_bancaria",
+      "descrizione": "delibera della banca sul finanziamento del fondo rotativo",
+      "fornito": true,
+      "status": "VERIFICATO",
+      "note": null,
+      "examined": true,
+      "source_ref": "delibera della banca incollata dall'utente, emessa il 2026-12-04 (esempio)",
+      "data_fonte": "2026-12-04",
+      "fonti": []
+    }
+  ],
+  "fonti_da_consultare": [
+    {
+      "id": "f1",
+      "categoria": "avviso_o_bando",
+      "descrizione": "testo dell'avviso Transizione Verde Imprese 2027 (esempio inventato)",
+      "testo_incollato": true,
+      "riferimento_fonte": "punti 4, 5 e 9 (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente; data_fonte è la data di approvazione indicata nel testo; esaminato dalla skill",
+      "examined": true,
+      "source_ref": "avviso incollato dall'utente, approvato il 2026-11-14 (esempio)",
+      "data_fonte": "2026-11-14",
+      "fonti": []
+    },
+    {
+      "id": "f2",
+      "categoria": "avviso_o_bando",
+      "descrizione": "regolamento del Fondo rotativo regionale (esempio inventato)",
+      "testo_incollato": true,
+      "riferimento_fonte": "punto 2 sulla forma del finanziamento (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente; data_fonte è la data di approvazione indicata nel testo; esaminato dalla skill",
+      "examined": true,
+      "source_ref": "regolamento del fondo incollato dall'utente, approvato il 2026-09-30 (esempio)",
+      "data_fonte": "2026-09-30",
+      "fonti": []
+    },
+    {
+      "id": "f3",
+      "categoria": "allegati_e_rettifiche",
+      "descrizione": "allegati e rettifiche sulle condizioni economiche dei due strumenti",
+      "testo_incollato": false,
+      "riferimento_fonte": null,
+      "status": "NON_APPLICABILE",
+      "note": "l'utente dichiara nel messaggio del 2026-12-11 che per i due strumenti non sono state pubblicate rettifiche né allegati economici",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    }
+  ],
+  "questions": [],
+  "rinvii": [
+    {
+      "skill": "business-funding-eligibility-checker",
+      "motivo": "i requisiti di ciascuna misura si mettono in matrice con le prove nella skill di verifica preliminare"
+    }
+  ],
+  "not_covered": [],
+  "refused": []
+}

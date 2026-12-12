@@ -8,7 +8,7 @@ La scheda è un file JSON validato con `python3 scripts/validate_application_rev
 | --- | --- |
 | `scheda_version` | `"1.0"` |
 | `request_summary` | Sintesi o citazione della richiesta (qui si può citare la domanda dell'utente così com'è) |
-| `outcome`, `outcome_reason` | `COMPLETO`, `PARZIALE`, `BLOCCATO_DA_DATI`, `BLOCCATO_DA_FONTI`; motivo (almeno 15 caratteri) se non COMPLETO, altrimenti `null` |
+| `outcome`, `outcome_reason` | `COMPLETO`, `PARZIALE`, `BLOCCATO_DA_DATI`, `BLOCCATO_DA_FONTI`; motivo (almeno 15 caratteri) se non COMPLETO, altrimenti `null`; il motivo può nominare i temi rifiutati come in `refused` («richiesta di garanzia di esito rifiutata»), mai un valore né una formula con cui la scheda promette, consiglia o giudica |
 | `misura`, `bozza` | Fatti essenziali (testo o `null`); vedi «che cosa basta» nella SKILL |
 | `riscontri` | Riscontro per elemento, vedi sotto |
 | `documenti`, `fonti_da_consultare`, `questions` | Elenchi, vedi sotto |

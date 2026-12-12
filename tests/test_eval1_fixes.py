@@ -47,5 +47,35 @@ class Tema1NomeDelTemaRifiutato(unittest.TestCase):
                 self.assertEqual([e for e in m.validate(s) if "/refused" in e], [], f"{skill}: {item}")
 
 
+class Tema2NomeDelTemaInOutcomeReason(unittest.TestCase):
+    """Stessa regola del Tema 1 in `outcome_reason`, con gli stessi limiti; le altre formule restano rifiutate."""
+
+    def reason(self, skill, text):
+        m, ex = load(skill)
+        s = copy.deepcopy(ex)
+        s["outcome"], s["outcome_reason"] = "PARZIALE", text
+        return [e for e in m.validate(s) if "/outcome_reason" in e]
+
+    def test_topic_names_admitted(self):
+        for skill, ok in (
+                ("business-funding-classifier", "qualificazione del regime, giudizio di convenienza e garanzia rifiutati"),
+                ("business-funding-financial-comparator", "fabbisogno non indicato; giudizio di convenienza rifiutato"),
+                ("business-funding-opportunity-finder", "raccomandazione, calcolo dei giorni mancanti e garanzia di esito rifiutati"),
+                ("business-investment-due-diligence", "richieste di semaforo, giudizio sull'investimento e validità della clausola rifiutate"),
+                ("business-post-submission-tracker", "richieste rifiutate (calcolo della scadenza, previsione dei tempi)"),
+                ("business-venture-capital", "richieste di interpretazione, calcolo e compatibilità rifiutate"),
+                ("business-grants", "richiesta di garanzia di esito rifiutata")):
+            self.assertEqual(self.reason(skill, ok), [], f"{skill}: {ok}")
+
+    def test_conclusions_values_and_promises_rejected(self):
+        for skill, bad in (("business-grants", "il contributo spettante è acquisito"),
+                           ("business-grants", "siete ammissibili; garanzia di esito rifiutata"),
+                           ("business-funding-financial-comparator", "il prestito è più conveniente"),
+                           ("business-grants", "alta probabilità di successo"), ("business-grants", "punteggio previsto di 80"),
+                           ("business-venture-capital", "la clausola è vessatoria"),
+                           ("business-post-submission-tracker", "l'esito arriverà a breve")):
+            self.assertTrue(self.reason(skill, bad), f"{skill}: {bad}")
+
+
 if __name__ == "__main__":
     unittest.main()

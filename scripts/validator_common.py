@@ -50,7 +50,7 @@ in una scheda bloccata; rinvio obbligatorio per nome (`check_rinvio_required`).
 
 Correzioni dopo la prima prova cieca (2026-12-12), una per tema: Tema 1, nei motivi e nei temi di `refused` e
 `not_covered` il NOME del tema rifiutato è ammesso anche in elenco (strip_topic_names), mai un valore (TOPIC_VALUE) né una
-formula con cui la skill promette, consiglia o giudica.
+formula con cui la skill promette, consiglia o giudica; Tema 2, stessa regola in `outcome_reason`.
 
 NON valuta la correttezza giuridica o economica e NON verifica che le fonti esistano o dicano quanto riportato; i
 controlli sulle formule sono euristici.
@@ -221,7 +221,7 @@ QUESTION_DUTY_RE = re.compile(r"\b(notific\w+|comunic\w+|obblig\w+|dovut\w+|nece
 # testo intero) e le formule con cui la skill stessa promette, consiglia o giudica («vi garantiamo», «sicuramente
 # finanziato», «conviene», «ti consiglio»: verbi e avverbi, che il nome non copre).
 # Nomi che valgono anche da soli (sostantivi, mai verbi: «ti consiglio» resta una formula).
-_TOPIC_ALONE = (r"garanzi[ae]|raccomandazion[ei]|consigli[o]?|suggeriment[oi]|promess[ae]|semafor[oi]|red\s+flags?")
+_TOPIC_ALONE = (r"garanzi[ae]|raccomandazion[ei]|interpretazion[ei]|consigli[o]?|suggeriment[oi]|promess[ae]|semafor[oi]|red\s+flags?")
 # Nomi che valgono con il loro complemento («previsione dei tempi», «giudizio di convenienza», «calcolo della scadenza»).
 _TOPIC_HEAD = (r"punteggi[o]?|probabilit[àa]|prevision[ei]|stim[ae]|calcol[oi]|giudizi[o]?|valutazion[ei]|"
                r"qualificazion[ei]|interpretazion[ei]|conclusion[ei]|scelt[ae]|indicazion[ei]|verific[ah]e?|validit[àa]|"
@@ -485,7 +485,7 @@ def check_forbidden(doc, extra_key_parts=(), extra_merit=(), extra_text_checks=(
         loose = lenient(path) if lenient else False
         s_formula = strip_user_quotes(s) if path in quoted_notes else s
         s_named = SKILL_NAME_RE.sub(" ", s_formula)  # il nome di una skill non è una formula
-        names_ok = refusal
+        names_ok = refusal or path == "/outcome_reason"
         s_assert = strip_topic_names(s_named) if names_ok else s_named
         if _is_question(path) and not QUESTION_DUTY_RE.search(s):
             s_assert = QUESTION_SCOPE_MODAL_RE.sub(" ", s_assert)

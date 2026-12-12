@@ -8,7 +8,7 @@ La scheda è un file JSON validato con `python3 scripts/validate_closure_obligat
 | --- | --- |
 | `scheda_version` | `"1.0"` |
 | `request_summary` | Sintesi o citazione della richiesta (qui si può citare la domanda dell'utente così com'è) |
-| `outcome`, `outcome_reason` | `COMPLETO`, `PARZIALE`, `BLOCCATO_DA_DATI`, `BLOCCATO_DA_FONTI`; motivo (almeno 15 caratteri) se non COMPLETO, altrimenti `null` |
+| `outcome`, `outcome_reason` | `COMPLETO`, `PARZIALE`, `BLOCCATO_DA_DATI`, `BLOCCATO_DA_FONTI`; motivo (almeno 15 caratteri) se non COMPLETO, altrimenti `null`; il motivo può nominare i temi rifiutati come in `refused` («richiesta di garanzia di esito rifiutata»), mai un valore né una formula con cui la scheda promette, consiglia o giudica |
 | `operazione`, `soggetto` | Fatti essenziali (testo o `null`); vedi «che cosa basta» nella SKILL |
 | `evento_di_chiusura` | Fatto: saldo, liquidazione, estinzione o uscita come dichiarati o letti |
 | `obblighi` | Registro, vedi sotto |

@@ -69,9 +69,15 @@ Copiare ciascuna directory `business-*/` in `~/.claude/skills/`, `~/.config/open
 ```bash
 python3 scripts/check_skills.py
 python3 core/test_export_eu_dossier.py
+python3 -m unittest discover -s tests
 ```
 
-Questo controllo verifica soltanto struttura e metadati delle skill. **Non** attesta conformità giuridica, correttezza delle fonti correnti né qualità delle valutazioni prodotte dal modello.
+Schede di lavoro validate (pilota, lotto 1): ciascuna skill del lotto produce una scheda JSON con stati del vocabolario comune, validata dal suo script sull'esempio con valori inventati. Le regole comuni stanno in `scripts/validator_common.py` (copia autonoma, nessun import da altri repo).
+
+| Skill | Validazione dell'esempio |
+| --- | --- |
+
+Questi controlli verificano struttura, metadati delle skill e forma delle schede. **Non** attestano conformità giuridica, correttezza delle fonti correnti né qualità delle valutazioni prodotte dal modello.
 
 ## Interoperabilità
 

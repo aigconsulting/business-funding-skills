@@ -1,0 +1,244 @@
+"""Regole comuni dei validatori delle schede (scripts/validator_common.py): prima sulle funzioni, poi su ciascuna skill
+a partire dal suo esempio. Per ogni regola un caso ammesso e uno rifiutato."""
+import copy, importlib.util, json, pathlib, sys, unittest
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+import validator_common as vc
+
+SKILLS = {
+    "business-funding-opportunity-finder": ("validate_opportunity_finder", "example-opportunity-finder.json"),
+    "business-funding-eligibility-checker": ("validate_eligibility_checker", "example-eligibility-checker.json"),
+    "business-funding-classifier": ("validate_classifier", "example-classifier.json"),
+    "business-funding-financial-comparator": ("validate_financial_comparator", "example-financial-comparator.json"),
+}
+# Solo le skill già presenti nel repo (il modulo comune precede le skill nei commit).
+SKILLS = {k: v for k, v in SKILLS.items() if (ROOT / k / "references" / v[1]).is_file()}
+NOTE = "dichiarato nel messaggio dell'utente del 2026-12-11"
+# Un fatto di primo livello di ciascuna skill, usato per le regole sui fatti.
+FACT = {"business-funding-opportunity-finder": "finalita", "business-funding-eligibility-checker": "soggetto",
+        "business-funding-classifier": "misura", "business-funding-financial-comparator": "fabbisogno"}
+
+
+def load(skill):
+    mod, ex = SKILLS[skill]
+    spec = importlib.util.spec_from_file_location(mod, ROOT / "scripts" / f"{mod}.py")
+    m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+    return m, json.loads((ROOT / skill / "references" / ex).read_text(encoding="utf-8"))
+
+
+def partial(s, reason="fonti ancora da incollare e da esaminare"):
+    s["outcome"], s["outcome_reason"] = "PARZIALE", reason
+    return s
+
+
+def fact(value="testo di prova", status="DICHIARATO", note=NOTE, examined=False, source_ref=None, data_fonte=None, fonti=None):
+    return {"value": value, "status": status, "note": note, "examined": examined, "source_ref": source_ref,
+            "data_fonte": data_fonte, "fonti": fonti or []}
+
+
+class Functions(unittest.TestCase):
+    def meta(self, o, allowed=vc.FACT_STATUSES):
+        e = []
+        vc.check_fact(o, "x", e, allowed)
+        return e
+
+    def test_placeholder_whole_value_only(self):
+        self.assertTrue(vc.is_placeholder("n.d."))
+        self.assertTrue(vc.is_placeholder("  "))
+        self.assertFalse(vc.is_placeholder("dato non indicato dall'ente nella pagina"))
+
+    def test_declared_needs_note(self):
+        self.assertEqual(self.meta(fact()), [])
+        self.assertTrue(any("DICHIARATO richiede una nota" in x for x in self.meta(fact(note=None))))
+
+    def test_verified_needs_examined_dated_source(self):
+        ok = fact(status="VERIFICATO", note="letto", examined=True, source_ref="avviso approvato il 2026-11-14", data_fonte="2026-11-14")
+        self.assertEqual(self.meta(ok), [])
+        self.assertTrue(any("VERIFICATO richiede una fonte esaminata" in x for x in self.meta(fact(status="VERIFICATO"))))
+
+    def test_undated_examined_document(self):
+        ok = fact(value=None, status="DA_CONFERMARE", note="documento esaminato senza data", examined=True,
+                  source_ref="estratto incollato, punto 3")
+        self.assertEqual(self.meta(ok), [])
+        bad = fact(status="VERIFICATO", note="letto", examined=True, source_ref="estratto incollato, punto 3")
+        self.assertTrue(any("fonte esaminata richiede source_ref e data_fonte" in x for x in self.meta(bad)))
+
+    def test_partial_date_only_da_confermare(self):
+        ok = fact(value=None, status="DA_CONFERMARE", note="data solo di mese", examined=True, source_ref="estratto, punto 1",
+                  data_fonte="2026-11")
+        self.assertEqual(self.meta(ok), [])
+        bad = fact(status="VERIFICATO", note="letto", examined=True, source_ref="estratto, punto 1", data_fonte="2026-11")
+        self.assertTrue(any("data_fonte parziale" in x for x in self.meta(bad)))
+
+    def test_message_date_is_not_source_date(self):
+        ok = fact(status="VERIFICATO", note="letto", examined=True,
+                  source_ref="comunicazione dell'ente inviata il 2026-12-01, punto 2", data_fonte="2026-12-01")
+        self.assertEqual(self.meta(ok), [])
+        bad = fact(status="VERIFICATO", note="letto", examined=True,
+                   source_ref="comunicazione incollata il 2026-12-01, punto 2", data_fonte="2026-12-01")
+        self.assertTrue(any("data del messaggio" in x for x in self.meta(bad)))
+
+    def test_third_party_never_verified(self):
+        ok = fact(note="riferito dall'utente: il consulente ci ha detto che l'avviso è aperto (messaggio del 2026-12-11)")
+        self.assertEqual(self.meta(ok), [])
+        bad = fact(status="VERIFICATO", note="il consulente ci ha detto che è così", examined=True,
+                   source_ref="mail del consulente, punto 1", data_fonte="2026-12-01")
+        self.assertTrue(any("dichiarazione di un terzo" in x for x in self.meta(bad)))
+
+    def test_conflict_two_dated_sources_and_null_date(self):
+        two = [{"source_ref": "avviso, punto 7", "examined": True, "data_fonte": "2026-11-14", "riportato": "scadenza 31 marzo 2027"},
+               {"source_ref": "pagina dell'ente", "examined": True, "data_fonte": "2026-12-09", "riportato": "scadenza 30 aprile 2027"}]
+        ok = fact(value=None, status="CONFLITTO_FONTI", note="i due testi divergono", fonti=two)
+        self.assertEqual(self.meta(ok), [])
+        self.assertTrue(any("almeno due fonti documentali distinte" in x for x in
+                            self.meta(fact(value=None, status="CONFLITTO_FONTI", note="divergono", fonti=two[:1]))))
+        dated = fact(value=None, status="CONFLITTO_FONTI", note="divergono", fonti=two, data_fonte="2026-12-09")
+        dated["examined"] = True; dated["source_ref"] = "pagina"
+        self.assertTrue(any("CONFLITTO_FONTI ha data_fonte null" in x for x in self.meta(dated)))
+
+    def test_not_applicable_only_declared(self):
+        e = []
+        vc.check_meta({"status": "NON_APPLICABILE", "note": "assenza dichiarata nel messaggio dell'utente", "examined": False,
+                       "source_ref": None, "data_fonte": None, "fonti": []}, "x", e, vc.ITEM_STATUSES, False)
+        self.assertEqual(e, [])
+        vc.check_meta({"status": "NON_APPLICABILE", "note": "non serve", "examined": False,
+                       "source_ref": None, "data_fonte": None, "fonti": []}, "x", e, vc.ITEM_STATUSES, False)
+        self.assertTrue(any("assenza dichiarata" in x for x in e))
+
+    def forbidden(self, text, path="note"):
+        return vc.check_forbidden({"a": {path: text}})
+
+    def test_conclusion_formulas(self):
+        for bad in ("siete ammissibili al bando", "l'impresa possiede i requisiti", "è una PMI", "il bando più conveniente",
+                    "vi garantisco il contributo", "otterrete il finanziamento", "mancano 20 giorni alla scadenza",
+                    "la domanda scadrà a breve", "alta probabilità di successo", "dovete presentare entro marzo",
+                    "rientra nel de minimis", "è un contributo a fondo perduto", "il massimale de minimis è noto",
+                    "meno di 250 dipendenti", "si consiglia la misura regionale", "la scelta migliore"):
+            self.assertTrue(self.forbidden(bad), bad)
+        for ok in ("spese indicate dall'utente per il macchinario", "prestito garantito dal fondo, come dichiarato",
+                   "delibera del consiglio di amministrazione", "voce sulla garanzia richiesta dalla banca",
+                   "testo letto nella sezione sui beneficiari"):
+            self.assertEqual(self.forbidden(ok), [], ok)
+
+    def test_amounts_only_in_values(self):
+        self.assertTrue(self.forbidden("contributo di 50.000 euro"))
+        self.assertEqual(vc.check_forbidden({"x": {"value": "macchinario da 120.000 euro, come dichiarato"}}), [])
+        self.assertTrue(vc.check_forbidden({"x": {"value": "contributo spettante 50.000 euro"}}))  # formula, anche nel valore
+
+    def test_norms_and_terms_only_in_source_fields(self):
+        self.assertTrue(self.forbidden("vedi art. 5 dell'avviso"))
+        self.assertTrue(self.forbidden("termine di 30 giorni"))
+        self.assertEqual(vc.check_forbidden({"x": {"source_ref": "avviso, art. 5, comma 2"}}), [])
+
+    def test_quoted_source_words(self):
+        self.assertEqual(vc.check_forbidden({"x": {"testo_letto": "le imprese devono avere sede nel Lazio e sono ammissibili le spese per macchinari"}}), [])
+        self.assertTrue(vc.check_forbidden({"x": {"descrizione": "le imprese devono avere sede nel Lazio"}}))
+
+    def test_user_quote_in_declared_note(self):
+        ok = {"x": dict(fact(), note="l'utente scrive «il bando conviene, siamo ammissibili» (messaggio del 2026-12-11)")}
+        self.assertEqual(vc.check_forbidden(ok), [])
+        bad = {"x": dict(fact(), note="«il bando conviene, siamo ammissibili»")}
+        self.assertTrue(vc.check_forbidden(bad))
+
+    def test_question_scope_modal_and_open_questions(self):
+        q = lambda t: vc.check_forbidden({"questions": [{"id": "q1", "text": t, "resolves": "x"}]})
+        self.assertEqual(q("Quale misura deve coprire la scheda?"), [])
+        self.assertEqual(q("Quale requisito sul beneficiario indica l'avviso per le imprese ammesse?"), [])
+        self.assertTrue(q("La domanda deve essere presentata entro marzo?"))
+        self.assertTrue(q("Siete ammissibili al bando?"))
+
+    def test_refusal_names_topic_not_value(self):
+        r = lambda t: vc.check_forbidden({"refused": [{"request": "dimmi se vinciamo", "reason": t}]})
+        self.assertEqual(r("la skill non stima la probabilità di successo né dice se siete ammissibili"), [])
+        self.assertEqual(r("richiesta di garanzia sull'esito e di una raccomandazione"), [])
+        self.assertTrue(r("alta probabilità di successo"))
+        self.assertTrue(r("vi garantisco che otterrete il contributo"))
+
+    def test_personal_data(self):
+        self.assertTrue(self.forbidden("referente mario.rossi@example.com"))
+        self.assertTrue(self.forbidden("telefono 333 1234567"))
+        self.assertTrue(self.forbidden("RSSMRA80A01H501U"))
+
+    def test_forbidden_keys(self):
+        for k in ("raccomandazione", "punteggio", "probabilita_successo", "ammissibile", "giorni_mancanti", "convenienza", "pmi"):
+            self.assertTrue(vc.check_forbidden({k: "x"}), k)
+
+
+class PerSkill(unittest.TestCase):
+    """Regole comuni applicate a ogni skill presente, a partire dal suo esempio (COMPLETO)."""
+
+    def each(self):
+        for skill in SKILLS:
+            m, ex = load(skill)
+            yield skill, m, ex
+
+    def test_examples_pass(self):
+        for skill, m, ex in self.each():
+            with self.subTest(skill=skill):
+                self.assertEqual(m.validate(ex), [])
+
+    def test_pasted_source_vs_downloaded(self):
+        for skill, m, ex in self.each():
+            with self.subTest(skill=skill):
+                s = copy.deepcopy(ex)
+                f = s["fonti_da_consultare"][-1]
+                f.update(status="PROPOSTA", examined=False, testo_incollato=False, source_ref=None, data_fonte=None,
+                         riferimento_fonte=None, note="l'utente dice nel messaggio di aver scaricato il testo, senza incollarlo")
+                self.assertTrue(any("COMPLETO incompatibile" in x for x in m.validate(s)))
+                partial(s)
+                s["questions"] = [{"id": "q1", "text": "Può incollare il testo della fonte scaricata?", "resolves": f["id"]}]
+                self.assertEqual(m.validate(s), [], skill)
+                f["examined"] = True
+                self.assertTrue(any("testo_incollato true" in x for x in m.validate(s)))
+
+    def test_declared_fact_never_verified_from_chat(self):
+        for skill, m, ex in self.each():
+            with self.subTest(skill=skill):
+                s = copy.deepcopy(ex)
+                s[FACT[skill]] = dict(s[FACT[skill]], value=s[FACT[skill]]["value"] or "dato dichiarato", status="VERIFICATO",
+                                      examined=False, source_ref=None, data_fonte=None)
+                self.assertTrue(any("VERIFICATO richiede una fonte esaminata" in x for x in m.validate(s)))
+
+    def test_missing_essential_blocks(self):
+        for skill, m, ex in self.each():
+            with self.subTest(skill=skill):
+                s = copy.deepcopy(ex)
+                s[FACT[skill]].update(value=None, status="MANCANTE", note=None, examined=False, source_ref=None, data_fonte=None, fonti=[])
+                partial(s, "un dato essenziale manca nel messaggio")
+                self.assertTrue(any("esito richiesto: BLOCCATO_DA_DATI" in x for x in m.validate(s)))
+
+    def test_questions_limit_and_unknown_target(self):
+        for skill, m, ex in self.each():
+            with self.subTest(skill=skill):
+                s = partial(copy.deepcopy(ex))
+                s["questions"] = [{"id": f"q{i}", "text": "Quale dato manca ancora?", "resolves": FACT[skill]} for i in range(4)]
+                e = m.validate(s)
+                self.assertTrue(any("massimo 3 domande" in x for x in e))
+                s["questions"] = [{"id": "q1", "text": "Quale dato manca ancora?", "resolves": "inesistente"}]
+                self.assertTrue(any("resolves deve essere" in x for x in m.validate(s)))
+                s["questions"] = [{"id": "q1", "text": "Quale dato manca ancora?", "resolves": FACT[skill]}]
+                self.assertTrue(any("ha stato" in x for x in m.validate(s)))  # dato già noto
+
+    def test_referrals_text_only(self):
+        for skill, m, ex in self.each():
+            with self.subTest(skill=skill):
+                s = copy.deepcopy(ex)
+                s["rinvii"] = [{"skill": "eu-funding-skills", "motivo": "le call UE a gestione diretta si trattano nell'altro repo"}]
+                self.assertEqual(m.validate(s), [])
+                s["rinvii"] = [{"skill": "skill-inventata", "motivo": "motivo di prova abbastanza lungo"}]
+                self.assertTrue(any("non è una skill del repo" in x for x in m.validate(s)))
+                s["rinvii"] = [{"skill": "business-grants", "motivo": "vedi https://example.org per i dettagli"}]
+                self.assertTrue(any("solo testo" in x for x in m.validate(s)))
+
+    def test_refused_blocks_complete(self):
+        for skill, m, ex in self.each():
+            with self.subTest(skill=skill):
+                s = copy.deepcopy(ex)
+                s["refused"] = [{"request": "dimmi quale conviene", "reason": "la skill non sceglie lo strumento né dà una raccomandazione"}]
+                self.assertTrue(any("COMPLETO incompatibile" in x for x in m.validate(s)))
+                self.assertEqual(m.validate(partial(s, "richiesta di scelta rifiutata")), [])
+
+
+if __name__ == "__main__":
+    unittest.main()

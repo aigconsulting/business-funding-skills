@@ -13,6 +13,7 @@ jobs:
           python-version: '3.12'
       - run: python3 scripts/check_skills.py
       - run: python3 core/test_export_eu_dossier.py
+      - run: python3 -m unittest discover -s tests -v
       - name: Vocabolario di stati (skills-core, commit fissato)
         uses: actions/checkout@v4
         with:

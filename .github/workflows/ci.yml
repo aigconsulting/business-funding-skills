@@ -34,6 +34,8 @@ jobs:
         run: python3 scripts/validate_submission_checker.py business-submission-checker/references/example-submission-checker.json
       - name: Validazione della scheda di esempio di business-post-submission-tracker
         run: python3 scripts/validate_post_submission_tracker.py business-post-submission-tracker/references/example-post-submission-tracker.json
+      - name: Validazione della scheda di esempio di business-award-contract-manager
+        run: python3 scripts/validate_award_contract_manager.py business-award-contract-manager/references/example-award-contract-manager.json
       - name: Vocabolario di stati (skills-core, commit fissato)
         uses: actions/checkout@v4
         with:

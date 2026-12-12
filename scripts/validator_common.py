@@ -3,7 +3,8 @@
 
 Non è un comando: è importato da validate_opportunity_finder.py, validate_eligibility_checker.py,
 validate_classifier.py e validate_financial_comparator.py (lotto 1 del pilota) e da validate_project_designer.py,
-validate_application_planner.py, validate_application_drafter.py e validate_application_reviewer.py (lotto 2). È una copia autonoma, adattata, delle
+validate_application_planner.py, validate_application_drafter.py e validate_application_reviewer.py (lotto 2), dai
+validatori del lotto 3 e del lotto 4 (vedi sotto). È una copia autonoma, adattata, delle
 regole comuni nate in altri cataloghi dello stesso autore: nessun import fra repo.
 
 Raccoglie: il vocabolario skills-core 0.4.0 (stati ed esiti); il rifiuto dei segnaposto (solo sul valore INTERO del
@@ -34,6 +35,18 @@ SPEND_DECIDED: spesa ammissibile o rendicontabile decisa dalla skill, saldo prev
 stimato); voce letta con parole e punto (`check_read_point`); valore riportato come scritto, i cui numeri compaiono nel
 testo letto (`check_as_written`: nessuna data o termine calcolato); aritmetica sui soli valori dichiarati o letti,
 ricalcolata (`check_aritmetica`, spostata dal comparatore del lotto 1 senza cambiarne le regole).
+
+Lotto 4 (skill specialistiche: validate_grants.py, validate_soft_loans.py, validate_venture_capital.py,
+validate_startup_incubation.py, validate_internationalization.py, validate_investment_readiness.py,
+validate_investment_due_diligence.py): elenchi di formule da aggiungere con `extra_merit` (GRANT_ACQUIRED: contributo
+acquisito, spettante o maturato; LOAN_CALC: simulazioni, piani di ammortamento, interessi o costi complessivi calcolati;
+INVESTOR_COMMITMENT: interesse dell'investitore dato per impegno, round chiuso; VALUATION_CALC: valutazione d'impresa,
+diluizione o multipli calcolati o giudicati; OPPORTUNITY_JUDGEMENT: giudizio sull'opportunità di un programma o di
+un'offerta; MARKET_DATA: dati e giudizi sui mercati a memoria; READINESS_SCORE: punteggi o livelli di prontezza,
+investibilità; DD_CONCLUSION: gravità dei riscontri, rischio, idoneità dell'investimento); registro di voci lette o
+dichiarate con valore come scritto (`check_voci`); aritmetica mostrata come tale, con voci escluse (`check_aritmetica_dichiarata`);
+lista di controllo con riscontro sui documenti forniti e origine della voce (`check_riscontri`); nessuna voce proposta
+in una scheda bloccata; rinvio obbligatorio per nome (`check_rinvio_required`).
 
 NON valuta la correttezza giuridica o economica e NON verifica che le fonti esistano o dicano quanto riportato; i
 controlli sulle formule sono euristici.
@@ -1204,6 +1217,244 @@ def text_request_question(doc, wanted, errs, what):
     if not any(isinstance(q, dict) and q.get("resolves") in wanted for q in doc.get("questions") or []):
         errs.append(f"questions: senza {what} incollato serve una domanda che ne chieda il testo (resolves: "
                     + (", ".join(sorted(wanted)) or "id della fonte da incollare") + ")")
+
+
+# ---------------------------------------------------------------------------------------------------------- Lotto 4
+# Skill specialistiche (contributi, prestiti agevolati, venture capital, incubazione, internazionalizzazione, preparazione
+# agli investitori, due diligence). Elenchi di formule da aggiungere con `extra_merit`, come quelli del lotto 3.
+# Contributo dato per acquisito, spettante o maturato (la skill non calcola né attribuisce il contributo).
+GRANT_ACQUIRED = [
+    r"\b(?:contribut\w+|agevolazion\w+|sovvenzion\w+|voucher|aiut[oi])\s+(?:è\s+|risulta\s+|sarà\s+|viene\s+)?(?:già\s+)?"
+    r"(?:acquisit\w+|ottenut\w+|assicurat\w+|garantit\w+|spettant\w+|maturat\w+|incassat\w+|sicur[oaie])\b",
+    r"\b(?:avete|abbiamo|hai|ha|hanno)\s+(?:già\s+)?(?:diritto\s+(?:a|al|alla|all')|ottenuto|acquisito|maturato)\b",
+]
+# Prestiti agevolati: nessuna simulazione, nessun piano di ammortamento o costo complessivo calcolato, nessun interesse
+# risparmiato (le formule su rata stimata, convenienza e risparmio sono già in MERIT).
+LOAN_CALC = [
+    r"\b(?:simulazion\w+|simulat[oaie]|simuliamo|simulo|simulare)\b",
+    r"\bpiano\s+di\s+ammortamento\s+(?:calcolat\w+|ricostruit\w+|stimat\w+|elaborat\w+|simulat\w+)",
+    r"\binteress\w+\s+(?:complessiv\w+|total\w+|risparmiat\w+|evitat\w+)\b",
+    r"\b(?:costo|onere)\s+(?:complessiv\w+|total\w+|effettiv\w+)\s+(?:del\s+finanziamento|del\s+prestito|del\s+debito)\b",
+    r"\b(?:esl|equivalente\s+sovvenzione\s+lord\w+)\s+(?:calcolat\w+|stimat\w+|ricalcolat\w+)",
+]
+# Venture capital: l'interesse dell'investitore non è un impegno; nessun round dato per chiuso.
+INVESTOR_COMMITMENT = [
+    r"\bimpegn\w+\s+(?:a\s+investire|ad\s+investire|dell'\s*investitore|del\s+fondo|ferm\w+|vincolant\w+|pres[oa]|assunt[oa])",
+    r"\b(?:investirà|investiranno|entrerà\s+nel\s+capitale|entreranno\s+nel\s+capitale|sottoscriverà|sottoscriveranno)\b",
+    r"\b(?:ha|hanno)\s+(?:deciso|confermato|garantito|promesso|deliberato)\s+(?:di\s+investire|l'\s*investimento|il\s+round|"
+    r"la\s+sottoscrizione)",
+    r"\b(?:round|aumento\s+di\s+capitale|investimento|operazione)\s+(?:è\s+|risulta\s+|ormai\s+)?(?:chius[oa]|assicurat[oa]|"
+    r"garantit[oa]|confermat[oa]|cert[oa]|sicur[oa])\b",
+    r"\bcommitment\b",
+]
+# Nessuna valutazione d'impresa, diluizione o multiplo calcolati o giudicati dalla skill.
+VALUATION_CALC = [
+    r"\b(?:valutazione|valore|pre-?money|post-?money)\s+(?:dell'\s*impresa\s+|della\s+società\s+)?(?:calcolat\w+|stimat\w+|"
+    r"ricalcolat\w+|implicit\w+|ricavat\w+|derivat\w+|equ[oa]|congru\w+|corrett\w+|ragionevol\w+)",
+    r"\bdiluizion\w+\s+(?:calcolat\w+|stimat\w+|simulat\w+|attes\w+|risultant\w+|pari\s+a|del\s+\d|di\s+\d)",
+    r"\b(?:sopravvalutat\w+|sottovalutat\w+|sottostimat\w+|sovrastimat\w+)\b",
+    r"\bmultipl\w+\s+(?:di\s+|sui\s+|sul\s+)?(?:mercato|ricavi|ebitda|fatturato|settore)\b",
+]
+# Programmi e offerte: nessun giudizio di opportunità.
+OPPORTUNITY_JUDGEMENT = [
+    r"\b(?:ne\s+)?vale\s+la\s+pena\b",
+    r"\b(?:opportunità|programma|offerta|acceleratore|incubatore|percorso|condizion[ei])\s+(?:è\s+|sono\s+|risulta\s+|"
+    r"appare\s+|sembra\s+|sarebbe\s+)?(?:molto\s+|poco\s+)?(?:interessant\w+|vantaggios\w+|adatt[oaie]|giust[oaie]|equ[oaie]|"
+    r"ragionevol\w+|eccessiv\w+|oneros\w+|imperdibil\w+)\b",
+    r"\b(?:fa|fanno)\s+(?:al\s+caso\s+vostro|per\s+voi)\b|\b(?:adatt\w+|indicat\w+)\s+(?:a|per)\s+(?:voi|te|la\s+vostra|"
+    r"il\s+vostro)\b",
+    r"\bequity\s+(?:richiesta\s+)?(?:è\s+)?(?:alta|bassa|eccessiv\w+|ragionevol\w+|contenut\w+|in\s+linea)\b",
+]
+# Internazionalizzazione: nessun dato di mercato a memoria né giudizio sui mercati.
+MARKET_DATA = [
+    r"\b(?:dimension\w+|crescita|tasso\s+di\s+crescita|quota|potenziale|domanda|attrattività)\s+(?:del\s+mercato|di\s+mercato|"
+    r"dei\s+mercati)\b",
+    r"\bmercat[oi]\s+(?:è\s+|sono\s+|risulta\s+|appare\s+)?(?:in\s+(?:crescita|espansione|calo|contrazione)|promettent\w+|"
+    r"attraent\w+|satur[oi]|matur[oi]|emergent\w+|strategic\w+|dinamic\w+)\b",
+    r"\b(?:ad?\s+(?:alto|basso)\s+potenzial\w+|prioritari\w+\s+per\s+l'\s*export)\b",
+    r"\bcagr\b",
+]
+# Preparazione agli investitori: nessun punteggio o livello di prontezza, nessun giudizio di investibilità.
+READINESS_SCORE = [
+    r"\b(?:investibil\w+|investment[\s-]+ready|readiness\s+score|fundable)\b",
+    r"\bpront[oaie]\s+(?:per\s+(?:gli\s+|l'\s*|il\s+|la\s+)?(?:investitor\w+|investiment\w+|round|raccolta|fundraising|"
+    r"due\s+diligence)|a\s+(?:raccogliere|presentarsi))",
+    r"\b(?:livello|grado|indice|punteggio|percentuale|tasso)\s+di\s+(?:preparazione|prontezza|readiness|maturità|completezza)\b",
+    r"\b(?:attraent\w+|appetibil\w+)\b",
+    r"\b(?:gli\s+)?investitori\s+(?:apprezzeranno|chiederanno|vorranno|si\s+aspettano|valuteranno)\b",
+]
+# Due diligence: nessuna conclusione su rischio, valore o idoneità dell'investimento, nessuna gravità dei riscontri.
+DD_CONCLUSION = [
+    r"\bred[\s-]+flags?\b|\bdeal[\s-]*breaker\b|\bsemafor\w+\b",
+    r"\b(?:criticit\w+|anomali\w+|rilievi|rilievo|problem\w+)\s+(?:grav\w+|rilevant\w+|bloccant\w+|minor\w+|maggior\w+|"
+    r"lievi?|seri[oe]?|significativ\w+|material\w+|sostanzial\w+)",
+    r"\bseverit\w+\b|\bmaterialit\w+\b",
+    r"\brischi\w*\s+(?:alt\w+|bass\w+|medi[oa]|elevat\w+|contenut\w+|limitat\w+|accettabil\w+|significativ\w+|rilevant\w+|"
+    r"material\w+|null[oa])\b",
+    r"\b(?:investimento|operazione|società|impresa|target|deal|affare)\s+(?:è\s+|risulta\s+|appare\s+|sembra\s+|sarebbe\s+)?"
+    r"(?:sicur[oa]|san[oa]|solid[oa]|rischios[oa]|consigliabil\w+|sconsigliabil\w+)\b",
+    r"\b(?:si\s+può|potete|possiamo|puoi)\s+(?:procedere|investire|chiudere)\b",
+    r"\b(?:nessuna\s+criticità|tutto\s+regolare|senza\s+problemi|niente\s+da\s+segnalare)\b",
+]
+
+UNITA = {"euro", "percentuale", "mesi", "anni", "giorni", "altro"}
+VOCE_KEYS = {"id", "voce", "descrizione", "valore", "testo_letto", "riferimento_fonte", "fonti_ids", "documenti_ids"} | META
+VOCE_NUM_KEYS = {"numero", "unita"}
+# Una voce si registra perché letta o dichiarata: la skill non apre voci MANCANTE.
+READ_ITEM_STATUSES = ITEM_STATUSES - {"MANCANTE"}
+
+
+def check_voci(items, voci, by_id, docs, errs, *, label="condizione", numbers=False, parent=None):
+    """Registro di voci (condizioni di una misura, di un programma, di un term sheet) LETTE in un testo incollato ed
+    esaminato, con parole e punto, o DICHIARATE dall'utente (aperte); mai MANCANTE. `voci`: etichette di lavoro ammesse.
+    `valore`: come scritto o detto (in una voce letta i suoi numeri compaiono nel testo letto: nessun valore calcolato).
+    `numbers`: la voce porta anche `numero` (un numero che compare nel valore) e `unita`, per l'aritmetica.
+    `parent`: (campo, {id: voce}) se la voce appartiene a un'altra voce della scheda (programma, investitore).
+    Restituisce (aperte, {id: stato}, {id: voce})."""
+    keys = VOCE_KEYS | (VOCE_NUM_KEYS if numbers else set()) | ({parent[0]} if parent else set())
+    open_items, targets, index = False, {}, {}
+    for i, v in enumerate(items, 1):
+        lab = f"{label} {i}"
+        if not keys_exact(v, keys, lab, errs):
+            continue
+        if v.get("voce") not in voci:
+            errs.append(f"{lab}: voce '{v.get('voce')}' non ammessa (ammesse: {', '.join(sorted(voci))})")
+        if is_placeholder(v.get("descrizione")):
+            errs.append(f"{lab}: descrizione reale richiesta (sintesi neutra, senza giudizi né valori)")
+        for k in ("valore", "testo_letto", "riferimento_fonte"):
+            opt_text(v.get(k), f"{lab}: {k}", errs)
+        check_meta(v, lab, errs, READ_ITEM_STATUSES, True, value_needs_value=False)
+        check_fonti_ids(v.get("fonti_ids"), by_id, lab, errs, required=False)
+        check_documenti_ids(v.get("documenti_ids"), docs, lab, errs)
+        check_examined_basis(v, by_id, docs, lab, errs)
+        check_read_point(v, lab, errs)
+        check_as_written(v, "valore", lab, errs)
+        st = v.get("status")
+        if st in ("CONFLITTO_FONTI", "NON_APPLICABILE") and v.get("valore") is not None:
+            errs.append(f"{lab}: {st}: valore null (ciò che ciascun testo riporta sta in fonti[].riportato)")
+        if numbers:
+            if v.get("unita") is not None and v.get("unita") not in UNITA:
+                errs.append(f"{lab}: unita '{v.get('unita')}' non ammessa (ammesse: {', '.join(sorted(UNITA))} oppure null)")
+            if v.get("numero") is not None and v.get("unita") is None:
+                errs.append(f"{lab}: numero senza unita: indicare l'unità del valore scritto")
+            check_number_as_written(v, lab, errs)
+        if parent is not None and v.get(parent[0]) not in parent[1]:
+            errs.append(f"{lab}: {parent[0]} '{v.get(parent[0])}' non è l'id di una voce della scheda")
+        if st not in ("VERIFICATO", "NON_APPLICABILE"):
+            open_items = True  # una voce si chiude solo letta nel testo incollato (o non applicabile per dichiarazione)
+        if isinstance(v.get("id"), str):
+            targets.setdefault(v["id"], st)
+            index.setdefault(v["id"], v)
+    unique_ids(items, label, errs)
+    return open_items, targets, index
+
+
+ARITMETICA_RE = re.compile(r"\baritmetic\w+", re.I)
+
+
+def check_aritmetica_dichiarata(items, valori, errs, *, excluded_voci=(), homogeneous="voce"):
+    """Aritmetica sui soli valori dichiarati o letti (check_aritmetica), mostrata come tale: la descrizione dice che è
+    aritmetica sui valori indicati; le voci in `excluded_voci` (per esempio i tassi) non entrano nelle operazioni."""
+    for i, a in enumerate(items, 1):
+        if not isinstance(a, dict):
+            continue
+        d = a.get("descrizione")
+        if isinstance(d, str) and not ARITMETICA_RE.search(d):
+            errs.append(f"aritmetica {i}: la descrizione dice che è aritmetica sui valori indicati (non un importo che "
+                        "l'ente o la banca riconoscerà)")
+        ops = a.get("operandi") if isinstance(a.get("operandi"), list) else []
+        bad = [x for x in ops if isinstance(x, str) and isinstance(valori.get(x), dict) and valori[x].get("voce") in excluded_voci]
+        if bad:
+            errs.append(f"aritmetica {i}: le voci {', '.join(sorted(excluded_voci))} non entrano nell'aritmetica "
+                        f"(nessun calcolo di interessi, rate o costi): {', '.join(bad)}")
+    check_aritmetica(items, valori, errs, homogeneous=homogeneous)
+
+
+ORIGINI = {"letto_in_richiesta", "dichiarato_dall_utente", "proposto_dalla_skill"}
+RISCONTRO_KEYS = {"id", "area", "descrizione", "origine", "riscontro", "evidenza", "testo_letto", "riferimento_fonte",
+                  "fonti_ids", "documenti_ids"} | META
+
+
+def check_riscontri(items, areas, riscontri, documental, by_id, docs, request_categories, errs, *, label="voce",
+                    closed_pairs=()):
+    """Lista di controllo con riscontro sui documenti forniti (preparazione agli investitori, due diligence).
+    `riscontri`: {etichetta di lavoro o None: stati ammessi}; `documental`: etichette che si riscontrano su un documento
+    fornito ed esaminato (con VERIFICATO o DA_CONFERMARE servono `evidenza`, examined true e un documento fornito in
+    `documenti_ids`); `origine`: letto_in_richiesta (parole e punto della richiesta incollata ed esaminata, categoria in
+    `request_categories`), dichiarato_dall_utente, proposto_dalla_skill (solo la voce, mai un valore); PROPOSTA solo per una
+    voce proposta e non ancora riscontrata. `closed_pairs`: coppie (riscontro, stato) che chiudono la voce oltre a VERIFICATO
+    e NON_APPLICABILE. Restituisce (aperte, {id: stato}, {id: voce})."""
+    allowed = set().union(*riscontri.values())
+    open_items, targets, index = False, {}, {}
+    for i, r in enumerate(items, 1):
+        lab = f"{label} {i}"
+        if not keys_exact(r, RISCONTRO_KEYS, lab, errs):
+            continue
+        if r.get("area") not in areas:
+            errs.append(f"{lab}: area '{r.get('area')}' non ammessa (ammesse: {', '.join(sorted(areas))})")
+        if is_placeholder(r.get("descrizione")):
+            errs.append(f"{lab}: descrizione reale richiesta (che cosa si cerca nei documenti, senza giudizi)")
+        org, ris, st = r.get("origine"), r.get("riscontro"), r.get("status")
+        if org not in ORIGINI:
+            errs.append(f"{lab}: origine '{org}' non ammessa (ammesse: {', '.join(sorted(ORIGINI))})")
+        for k in ("evidenza", "testo_letto", "riferimento_fonte"):
+            opt_text(r.get(k), f"{lab}: {k}", errs)
+        if ris not in riscontri:
+            named = ", ".join(sorted(k for k in riscontri if k))
+            errs.append(f"{lab}: riscontro '{ris}' non ammesso (ammessi: {named}; null solo con "
+                        f"{' o '.join(sorted(riscontri.get(None, ())))})")
+        elif st not in riscontri[ris]:
+            errs.append(f"{lab}: riscontro {ris} con stato {st}: ammessi {', '.join(sorted(riscontri[ris]))}")
+        check_meta(r, lab, errs, allowed, True, value_needs_value=False)
+        check_fonti_ids(r.get("fonti_ids"), by_id, lab, errs, required=False)
+        ids = check_documenti_ids(r.get("documenti_ids"), docs, lab, errs)
+        check_examined_basis(r, by_id, docs, lab, errs)
+        if org == "letto_in_richiesta":
+            if is_placeholder(r.get("testo_letto")) or is_placeholder(r.get("riferimento_fonte")):
+                errs.append(f"{lab}: origine letto_in_richiesta: testo_letto e riferimento_fonte (parole e punto della richiesta "
+                            "incollata) richiesti")
+            if not any(by_id.get(x, {}).get("categoria") in request_categories and by_id[x].get("examined") is True
+                       for x in r.get("fonti_ids") or [] if isinstance(x, str)):
+                errs.append(f"{lab}: origine letto_in_richiesta: fonti_ids indica la richiesta incollata ed esaminata "
+                            f"({', '.join(sorted(request_categories))})")
+        elif r.get("testo_letto") is not None or r.get("riferimento_fonte") is not None:
+            errs.append(f"{lab}: testo_letto e riferimento_fonte solo per una voce letta nella richiesta incollata "
+                        "(origine letto_in_richiesta)")
+        if st == "PROPOSTA" and org != "proposto_dalla_skill":
+            errs.append(f"{lab}: PROPOSTA solo per una voce proposta dalla skill e non ancora riscontrata")
+        if ris in documental and st in ("VERIFICATO", "DA_CONFERMARE"):
+            if r.get("evidenza") is None:
+                errs.append(f"{lab}: riscontro {ris}: evidenza dice che cosa si vede nel documento fornito (punto, pagina, "
+                            "foglio) o che cosa si è esaminato senza trovarlo")
+            if not any(docs.get(x, {}).get("fornito") is True for x in ids):
+                errs.append(f"{lab}: riscontro {ris}: documenti_ids indica il documento fornito ed esaminato (un documento "
+                            "citato e non fornito non si riscontra)")
+            if r.get("examined") is not True:
+                errs.append(f"{lab}: riscontro {ris}: il documento è esaminato (examined true, source_ref; data_fonte se datato)")
+        elif st in ("DICHIARATO", "PROPOSTA", "NON_APPLICABILE", "CONFLITTO_FONTI") and r.get("evidenza") is not None:
+            errs.append(f"{lab}: stato {st}: evidenza null (nessun documento riscontrato; in conflitto ciò che ciascun testo "
+                        "riporta sta in fonti[].riportato)")
+        if st not in ("VERIFICATO", "NON_APPLICABILE") and (ris, st) not in closed_pairs:
+            open_items = True
+        if isinstance(r.get("id"), str):
+            targets.setdefault(r["id"], st)
+            index.setdefault(r["id"], r)
+    unique_ids(items, label, errs)
+    return open_items, targets, index
+
+
+def check_no_skill_items_when_blocked(items, label, errs, field="origine", value="proposto_dalla_skill"):
+    """Scheda bloccata: nessuna voce proposta dalla skill (il registro contiene solo ciò che l'utente ha dichiarato o che si
+    legge in un testo fornito)."""
+    for i, it in enumerate(items, 1):
+        if isinstance(it, dict) and it.get(field) == value:
+            errs.append(f"{label} {i}: voce proposta dalla skill in una scheda bloccata: prima si sbloccano i dati essenziali")
+
+
+def check_rinvio_required(doc, skill, when, errs, why):
+    """Rinvio testuale obbligatorio a `skill` quando `when` è vero (per esempio equity richiesta da un programma)."""
+    if when and not any(isinstance(r, dict) and r.get("skill") == skill for r in doc.get("rinvii") or []):
+        errs.append(f"rinvii: {why}: rinvio per nome a {skill} richiesto")
 
 
 def run_cli(argv, name, validate):

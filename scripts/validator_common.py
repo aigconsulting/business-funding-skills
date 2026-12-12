@@ -53,7 +53,8 @@ Correzioni dopo la prima prova cieca (2026-12-12), una per tema: Tema 1, nei mot
 formula con cui la skill promette, consiglia o giudica; Tema 2, stessa regola in `outcome_reason`; Tema 3, per il
 solo dato che identifica la misura o il documento (IDENTITY_FACTS e voci-nome di misure, strumenti, programmi) il
 rimando a titolo, intestazione o frontespizio in source_ref è ammesso; Tema 4, regola invariata sui numeri di
-articolo fuori dai campi di fonte, con un messaggio che dice dove spostarli.
+articolo fuori dai campi di fonte, con un messaggio che dice dove spostarli; Tema 5 nel validatore
+dell'internazionalizzazione; Tema 6, durate e importi ammessi dentro la citazione «…» dell'utente nella nota DICHIARATO.
 
 NON valuta la correttezza giuridica o economica e NON verifica che le fonti esistano o dicano quanto riportato; i
 controlli sulle formule sono euristici.
@@ -430,8 +431,8 @@ def is_value_path(path):
 
 # Citazione del messaggio nella nota di un dato DICHIARATO: tra virgolette caporali «…» e attribuita all'utente (fuori dalle
 # virgolette la nota nomina l'utente o il suo messaggio). È testo dell'utente, non conclusione della skill: i filtri sulle
-# formule di conclusione non la leggono; restano attivi fuori dalle virgolette, e norme, termini, valori e dati personali
-# restano rifiutati anche dentro.
+# formule di conclusione, sugli importi e sulle durate non la leggono (durate e importi come detti, Tema 6 della prima
+# prova cieca); restano attivi fuori dalle virgolette, e norme e dati personali restano rifiutati anche dentro.
 QUOTE_RE = re.compile(r"«[^«»]{1,400}»")
 QUOTE_ATTRIBUTION_RE = re.compile(r"\b(utente|messagg\w+)\b", re.I)
 
@@ -513,7 +514,9 @@ def check_forbidden(doc, extra_key_parts=(), extra_merit=(), extra_text_checks=(
                             "riferimento_fonte, riportato, testo_letto): il punto del documento incollato («articolo 1») va "
                             "in source_ref o riferimento_fonte; qui si scrive in modo neutro («letti nel regolamento "
                             f"incollato») in {path}: '{s[:60]}'")
-            if TERM_RE.search(s):
+            # Tema 6: dentro una citazione «…» attribuita all'utente, nella nota di un dato DICHIARATO, le durate come dette
+            # («per 72 mesi») sono ammesse, come già gli importi; fuori dalle virgolette il filtro resta.
+            if TERM_RE.search(s_formula):
                 errs.append(f"termine in ore, giorni, mesi o anni fuori da un campo di fonte in {path}: '{s[:60]}'")
         if not _is_source_text(path) and not refusal:
             for chk in extra_text_checks:

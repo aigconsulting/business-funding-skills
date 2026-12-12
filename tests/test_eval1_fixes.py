@@ -163,5 +163,29 @@ class Tema5FinanziamentoDatoPerApprovato(unittest.TestCase):
             self.assertTrue(self.descr(bad), bad)
 
 
+class Tema6DurateNelleCitazioniDellUtente(unittest.TestCase):
+    """Nella nota DICHIARATO, dentro «…» attribuito all'utente, durate e importi sono ammessi; fuori no; norme mai."""
+
+    def note(self, text, status="DICHIARATO"):
+        return vc.check_forbidden({"x": {"status": status, "value": "prestito", "note": text}})
+
+    def test_quoted_terms_and_amounts_admitted(self):
+        self.assertEqual(self.note("l'utente scrive «allo 0,8% per 72 mesi», messaggio del 2026-12-12"), [])
+        self.assertEqual(self.note("l'utente scrive «impianto da 200.000 euro», messaggio del 2026-12-12"), [])
+
+    def test_outside_quotes_or_not_declared_rejected(self):
+        self.assertTrue(self.note("durata di 72 mesi riferita dall'utente"))
+        self.assertTrue(self.note("«per 72 mesi»"))  # citazione non attribuita
+        self.assertTrue(self.note("l'utente scrive «per 72 mesi»", status="DA_CONFERMARE"))
+        self.assertTrue(self.note("l'utente scrive «come dice l'articolo 5 dell'avviso», messaggio del 2026-12-12"))
+
+    def test_comparator_note(self):
+        m, ex = load("business-funding-financial-comparator")
+        s = copy.deepcopy(ex)
+        v = next(v for st in s["strumenti"] for v in st["valori"] if v["status"] == "DICHIARATO")
+        v["note"] = "l'utente scrive «il prestito allo 0,8% per 72 mesi», messaggio del 2026-12-12"
+        self.assertEqual([e for e in m.validate(s) if "termine" in e], [])
+
+
 if __name__ == "__main__":
     unittest.main()

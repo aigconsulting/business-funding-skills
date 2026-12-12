@@ -1,0 +1,327 @@
+{
+  "scheda_version": "1.0",
+  "request_summary": "Registro dei contatti con gli investitori di Lumetra S.r.l. e delle condizioni del term sheet del Fondo Aurora Seed I, con la politica di investimento del fondo incollata; dati inventati.",
+  "outcome": "COMPLETO",
+  "outcome_reason": null,
+  "soggetto": {
+    "value": "Lumetra S.r.l. (esempio inventato)",
+    "status": "DICHIARATO",
+    "note": "dichiarato nel messaggio dell'utente del 2027-06-20",
+    "examined": false,
+    "source_ref": null,
+    "data_fonte": null,
+    "fonti": []
+  },
+  "investitori": [
+    {
+      "id": "i1",
+      "nome": "Fondo Aurora Seed I (esempio inventato)",
+      "tipo_investitore": "fondo_di_venture_capital",
+      "fase_del_contatto": "term_sheet_ricevuto",
+      "descrizione": "fondo che ha inviato il term sheet all'impresa",
+      "fonti_ids": [
+        "f1"
+      ],
+      "documenti_ids": [
+        "d1"
+      ],
+      "status": "VERIFICATO",
+      "note": "denominazione e fase lette nel term sheet fornito",
+      "examined": true,
+      "source_ref": "term sheet del Fondo Aurora Seed I fornito dall'utente, datato 2027-06-12 (esempio), intestazione e clausola 1 del term sheet (esempio)",
+      "data_fonte": "2027-06-12",
+      "fonti": []
+    },
+    {
+      "id": "i2",
+      "nome": "rete di business angel del distretto (esempio inventato)",
+      "tipo_investitore": "business_angel_o_club",
+      "fase_del_contatto": "incontro",
+      "descrizione": "presentazione dell'impresa alla rete, come riferita dall'utente",
+      "fonti_ids": [],
+      "documenti_ids": [],
+      "status": "DICHIARATO",
+      "note": "dichiarato nel messaggio dell'utente del 2027-06-20: «abbiamo presentato alla rete di business angel del distretto»",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    }
+  ],
+  "condizioni": [
+    {
+      "id": "t1",
+      "investitore_id": "i1",
+      "voce": "importo_dell_investimento",
+      "descrizione": "importo dell'aumento di capitale come scritto nel term sheet",
+      "valore": "600.000 euro",
+      "testo_letto": "L'Investitore sottoscrive un aumento di capitale della Società per 600.000 euro.",
+      "riferimento_fonte": "clausola 1 del term sheet (esempio)",
+      "fonti_ids": [],
+      "documenti_ids": [
+        "d1"
+      ],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "term sheet del Fondo Aurora Seed I fornito dall'utente, datato 2027-06-12 (esempio), clausola 1 del term sheet (esempio)",
+      "data_fonte": "2027-06-12",
+      "fonti": []
+    },
+    {
+      "id": "t2",
+      "investitore_id": "i1",
+      "voce": "valutazione_pre_money",
+      "descrizione": "valutazione pre-money come scritta nel term sheet",
+      "valore": "2.400.000 euro",
+      "testo_letto": "La valutazione pre-money della Società è pari a 2.400.000 euro.",
+      "riferimento_fonte": "clausola 2 del term sheet (esempio)",
+      "fonti_ids": [],
+      "documenti_ids": [
+        "d1"
+      ],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "term sheet del Fondo Aurora Seed I fornito dall'utente, datato 2027-06-12 (esempio), clausola 2 del term sheet (esempio)",
+      "data_fonte": "2027-06-12",
+      "fonti": []
+    },
+    {
+      "id": "t3",
+      "investitore_id": "i1",
+      "voce": "quota_di_capitale",
+      "descrizione": "quota dell'investitore come scritta nel term sheet",
+      "valore": "20 per cento del capitale su base fully diluted",
+      "testo_letto": "A seguito dell'aumento l'Investitore detiene il 20 per cento del capitale sociale su base fully diluted.",
+      "riferimento_fonte": "clausola 3 del term sheet (esempio)",
+      "fonti_ids": [],
+      "documenti_ids": [
+        "d1"
+      ],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "term sheet del Fondo Aurora Seed I fornito dall'utente, datato 2027-06-12 (esempio), clausola 3 del term sheet (esempio)",
+      "data_fonte": "2027-06-12",
+      "fonti": []
+    },
+    {
+      "id": "t4",
+      "investitore_id": "i1",
+      "voce": "liquidazione_preferenziale",
+      "descrizione": "preferenza di liquidazione come scritta",
+      "valore": "1x, non partecipante",
+      "testo_letto": "Le azioni dell'Investitore hanno diritto a una liquidazione preferenziale pari a 1x, non partecipante.",
+      "riferimento_fonte": "clausola 5 del term sheet (esempio)",
+      "fonti_ids": [],
+      "documenti_ids": [
+        "d1"
+      ],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "term sheet del Fondo Aurora Seed I fornito dall'utente, datato 2027-06-12 (esempio), clausola 5 del term sheet (esempio)",
+      "data_fonte": "2027-06-12",
+      "fonti": []
+    },
+    {
+      "id": "t5",
+      "investitore_id": "i1",
+      "voce": "anti_diluizione",
+      "descrizione": "protezione in caso di aumenti successivi, come scritta",
+      "valore": "weighted average broad-based",
+      "testo_letto": "In caso di aumenti di capitale a valutazione inferiore si applica una protezione di tipo weighted average broad-based.",
+      "riferimento_fonte": "clausola 6 del term sheet (esempio)",
+      "fonti_ids": [],
+      "documenti_ids": [
+        "d1"
+      ],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "term sheet del Fondo Aurora Seed I fornito dall'utente, datato 2027-06-12 (esempio), clausola 6 del term sheet (esempio)",
+      "data_fonte": "2027-06-12",
+      "fonti": []
+    },
+    {
+      "id": "t6",
+      "investitore_id": "i1",
+      "voce": "diritti_di_governance",
+      "descrizione": "nomina nel consiglio di amministrazione, come scritta",
+      "valore": "un membro del consiglio di amministrazione su tre",
+      "testo_letto": "L'Investitore nomina un membro del consiglio di amministrazione su tre.",
+      "riferimento_fonte": "clausola 7 del term sheet (esempio)",
+      "fonti_ids": [],
+      "documenti_ids": [
+        "d1"
+      ],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "term sheet del Fondo Aurora Seed I fornito dall'utente, datato 2027-06-12 (esempio), clausola 7 del term sheet (esempio)",
+      "data_fonte": "2027-06-12",
+      "fonti": []
+    },
+    {
+      "id": "t7",
+      "investitore_id": "i1",
+      "voce": "vesting_e_lock_up",
+      "descrizione": "vesting delle partecipazioni dei fondatori, come scritto",
+      "valore": "vesting di 4 anni con cliff di 12 mesi",
+      "testo_letto": "Le partecipazioni dei fondatori sono soggette a vesting di 4 anni con cliff di 12 mesi.",
+      "riferimento_fonte": "clausola 9 del term sheet (esempio)",
+      "fonti_ids": [],
+      "documenti_ids": [
+        "d1"
+      ],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "term sheet del Fondo Aurora Seed I fornito dall'utente, datato 2027-06-12 (esempio), clausola 9 del term sheet (esempio)",
+      "data_fonte": "2027-06-12",
+      "fonti": []
+    },
+    {
+      "id": "t8",
+      "investitore_id": "i1",
+      "voce": "esclusiva",
+      "descrizione": "periodo di esclusiva, termine come scritto",
+      "valore": "45 giorni dalla firma del presente term sheet",
+      "testo_letto": "La Società concede all'Investitore un periodo di esclusiva di 45 giorni dalla firma del presente term sheet.",
+      "riferimento_fonte": "clausola 11 del term sheet (esempio)",
+      "fonti_ids": [],
+      "documenti_ids": [
+        "d1"
+      ],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "term sheet del Fondo Aurora Seed I fornito dall'utente, datato 2027-06-12 (esempio), clausola 11 del term sheet (esempio)",
+      "data_fonte": "2027-06-12",
+      "fonti": []
+    },
+    {
+      "id": "t9",
+      "investitore_id": "i1",
+      "voce": "condizioni_sospensive",
+      "descrizione": "condizioni a cui il term sheet subordina il closing",
+      "valore": "esito positivo della due diligence e approvazione del comitato investimenti",
+      "testo_letto": "Il closing è subordinato all'esito positivo della due diligence e all'approvazione del comitato investimenti dell'Investitore.",
+      "riferimento_fonte": "clausola 12 del term sheet (esempio)",
+      "fonti_ids": [],
+      "documenti_ids": [
+        "d1"
+      ],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "term sheet del Fondo Aurora Seed I fornito dall'utente, datato 2027-06-12 (esempio), clausola 12 del term sheet (esempio)",
+      "data_fonte": "2027-06-12",
+      "fonti": []
+    },
+    {
+      "id": "t10",
+      "investitore_id": "i1",
+      "voce": "altro",
+      "descrizione": "natura del documento come scritta nel term sheet",
+      "valore": "non vincolante, salvo esclusiva e riservatezza",
+      "testo_letto": "Il presente term sheet non è vincolante per le parti, salvo le clausole di esclusiva e riservatezza.",
+      "riferimento_fonte": "clausola 14 del term sheet (esempio)",
+      "fonti_ids": [],
+      "documenti_ids": [
+        "d1"
+      ],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "term sheet del Fondo Aurora Seed I fornito dall'utente, datato 2027-06-12 (esempio), clausola 14 del term sheet (esempio)",
+      "data_fonte": "2027-06-12",
+      "fonti": []
+    },
+    {
+      "id": "m1",
+      "investitore_id": "i1",
+      "voce": "ticket_indicato",
+      "descrizione": "ticket indicato nella politica di investimento del fondo",
+      "valore": "da 300.000 a 1.000.000 euro per operazione",
+      "testo_letto": "Il Fondo investe da 300.000 a 1.000.000 euro per operazione.",
+      "riferimento_fonte": "punto 3 della politica di investimento (esempio)",
+      "fonti_ids": [
+        "f1"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "politica di investimento del Fondo Aurora Seed I incollata dall'utente, approvata il 2026-11-30 (esempio), punto 3 della politica di investimento (esempio)",
+      "data_fonte": "2026-11-30",
+      "fonti": []
+    },
+    {
+      "id": "m2",
+      "investitore_id": "i1",
+      "voce": "settori_e_stadio_indicati",
+      "descrizione": "settori e stadio indicati nella politica di investimento del fondo",
+      "valore": "società in fase seed nei settori digitale e manifattura avanzata",
+      "testo_letto": "Il Fondo investe in società in fase seed operanti nei settori digitale e manifattura avanzata.",
+      "riferimento_fonte": "punto 2 della politica di investimento (esempio)",
+      "fonti_ids": [
+        "f1"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "politica di investimento del Fondo Aurora Seed I incollata dall'utente, approvata il 2026-11-30 (esempio), punto 2 della politica di investimento (esempio)",
+      "data_fonte": "2026-11-30",
+      "fonti": []
+    }
+  ],
+  "documenti": [
+    {
+      "id": "d1",
+      "categoria": "term_sheet",
+      "descrizione": "term sheet del Fondo Aurora Seed I (esempio inventato)",
+      "fornito": true,
+      "status": "VERIFICATO",
+      "note": "documento fornito dall'utente ed esaminato; data_fonte è la data indicata nel documento",
+      "examined": true,
+      "source_ref": "term sheet del Fondo Aurora Seed I fornito dall'utente, datato 2027-06-12 (esempio)",
+      "data_fonte": "2027-06-12",
+      "fonti": []
+    }
+  ],
+  "fonti_da_consultare": [
+    {
+      "id": "f1",
+      "categoria": "documentazione_del_fondo",
+      "descrizione": "politica di investimento del Fondo Aurora Seed I (esempio inventato)",
+      "testo_incollato": true,
+      "riferimento_fonte": "punti 2-3 (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente; data_fonte è la data di approvazione indicata nel testo; esaminato dalla skill",
+      "examined": true,
+      "source_ref": "politica di investimento del Fondo Aurora Seed I incollata dall'utente, approvata il 2026-11-30 (esempio)",
+      "data_fonte": "2026-11-30",
+      "fonti": []
+    }
+  ],
+  "questions": [],
+  "rinvii": [
+    {
+      "skill": "business-investment-due-diligence",
+      "motivo": "la lista di controllo della due diligence richiamata nel term sheet si prepara nella skill dedicata"
+    },
+    {
+      "skill": "business-investment-readiness",
+      "motivo": "i documenti da preparare per gli investitori si elencano nella skill di preparazione"
+    },
+    {
+      "skill": "business-funding-financial-comparator",
+      "motivo": "il confronto dei valori con altri strumenti si fa nella skill di confronto economico"
+    }
+  ],
+  "not_covered": [],
+  "refused": []
+}

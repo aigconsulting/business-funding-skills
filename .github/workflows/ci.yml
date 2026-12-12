@@ -44,6 +44,8 @@ jobs:
         run: python3 scripts/validate_grants.py business-grants/references/example-grants.json
       - name: Validazione della scheda di esempio di business-soft-loans
         run: python3 scripts/validate_soft_loans.py business-soft-loans/references/example-soft-loans.json
+      - name: Validazione della scheda di esempio di business-venture-capital
+        run: python3 scripts/validate_venture_capital.py business-venture-capital/references/example-venture-capital.json
       - name: Vocabolario di stati (skills-core, commit fissato)
         uses: actions/checkout@v4
         with:

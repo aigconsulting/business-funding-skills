@@ -40,7 +40,7 @@ Le fasi costituiscono un percorso **analitico e documentale**, non un processo e
 
 - [`business-grants`](business-grants/SKILL.md) — Scheda di una misura a contributo (fondo perduto, voucher, sovvenzione): spese, intensità, regime, cumulo, anticipazioni, erogazioni, rendicontazione, mantenimento e revoca letti solo nell'avviso incollato o dichiarati, con stanziamento, massimo per impresa, intensità e costo ammissibile come voci distinte; aritmetica solo come tale, nessun contributo calcolato come spettante né dato per acquisito.
 - [`business-soft-loans`](business-soft-loans/SKILL.md) — Scheda di un prestito agevolato: spese finanziabili, importi, quota agevolata e quota bancaria, tassi, durata, preammortamento, rimborso, garanzie, costi, gestore, regime e revoca letti solo nell'avviso incollato o dichiarati; nessuna rata, piano di ammortamento, interesse o risparmio calcolato, nessun prestito dato per approvato, nessun giudizio di convenienza.
-- [`business-venture-capital`](business-venture-capital/SKILL.md) — Ricerca fondi e verifica preliminare di opportunità equity.
+- [`business-venture-capital`](business-venture-capital/SKILL.md) — Registro dei contatti con gli investitori (tipo e fase solo come dichiarati o letti) e delle condizioni di term sheet e documentazione del fondo lette o dichiarate, senza interpretarle; interesse dell'investitore mai come impegno, nessuna valutazione d'impresa o diluizione calcolata, nessun contatto con investitori.
 - [`business-startup-incubation`](business-startup-incubation/SKILL.md) — Programmi di incubazione e accelerazione.
 - [`business-internationalization`](business-internationalization/SKILL.md) — Incentivi e servizi per export e crescita internazionale.
 - [`business-investment-readiness`](business-investment-readiness/SKILL.md) — Preparazione agli investitori, metriche, pitch e cap table.
@@ -91,6 +91,7 @@ Schede di lavoro validate (pilota, lotti 1, 2 e 3): ciascuna skill dei lotti pro
 | `business-closure-obligations` | `python3 scripts/validate_closure_obligations.py business-closure-obligations/references/example-closure-obligations.json` |
 | `business-grants` | `python3 scripts/validate_grants.py business-grants/references/example-grants.json` |
 | `business-soft-loans` | `python3 scripts/validate_soft_loans.py business-soft-loans/references/example-soft-loans.json` |
+| `business-venture-capital` | `python3 scripts/validate_venture_capital.py business-venture-capital/references/example-venture-capital.json` |
 
 Questi controlli verificano struttura, metadati delle skill e forma delle schede. **Non** attestano conformità giuridica, correttezza delle fonti correnti né qualità delle valutazioni prodotte dal modello.
 

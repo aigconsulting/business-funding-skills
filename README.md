@@ -25,7 +25,7 @@ Le fasi costituiscono un percorso **analitico e documentale**, non un processo e
 1. [`business-funding-classifier`](business-funding-classifier/SKILL.md) — Tipologia dello strumento (contributo, prestito agevolato, garanzia, equity, credito d'imposta, accompagnamento, altro) e componenti delle misure ibride, solo come dichiarata o letta; nessun regime di aiuto qualificato dalla skill.
 2. [`business-funding-opportunity-finder`](business-funding-opportunity-finder/SKILL.md) — Registro delle misure indicate dall'utente o lette in un avviso incollato (ente, misura, stato dell'avviso, scadenza letta), senza misure a memoria né raccomandazioni.
 3. [`business-funding-eligibility-checker`](business-funding-eligibility-checker/SKILL.md) — Matrice requisito | prova | documento/sezione | stato, con i requisiti letti solo nell'avviso incollato; esito di lavoro, non giudizio di ammissibilità.
-4. [`business-funding-financial-comparator`](business-funding-financial-comparator/SKILL.md) — Confronto economico di cofinanziamento, flussi, debito e diluizione.
+4. [`business-funding-financial-comparator`](business-funding-financial-comparator/SKILL.md) — Tabella dei valori di più strumenti solo come dichiarati o letti, con aritmetica sui soli valori dichiarati; nessun calcolo di convenienza né raccomandazione.
 5. [`business-project-designer`](business-project-designer/SKILL.md) — Progettazione dell'intervento: contesto, obiettivi, attività, indicatori e budget.
 6. [`business-application-planner`](business-application-planner/SKILL.md) — Pianificazione della candidatura, dei documenti e delle scadenze.
 7. [`business-application-drafter`](business-application-drafter/SKILL.md) — Redazione delle bozze secondo i formulari specifici della misura.
@@ -79,6 +79,7 @@ Schede di lavoro validate (pilota, lotto 1): ciascuna skill del lotto produce un
 | `business-funding-classifier` | `python3 scripts/validate_classifier.py business-funding-classifier/references/example-classifier.json` |
 | `business-funding-opportunity-finder` | `python3 scripts/validate_opportunity_finder.py business-funding-opportunity-finder/references/example-opportunity-finder.json` |
 | `business-funding-eligibility-checker` | `python3 scripts/validate_eligibility_checker.py business-funding-eligibility-checker/references/example-eligibility-checker.json` |
+| `business-funding-financial-comparator` | `python3 scripts/validate_financial_comparator.py business-funding-financial-comparator/references/example-financial-comparator.json` |
 
 Questi controlli verificano struttura, metadati delle skill e forma delle schede. **Non** attestano conformità giuridica, correttezza delle fonti correnti né qualità delle valutazioni prodotte dal modello.
 

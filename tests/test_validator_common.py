@@ -15,6 +15,7 @@ SKILLS = {
     "business-application-planner": ("validate_application_planner", "example-application-planner.json"),
     "business-application-drafter": ("validate_application_drafter", "example-application-drafter.json"),
     "business-application-reviewer": ("validate_application_reviewer", "example-application-reviewer.json"),
+    "business-submission-checker": ("validate_submission_checker", "example-submission-checker.json"),
 }
 # Solo le skill già presenti nel repo (il modulo comune precede le skill nei commit).
 SKILLS = {k: v for k, v in SKILLS.items() if (ROOT / k / "references" / v[1]).is_file()}
@@ -24,6 +25,7 @@ FACT = {"business-funding-opportunity-finder": "finalita", "business-funding-eli
         "business-funding-classifier": "misura", "business-funding-financial-comparator": "fabbisogno",
         "business-project-designer": "soggetto", "business-application-planner": "soggetto",
         "business-application-drafter": "soggetto", "business-application-reviewer": "misura"}
+FACT["business-submission-checker"] = "soggetto"
 
 
 def load(skill):

@@ -30,7 +30,7 @@ Le fasi costituiscono un percorso **analitico e documentale**, non un processo e
 6. [`business-application-planner`](business-application-planner/SKILL.md) — Piano di lavoro della domanda (sezioni, allegati, dichiarazioni, firme, accessi, responsabili dichiarati, termini) con sezioni e termini letti solo nell'avviso incollato o dichiarati; nessuna data calcolata a ritroso né giudizio sui tempi.
 7. [`business-application-drafter`](business-application-drafter/SKILL.md) — Bozze di testo per sezione costruite solo su fatti dichiarati o letti, ogni frase collegata ai fatti che la sostengono, marcatura fissa di bozza da rivedere; nessun dato, cifra o impegno inventato, nessuna promessa di esito né invio.
 8. [`business-application-reviewer`](business-application-reviewer/SKILL.md) — Riscontro della bozza rispetto agli elementi letti nell'avviso incollato: presente, assente o da confermare per elemento, con il punto dell'avviso e della bozza; nessun punteggio, probabilità di finanziamento o giudizio di qualità.
-9. [`business-submission-checker`](business-submission-checker/SKILL.md) — Controlli documentali pre-invio.
+9. [`business-submission-checker`](business-submission-checker/SKILL.md) — Lista di controllo prima dell'invio (allegati, firme, formati, limiti, canale, dichiarazioni) con i controlli letti solo nell'avviso incollato e il riscontro sui file forniti (riscontrato, non riscontrato, dichiarato, da confermare); nessun «pronto per l'invio», nessun invio né firma.
 10. [`business-post-submission-tracker`](business-post-submission-tracker/SKILL.md) — Tracciamento dell'istruttoria e delle comunicazioni ricevute.
 11. [`business-award-contract-manager`](business-award-contract-manager/SKILL.md) — Analisi degli atti di concessione, prestito e investimento.
 12. [`business-execution-reporting`](business-execution-reporting/SKILL.md) — Esecuzione, milestone, spese e rendicontazione documentale.
@@ -84,6 +84,7 @@ Schede di lavoro validate (pilota, lotti 1 e 2): ciascuna skill dei lotti produc
 | `business-application-planner` | `python3 scripts/validate_application_planner.py business-application-planner/references/example-application-planner.json` |
 | `business-application-drafter` | `python3 scripts/validate_application_drafter.py business-application-drafter/references/example-application-drafter.json` |
 | `business-application-reviewer` | `python3 scripts/validate_application_reviewer.py business-application-reviewer/references/example-application-reviewer.json` |
+| `business-submission-checker` | `python3 scripts/validate_submission_checker.py business-submission-checker/references/example-submission-checker.json` |
 
 Questi controlli verificano struttura, metadati delle skill e forma delle schede. **Non** attestano conformità giuridica, correttezza delle fonti correnti né qualità delle valutazioni prodotte dal modello.
 

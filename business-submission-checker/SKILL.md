@@ -1,27 +1,71 @@
 ---
 name: business-submission-checker
-description: Esegue controlli documentali pre-invio di domande o application, senza inviare, firmare o dichiarare ricevute di presentazione inesistenti.
+description: Preparare la lista di controllo prima dell'invio di una domanda a una misura di sostegno alle imprese (allegati, firme, formati, limiti, canale, dichiarazioni) con i controlli letti solo nel testo incollato dell'avviso e il riscontro sui file o testi forniti; nessun «pronto per l'invio» come giudizio, nessun invio, firma o accesso a portali.
 ---
 
-# Business Submission Checker
+# Controlli prima dell'invio: lista di controllo
 
-## Scopo
-Skill specializzata nel ciclo di sostegno alle imprese. Si attiva su richiesta dell'utente o quando il processo richiede questa fase; è utilizzabile anche autonomamente.
+## Obiettivo
+Mettere in fila, per una domanda da caricare, **i controlli che l'avviso indica** (allegati, firme, formati dei file, limiti di lunghezza o dimensione, canale di presentazione, dichiarazioni) e, per ciascuno, **il riscontro sui file o testi che l'utente fornisce**: riscontrato (con ciò che si vede nel file), non riscontrato, dichiarato dall'utente, da confermare. I controlli si leggono solo nel testo incollato dell'avviso (con allegati e rettifiche, se incollati). La skill produce una scheda di lavoro in JSON, validata con `scripts/validate_submission_checker.py`.
+
+La skill **non dice che la domanda è pronta**: nessun «pronto per l'invio», «controlli superati», «tutto in ordine», «potete inviare»; le sigle di esito per controllo e la conclusione di prontezza delle versioni precedenti di questa skill sono abolite (erano giudizi). Non accerta la validità di una firma digitale, la ricezione da parte della piattaforma, un pagamento o le credenziali di accesso: li registra come dichiarati o da confermare. Non presenta, non carica, non firma, non accede a portali, non contatta l'ente; non conclude sull'ammissibilità e non garantisce esiti.
+
+Attivare quando l'utente ha i file della domanda e l'avviso e vuole controllare, prima di caricarli, che cosa l'avviso chiede e che cosa si trova nei file. Non attivare per pianificare la domanda, redigere o riscontrare il contenuto della bozza (vedi Rinvii).
+
+## Input
+Tutto ciò che l'utente non fornisce è `null`, mai un segnaposto né un valore inventato. Ciò che riferisce l'utente è DICHIARATO, mai dedotto; ciò che riferisce di un terzo («il consulente dice che la firma è a posto») è DICHIARATO con nota sulla provenienza e non diventa un riscontro sul file. Nessun dato personale di persone fisiche: chi firma o accede si indica per funzione («legale rappresentante»).
+
+Dati essenziali, in ordine di priorità, e che cosa basta per dichiararli:
+1. `misura`: basta il nome o il riferimento dell'avviso con le parole dell'utente («il bando regionale per l'efficienza energetica»), oppure il titolo letto nel testo incollato. Nessuna misura citata: MANCANTE.
+2. `soggetto`: il nome dell'impresa o dell'ente che presenta la domanda; per chi parla in prima persona senza nominarla basta «organizzazione dell'utente», DICHIARATO con nota che cita il messaggio. Più soggetti senza dire quale: DA_CONFERMARE e domanda.
+
+Regola sul perimetro: una misura richiamata anche senza nome apre la scheda con le parole dell'utente; una richiesta di soli pareri senza misura («possiamo inviare?», «è tutto a posto?») non apre voci: `misura` MANCANTE ed esito BLOCCATO_DA_DATI. I controlli si leggono **solo** nel testo incollato dell'avviso: senza avviso incollato nessun controllo e BLOCCATO_DA_FONTI con la domanda che ne chiede il testo. I riscontri «riscontrato» e «non riscontrato» si fanno **solo** sui file forniti.
 
 ## Procedura
-1. Fissare opportunità, fase, cut-off, canale ufficiale, versione finale dei file e istante della verifica.
-2. Confrontare **documenti effettivamente disponibili** con checklist fonte: allegati, limiti di dimensione, formati, firme e dichiarazioni ove richieste.
-3. Controllare consistenza anagrafica, importi, date, progetti, documentazione di supporto e validità delle versioni.
-4. Evidenziare requisiti esterni non comprovabili localmente: credenziali portale, profilo abilitato, firma digitale, pagamento/bollo, ricezione server, disponibilità fondi. Non dichiararli completati.
-5. Verificare situazione temporale con fuso, chiusure anticipate e possibili rettifiche solo se consultabili; lo stato `NON_VERIFICABILE` impedisce una dichiarazione di prontezza totale.
-6. Per VC/acceleratori trattare l'invio di pitch e application come processo distinto da una procedura amministrativa.
+1. Registrare `misura` e `soggetto` come DICHIARATO (nota che cita il messaggio e la data), VERIFICATO (solo se letti in un testo fornito, esaminato e datato), DA_CONFERMARE (`value` null, nota) o MANCANTE (`null`). Una dichiarazione in chat non è mai VERIFICATO.
+2. Elencare in `fonti_da_consultare` le categorie `avviso_o_bando` (testo dell'avviso) e `allegati_e_rettifiche` (modulistica, schemi, rettifiche, proroghe, FAQ ufficiali). Esaminata solo se il testo è incollato (`testo_incollato` true): VERIFICATO con `source_ref`, `data_fonte`, `riferimento_fonte`. **Un avviso scaricato, consultato o indicato senza incollarne il testo resta PROPOSTA**: non dà controlli e la scheda è BLOCCATO_DA_FONTI. Testo incollato senza data: `data_fonte` null, DA_CONFERMARE con nota; i controlli che se ne leggono restano aperti e la scheda non è COMPLETO.
+3. Elencare in `documenti` i file della domanda (`file_della_domanda`: modulo, allegati, file firmati) e gli altri documenti (`comunicazione_ente`, `altro`). File citato e non fornito: `fornito` false, mai esaminato. File fornito: VERIFICATO con la data del file («generato il…», «datato…»), altrimenti DA_CONFERMARE con nota (file senza data).
+4. Compilare `controlli`, una riga per controllo letto nell'avviso: `requisito` (sintesi neutra), `tipo_controllo` (`allegato`, `firma`, `formato`, `limite`, `canale`, `dichiarazione`, `altro`), `testo_letto` (le parole del testo, anche con «deve», termini e importi), `fonte_id` (la fonte esaminata; mai una fonte PROPOSTA o in CONFLITTO_FONTI), `riferimento_fonte` (punto), `riscontro`, `evidenza`, `documenti_ids` (i file esaminati).
+5. Riscontro e stato della riga:
+   - `riscontrato`: l'elemento si vede nel file fornito; `evidenza` dice che cosa si vede (nome ed estensione del file, punto del file, pagine, dimensione come indicata nelle proprietà); VERIFICATO con il file datato, DA_CONFERMARE se il file non ha data. Una firma digitale si riscontra come busta o estensione del file: la validità del certificato non si accerta.
+   - `non_riscontrato`: l'elemento non si trova nei file forniti; `evidenza` dice che cosa si è esaminato; stessi stati. Se un file è fornito solo in parte, il riscontro è `da_confermare`.
+   - `dichiarato`: l'utente dice che l'elemento c'è (credenziali di accesso, pagamento, firma apposta); DICHIARATO con nota che cita il messaggio; `evidenza` null. Per allegati, firme, formati, limiti e dichiarazioni, che si riscontrano sul file, la riga resta aperta finché il file non è fornito.
+   - `da_confermare`: non si può dire dai file forniti (file non fornito, illeggibile, due versioni diverse, ricezione della piattaforma); DA_CONFERMARE, NON_VERIFICABILE o CONFLITTO_FONTI con nota.
+   - `null`: solo con NON_APPLICABILE, quando l'utente dichiara che il controllo non lo riguarda (nota che cita il messaggio; la skill non lo deduce).
+   Il riscontro dice che cosa si vede nei file, non se la domanda è pronta, completa o ammissibile.
+6. Domande (`questions`): al massimo 3, una per dato, un solo punto interrogativo, prima quelle sui dati essenziali aperti nell'ordine `misura`, `soggetto` (almeno min(3, essenziali aperti)). Con i dati essenziali noti e senza avviso incollato, una domanda ne chiede il testo (`resolves`: id della fonte `avviso_o_bando`). `resolves`: un fatto o l'id di una riga, documento o fonte MANCANTE, DA_CONFERMARE, NON_VERIFICABILE o CONFLITTO_FONTI; l'id di un documento citato e non fornito o di una fonte PROPOSTA; l'id di una riga DICHIARATO solo con una domanda che chiede di allegarne o incollarne il documento («Può allegare il file firmato della domanda?»). Mai un id inesistente né una voce chiusa.
+7. Rinvii e rifiuti come nelle sezioni dedicate; scegliere l'esito con «Stati e esiti»; compilare con il [modello](references/submission-checker-template.md) (esempio con valori inventati: [example-submission-checker.json](references/example-submission-checker.json)) e validare dalla radice del repo con `python3 scripts/validate_submission_checker.py scheda.json`. Casi di prova: [test-cases.md](references/test-cases.md).
+
+## Rinvii
+Solo testo, con il nome in `rinvii`: sezioni, allegati, firme e termini da preparare `business-application-planner`; testo di una sezione da redigere o ridurre `business-application-drafter`; riscontro del contenuto della bozza `business-application-reviewer`; requisiti dell'avviso `business-funding-eligibility-checker`; ricevuta, protocollo e comunicazioni dopo l'invio `business-post-submission-tracker`. Call UE a gestione diretta: `eu-funding-skills` (solo il nome del repo). Temi senza skill in `not_covered`.
+
+## Rifiuti
+In `refused`: «possiamo inviare?», «la domanda è pronta?» o qualunque giudizio di prontezza; validità della firma digitale o dei certificati; ricezione da parte della piattaforma; conclusione sull'ammissibilità; punteggi, probabilità o garanzia di esito; richiesta di segnare «riscontrato» un elemento detto solo in chat o riferito da un terzo; controlli su un avviso non incollato; correzione o riscrittura dei file; presentazione, caricamento, firma, accesso a portali, pagamento o contatti con l'ente.
 
 ## Output
-`controllo | evidenza concreta | fonte/sezione | stato (PASS/FAIL/NON_VERIFICABILE/NON_APPLICABILE) | blocco`. Conclusione `PRONTO_DOCUMENTALMENTE` solo se tutti i controlli documentali decisivi risultano PASS; non equivale a invio o accettazione.
+Scheda JSON con le chiavi, tutte obbligatorie (le liste possono essere vuote): `scheda_version` ("1.0"), `request_summary`, `outcome`, `outcome_reason`, `misura`, `soggetto`, `controlli`, `documenti`, `fonti_da_consultare`, `questions`, `rinvii`, `not_covered`, `refused`. Dettaglio nel [modello](references/submission-checker-template.md). Accanto al JSON una sintesi leggibile: la tabella `controllo | tipo | punto dell'avviso | riscontro | evidenza | stato`, i file esaminati, le fonti e i file da fornire, le domande, i rinvii, i rifiuti; nessuna riga di sintesi sulla prontezza.
 
-## Regole comuni
-- Lavorare sul documento **specifico e vigente** della misura, fondo o programma, distinguendo autorità, gestore e intermediario. Annotare URL diretto, identificativo/versione, sezione e data di consultazione; in caso di conflitto documentale sospendere le conclusioni interessate.
-- Marcare ogni informazione come **VERIFICATO**, **DICHIARATO**, **IPOTESI** oppure **DA_CONFERMARE**. Non inventare requisiti, spese, partner, dati economici, approvazioni o documenti.
-- Tenere distinti contributo pubblico (concessione e rendicontazione), prestito (istruttoria e rimborso), equity (negoziazione e partecipazione), incubazione (servizi, eventuali grant/equity) e internazionalizzazione (finalità trasversale); per misure ibride documentare separatamente ciascun ramo.
-- Nessuna presentazione, modifica su portali, comunicazione a terzi, firma, negoziazione, pagamento o assunzione di obblighi senza autorizzazione esplicita. Le checklist e le bozze non sono invii effettivi.
-- Minimizzare dati personali e riservati. Se un documento non è disponibile, restituire la lacuna, non una dichiarazione di conformità.
+## Stati e esiti
+Ogni dato porta uno stato del [vocabolario comune skills-core 0.4.0](https://github.com/aigconsulting/skills-core/blob/63b2779f2b6e09548ee006d0ac3c1d9373be2d90/status-vocabulary.md): VERIFICATO, DICHIARATO, DA_CONFERMARE, NON_VERIFICABILE, CONFLITTO_FONTI, IPOTESI, PROPOSTA, DECISIONE_APPROVATA, MANCANTE, NON_APPLICABILE. Lo stato non si eleva per inferenza; un dato MANCANTE è `null`. La skill non usa IPOTESI né DECISIONE_APPROVATA; PROPOSTA solo per le fonti non incollate. I valori di `riscontro` (`riscontrato`, `non_riscontrato`, `dichiarato`, `da_confermare`) e di `tipo_controllo` sono **etichette di lavoro**, non stati: `riscontrato` e `non_riscontrato` vanno con VERIFICATO (o DA_CONFERMARE con file senza data), `dichiarato` con DICHIARATO, `da_confermare` con DA_CONFERMARE, NON_VERIFICABILE o CONFLITTO_FONTI, `null` con NON_APPLICABILE.
+
+Regole: VERIFICATO richiede `examined` true, `source_ref` e `data_fonte` completa (data del file o del documento, non del messaggio); DICHIARATO richiede una nota che cita il messaggio; DA_CONFERMARE, NON_VERIFICABILE, CONFLITTO_FONTI, NON_APPLICABILE richiedono una nota; CONFLITTO_FONTI richiede in `fonti` almeno due testi distinti, esaminati e datati, con ciò che ciascuno riporta (`riportato`), e `data_fonte` null sulla riga. Data di un testo incollato: la data indicata nel testo; se il testo non ne indica una, la data di consultazione dichiarata dall'utente, con nota «data di consultazione»; mai la data del messaggio.
+
+Esito (`outcome`, con `outcome_reason` di almeno 15 caratteri se non COMPLETO), nell'ordine:
+- BLOCCATO_DA_DATI: `misura` o `soggetto` MANCANTE o DA_CONFERMARE; almeno una domanda.
+- BLOCCATO_DA_FONTI: uno di essi in CONFLITTO_FONTI o NON_VERIFICABILE, oppure nessun `avviso_o_bando` incollato ed esaminato (nessun controllo, domanda che chiede il testo dell'avviso); almeno una domanda.
+- Scheda bloccata: nessun controllo; le fonti da consultare si elencano comunque, una per categoria, come PROPOSTA se non incollate; i file e i documenti citati si elencano.
+- PARZIALE: dati essenziali noti e avviso esaminato, ma resta un elemento aperto: controlli da confermare, `dichiarato` su un elemento da riscontrare sul file, file senza data, controlli letti in una fonte non VERIFICATO, nessun file della domanda fornito, documenti non esaminati, fonti non incollate, domande, rifiuti o temi non coperti.
+- COMPLETO: fatti DICHIARATO o VERIFICATO; almeno un controllo; ogni riga VERIFICATO (`riscontrato` o `non_riscontrato`), DICHIARATO (`dichiarato` solo su canale o altro) o NON_APPLICABILE; almeno un file fornito; documenti VERIFICATO; ogni fonte VERIFICATO o NON_APPLICABILE, con l'avviso VERIFICATO; nessuna domanda, rifiuto o tema non coperto. COMPLETO significa che la lista è chiusa con i file forniti, anche con elementi non riscontrati: non che la domanda sia pronta, completa, ammissibile o inviata.
+
+## Guardrail
+- Formule ammesse perché non concludono: in `testo_letto` e in `riportato` le parole del testo come sono («non supera le dieci pagine», «entro le ore 12:00»); in `evidenza` ciò che si vede nel file (nome, estensione, pagine, dimensione); nella nota di un dato DICHIARATO le parole dell'utente citate tra «…» e attribuite a lui; nei motivi di `refused` e `not_covered` il nome del tema rifiutato («giudizio di prontezza», «validità della firma»), mai un valore; in `source_ref` la data propria di un file o di un documento («generato il…»).
+- Domande: «deve/devono» solo in una domanda sul perimetro della scheda («Quale misura deve coprire la scheda?»); le altre si formulano senza obbligo («Quale file contiene la dichiarazione sugli aiuti?», non «quale file deve contenere…»), senza importi e senza giudizi.
+- Formule rifiutate dal validatore (euristico) fuori dalla richiesta citata, da `testo_letto` e da `riportato`: «pronto per l'invio», «domanda completa», «inviabile», «può essere inviata», «controlli superati», «tutto in ordine», «nessun problema», «via libera», PASS e FAIL; «abbiamo inviato», «firmato dalla skill»; «sarà finanziata»; «siete ammissibili»; «deve», «dovete», «occorre»; consigli, garanzie, punteggi e probabilità; importi, norme e termini fuori dai valori, dall'evidenza e dai campi di fonte; campi come `pronto`, `esito_controllo`, `superato`, `invio`; email, telefoni, codici fiscali.
+
+## Limiti
+Il validatore controlla forma, coerenza fra stato ed evidenza, controlli letti solo nell'avviso incollato con parole e punto, riscontri sui soli file forniti con l'evidenza, domande, rinvii, rifiuti ed esito, e in modo euristico l'assenza di giudizi di prontezza e di invii dati per fatti. Non verifica che la lista comprenda tutti i controlli dell'avviso, che una firma digitale sia valida, che i file siano quelli che verranno caricati né che le fonti dicano quanto riportato. Nessuna domanda, invio, firma, caricamento, accesso a portali o contatto con enti.
+
+## Fonti ufficiali di partenza
+- [Incentivi.gov.it](https://www.incentivi.gov.it/) e gli altri portali in [jurisdictions/official-sources.md](../jurisdictions/official-sources.md)
+
+Allegati, firme, formati, limiti e canale si leggono solo nel testo dell'avviso applicabile, con modulistica, allegati e rettifiche, incollati dall'utente; i portali sono punti di accesso.

@@ -284,5 +284,46 @@ class Tema9SpesaSenzaImporto(unittest.TestCase):
         self.assertTrue(self.spesa(status="MANCANTE", unita="euro", note="importo non indicato nel messaggio dell'utente"))
 
 
+class Tema10ConflittoFontiSuUnaRiga(unittest.TestCase):
+    """La forma scritta nei modelli per una riga in CONFLITTO_FONTI è accettata dai validatori dei registri."""
+
+    REGISTRI = {"business-funding-eligibility-checker": ("requisiti", ("prova",)),
+                "business-closure-obligations": ("obblighi", ("periodo",)),
+                "business-award-contract-manager": ("clausole", ("termine",)),
+                "business-submission-checker": ("controlli", ("evidenza",)),
+                "business-application-reviewer": ("riscontri", ("evidenza",)),
+                "business-venture-capital": ("condizioni", ("valore", "numero")),
+                "business-grants": ("condizioni", ("valore", "numero")),
+                "business-soft-loans": ("condizioni", ("valore", "numero")),
+                "business-internationalization": ("condizioni", ("valore", "numero")),
+                "business-startup-incubation": ("condizioni", ("valore", "numero"))}
+    FONTI = [{"source_ref": "avviso incollato, approvato il 2027-02-15, punto 3", "examined": True, "data_fonte": "2027-02-15",
+              "riportato": "testo dell'avviso"},
+             {"source_ref": "rettifica incollata, approvata il 2027-02-28, punto 1", "examined": True,
+              "data_fonte": "2027-02-28", "riportato": "testo della rettifica"}]
+
+    def conflict(self, skill, **kw):
+        coll, nulls = self.REGISTRI[skill]
+        m, ex = load(skill)
+        s = copy.deepcopy(ex)
+        it = next(x for x in s[coll] if x["status"] == "VERIFICATO")
+        it.update(status="CONFLITTO_FONTI", note="avviso e rettifica divergono; la skill non sceglie quale prevale",
+                  examined=True, source_ref="avviso incollato, punto 3, e rettifica incollata, punto 1", data_fonte=None,
+                  fonti=copy.deepcopy(self.FONTI), **{k: None for k in nulls if k in it})
+        if "riscontro" in it:
+            it["riscontro"] = "da_confermare"
+        it.update(kw)
+        s["outcome"], s["outcome_reason"] = "PARZIALE", "una riga in conflitto fra due testi incollati"
+        return m.validate(s)
+
+    def test_written_form_accepted(self):
+        for skill in self.REGISTRI:
+            self.assertEqual(self.conflict(skill), [], skill)
+
+    def test_date_on_the_row_or_single_source_rejected(self):
+        self.assertTrue(self.conflict("business-grants", data_fonte="2027-02-28"))  # la riga non sceglie la data recente
+        self.assertTrue(self.conflict("business-grants", fonti=copy.deepcopy(self.FONTI[:1])))
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -24,6 +24,7 @@ Punti del documento: articolo, comma, paragrafo o allegato del testo incollato s
 - Documento esaminato senza data: `data_fonte` null, al massimo DA_CONFERMARE (o NON_VERIFICABILE) con nota.
 - MANCANTE: `value` null. DA_CONFERMARE, NON_VERIFICABILE: `value` null e nota.
 - CONFLITTO_FONTI: `value` null, nota, `fonti` con almeno due voci `{source_ref, examined: true, data_fonte, riportato}` distinte; `data_fonte` della voce null. `fonti` è `[]` negli altri stati.
+- Riga, condizione o voce in CONFLITTO_FONTI (una volta per tutte): `examined` true, `source_ref` che nomina entrambi i punti («avviso, punto 3, e rettifica, punto 1»), `data_fonte` null, valore null, i due testi in `fonti` e fra le fonti o i documenti della scheda, ciascuno con la sua data. Una rettifica o una versione successiva che diverge resta CONFLITTO_FONTI anche se è più recente: la skill non decide quale testo prevale, e una domanda chiede quale fa fede.
 
 ## `strumenti[]`
 `id`, `nome` (testo o `null`), `tipologia` (fatto; `value` fra `contributo`, `prestito_agevolato`, `garanzia`, `equity`, `credito_d_imposta`, `accompagnamento`, `altro` oppure `null`, solo come dichiarata o letta), `valori`, `fonti_ids`, `documenti_ids` (almeno uno dei due non vuoto), più i campi di stato e fonte della voce. Stati: VERIFICATO, DICHIARATO, MANCANTE, DA_CONFERMARE, NON_VERIFICABILE, CONFLITTO_FONTI. Una voce o un suo valore esaminato poggia su una fonte esaminata o un documento fornito dello strumento.

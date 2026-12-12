@@ -325,5 +325,21 @@ class Tema10ConflittoFontiSuUnaRiga(unittest.TestCase):
         self.assertTrue(self.conflict("business-grants", fonti=copy.deepcopy(self.FONTI[:1])))
 
 
+class Tema11DataDellaNotaDichiarato(unittest.TestCase):
+    """La nota DICHIARATO cita il messaggio con la data della conversazione (i messaggi non hanno una data propria)."""
+
+    def test_rule_written_in_every_skill_and_template(self):
+        for skill in SKILLS:
+            tpl = next((ROOT / skill / "references").glob("*template.md")).read_text(encoding="utf-8")
+            for text in ((ROOT / skill / "SKILL.md").read_text(encoding="utf-8"), tpl):
+                self.assertIn("la data della conversazione", text, skill)
+
+    def test_note_still_required(self):
+        e = []
+        vc.check_meta({"status": "DICHIARATO", "note": None, "examined": False, "source_ref": None, "data_fonte": None,
+                       "fonti": []}, "x", e, vc.FACT_STATUSES, True)
+        self.assertTrue(any("data della conversazione" in x for x in e))
+
+
 if __name__ == "__main__":
     unittest.main()

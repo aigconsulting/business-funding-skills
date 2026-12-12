@@ -56,7 +56,8 @@ rimando a titolo, intestazione o frontespizio in source_ref è ammesso; Tema 4, 
 articolo fuori dai campi di fonte, con un messaggio che dice dove spostarli; Tema 5 nel validatore
 dell'internazionalizzazione; Tema 6, durate e importi ammessi dentro la citazione «…» dell'utente nella nota DICHIARATO; Tema 7, verbi di
 perimetro nelle domande con «deve» e domande che chiedono il documento di una voce DICHIARATO; Tema 8, voce
-NON_APPLICABILE per dichiarazione dell'utente letta nel testo (examined true, parole e punto, dato null).
+NON_APPLICABILE per dichiarazione dell'utente letta nel testo (examined true, parole e punto, dato null); Tema 11,
+la data della nota DICHIARATO è quella della conversazione.
 
 NON valuta la correttezza giuridica o economica e NON verifica che le fonti esistano o dicano quanto riportato; i
 controlli sulle formule sono euristici.
@@ -647,7 +648,8 @@ def check_meta(o, label, errs, allowed, has_value, *, value_needs_value=True, id
     elif fonti != []:
         errs.append(f"{label}: fonti ammesse solo con CONFLITTO_FONTI (altrimenti elenco vuoto)")
     if st == "DICHIARATO" and o.get("note") is None:
-        errs.append(f"{label}: DICHIARATO richiede una nota che citi il messaggio dell'utente e la sua data")
+        errs.append(f"{label}: DICHIARATO richiede una nota che citi il messaggio dell'utente e la sua data (la data della "
+                    "conversazione: i messaggi non ne hanno una propria)")
     if st in ("DA_CONFERMARE", "NON_VERIFICABILE", "NON_APPLICABILE", "CONFLITTO_FONTI") and o.get("note") is None:
         errs.append(f"{label}: {st} richiede una nota che ne spieghi il motivo")
     if st == "NON_APPLICABILE" and isinstance(o.get("note"), str) and not re.search(r"\b(messagg\w+|dichiar\w+)", o["note"], re.I):

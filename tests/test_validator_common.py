@@ -19,6 +19,7 @@ SKILLS = {
     "business-post-submission-tracker": ("validate_post_submission_tracker", "example-post-submission-tracker.json"),
     "business-award-contract-manager": ("validate_award_contract_manager", "example-award-contract-manager.json"),
     "business-execution-reporting": ("validate_execution_reporting", "example-execution-reporting.json"),
+    "business-closure-obligations": ("validate_closure_obligations", "example-closure-obligations.json"),
 }
 # Solo le skill già presenti nel repo (il modulo comune precede le skill nei commit).
 SKILLS = {k: v for k, v in SKILLS.items() if (ROOT / k / "references" / v[1]).is_file()}
@@ -32,6 +33,7 @@ FACT["business-submission-checker"] = "soggetto"
 FACT["business-post-submission-tracker"] = "soggetto"
 FACT["business-award-contract-manager"] = "atto"
 FACT["business-execution-reporting"] = "operazione"
+FACT["business-closure-obligations"] = "operazione"
 
 
 def load(skill):

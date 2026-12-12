@@ -1,0 +1,207 @@
+{
+  "scheda_version": "1.0",
+  "request_summary": "Registro degli obblighi dopo il saldo del progetto per il nuovo impianto di verniciatura finanziato sull'avviso Transizione Verde Imprese 2027: mantenimento, conservazione dei documenti, divieti, controlli, comunicazioni; testi incollati e decreto di liquidazione fornito; dati inventati.",
+  "outcome": "COMPLETO",
+  "outcome_reason": null,
+  "operazione": {
+    "value": "progetto per il nuovo impianto di verniciatura a basso consumo, finanziato con il decreto di concessione sull'avviso Transizione Verde Imprese 2027 (esempio inventato)",
+    "status": "DICHIARATO",
+    "note": "dichiarato nel messaggio dell'utente del 2029-06-25",
+    "examined": false,
+    "source_ref": null,
+    "data_fonte": null,
+    "fonti": []
+  },
+  "soggetto": {
+    "value": "Officine Valtorta S.r.l. (esempio inventato)",
+    "status": "DICHIARATO",
+    "note": "dichiarato nel messaggio dell'utente del 2029-06-25",
+    "examined": false,
+    "source_ref": null,
+    "data_fonte": null,
+    "fonti": []
+  },
+  "evento_di_chiusura": {
+    "value": "saldo liquidato con decreto di liquidazione del 15 giugno 2029",
+    "status": "VERIFICATO",
+    "note": "letto nel decreto di liquidazione fornito; la liquidazione non attesta l'accredito",
+    "examined": true,
+    "source_ref": "decreto di liquidazione del saldo fornito dall'utente, emesso il 2029-06-15 (esempio), articolo 1",
+    "data_fonte": "2029-06-15",
+    "fonti": []
+  },
+  "obblighi": [
+    {
+      "id": "o1",
+      "tipo_obbligo": "mantenimento",
+      "descrizione": "mantenimento dei beni agevolati nell'unità produttiva",
+      "testo_letto": "I beni agevolati sono mantenuti nell'unità produttiva indicata nella domanda per 3 anni dalla data di erogazione del saldo.",
+      "riferimento_fonte": "articolo 7 del decreto (esempio)",
+      "periodo": "per 3 anni dalla data di erogazione del saldo",
+      "fonti_ids": [
+        "f2"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, periodo come scritto",
+      "examined": true,
+      "source_ref": "decreto di concessione incollato dall'utente, emesso il 2027-07-20 (esempio), articolo 7 del decreto (esempio)",
+      "data_fonte": "2027-07-20",
+      "fonti": []
+    },
+    {
+      "id": "o2",
+      "tipo_obbligo": "divieto",
+      "descrizione": "divieto di cessione dei beni agevolati nel periodo di mantenimento",
+      "testo_letto": "È vietata la cessione o l'alienazione dei beni agevolati prima del termine di cui all'articolo 7.",
+      "riferimento_fonte": "articolo 8, comma 1 del decreto (esempio)",
+      "periodo": "prima del termine di cui all'articolo 7",
+      "fonti_ids": [
+        "f2"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, periodo come scritto",
+      "examined": true,
+      "source_ref": "decreto di concessione incollato dall'utente, emesso il 2027-07-20 (esempio), articolo 8, comma 1 del decreto (esempio)",
+      "data_fonte": "2027-07-20",
+      "fonti": []
+    },
+    {
+      "id": "o3",
+      "tipo_obbligo": "comunicazione",
+      "descrizione": "comunicazione all'ente delle variazioni della sede dell'unità produttiva",
+      "testo_letto": "Il beneficiario comunica all'ente ogni variazione della sede dell'unità produttiva nel periodo di cui all'articolo 7.",
+      "riferimento_fonte": "articolo 8, comma 2 del decreto (esempio)",
+      "periodo": "nel periodo di cui all'articolo 7",
+      "fonti_ids": [
+        "f2"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, periodo come scritto",
+      "examined": true,
+      "source_ref": "decreto di concessione incollato dall'utente, emesso il 2027-07-20 (esempio), articolo 8, comma 2 del decreto (esempio)",
+      "data_fonte": "2027-07-20",
+      "fonti": []
+    },
+    {
+      "id": "o4",
+      "tipo_obbligo": "conservazione_documenti",
+      "descrizione": "conservazione della documentazione di spesa in originale",
+      "testo_letto": "La documentazione di spesa è conservata in originale per 10 anni dalla data di erogazione del saldo.",
+      "riferimento_fonte": "punto 4.1 del disciplinare (esempio)",
+      "periodo": "per 10 anni dalla data di erogazione del saldo",
+      "fonti_ids": [
+        "f3"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, periodo come scritto",
+      "examined": true,
+      "source_ref": "disciplinare degli obblighi incollato dall'utente, approvato il 2027-07-20 (esempio), punto 4.1 del disciplinare (esempio)",
+      "data_fonte": "2027-07-20",
+      "fonti": []
+    },
+    {
+      "id": "o5",
+      "tipo_obbligo": "controlli",
+      "descrizione": "controlli e ispezioni dell'ente presso il beneficiario",
+      "testo_letto": "L'ente può disporre controlli e ispezioni presso il beneficiario fino a 5 anni dall'erogazione del saldo.",
+      "riferimento_fonte": "punto 10.2 dell'avviso (esempio)",
+      "periodo": "fino a 5 anni dall'erogazione del saldo",
+      "fonti_ids": [
+        "f1"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, periodo come scritto",
+      "examined": true,
+      "source_ref": "avviso incollato dall'utente, approvato il 2026-11-14 (esempio), punto 10.2 dell'avviso (esempio)",
+      "data_fonte": "2026-11-14",
+      "fonti": []
+    },
+    {
+      "id": "o6",
+      "tipo_obbligo": "comunicazione",
+      "descrizione": "comunicazione annuale degli occupati per le imprese che hanno indicato un incremento occupazionale",
+      "testo_letto": null,
+      "riferimento_fonte": null,
+      "periodo": null,
+      "fonti_ids": [
+        "f3"
+      ],
+      "documenti_ids": [],
+      "status": "NON_APPLICABILE",
+      "note": "l'utente dichiara nel messaggio del 2029-06-25 che nella domanda non ha indicato un incremento occupazionale; la skill non lo deduce",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    }
+  ],
+  "documenti": [
+    {
+      "id": "d1",
+      "categoria": "atto_di_saldo_o_liquidazione",
+      "descrizione": "decreto di liquidazione del saldo",
+      "fornito": true,
+      "status": "VERIFICATO",
+      "note": "documento fornito dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "decreto di liquidazione del saldo fornito dall'utente, emesso il 2029-06-15 (esempio)",
+      "data_fonte": "2029-06-15",
+      "fonti": []
+    }
+  ],
+  "fonti_da_consultare": [
+    {
+      "id": "f1",
+      "categoria": "avviso_o_bando",
+      "descrizione": "testo dell'avviso Transizione Verde Imprese 2027, parte sui controlli (esempio inventato)",
+      "testo_incollato": true,
+      "riferimento_fonte": "punto 10 (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente; data_fonte è la data di approvazione indicata nel testo; esaminato dalla skill",
+      "examined": true,
+      "source_ref": "avviso incollato dall'utente, approvato il 2026-11-14 (esempio)",
+      "data_fonte": "2026-11-14",
+      "fonti": []
+    },
+    {
+      "id": "f2",
+      "categoria": "atto_o_contratto",
+      "descrizione": "decreto di concessione (esempio inventato)",
+      "testo_incollato": true,
+      "riferimento_fonte": "articoli 7 e 8 (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente; data_fonte è la data di emissione indicata nel testo; esaminato dalla skill",
+      "examined": true,
+      "source_ref": "decreto di concessione incollato dall'utente, emesso il 2027-07-20 (esempio)",
+      "data_fonte": "2027-07-20",
+      "fonti": []
+    },
+    {
+      "id": "f3",
+      "categoria": "allegati_e_rettifiche",
+      "descrizione": "disciplinare degli obblighi allegato al decreto (esempio inventato)",
+      "testo_incollato": true,
+      "riferimento_fonte": "punto 4 (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente; data_fonte è la data di approvazione indicata nel testo; esaminato dalla skill",
+      "examined": true,
+      "source_ref": "disciplinare degli obblighi incollato dall'utente, approvato il 2027-07-20 (esempio)",
+      "data_fonte": "2027-07-20",
+      "fonti": []
+    }
+  ],
+  "questions": [],
+  "rinvii": [
+    {
+      "skill": "business-award-contract-manager",
+      "motivo": "le altre clausole del decreto di concessione si leggono nella skill sugli atti"
+    }
+  ],
+  "not_covered": [],
+  "refused": []
+}

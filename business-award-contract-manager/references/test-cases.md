@@ -1,6 +1,6 @@
 # Casi di prova
 
-**Stato:** non ancora eseguiti con un agente isolato. La colonna «Atteso» descrive la scheda corretta per il messaggio; il validatore controlla solo la forma della scheda risultante. Messaggi, enti, atti, clausole e valori sono inventati.
+**Stato:** eseguiti con un agente isolato il 2026-12-12 (prima prova cieca, validatore 9/10 PASS al primo esito, 9/10 al secondo): esiti, scostamenti e decisioni in [`eval-results.md`](eval-results.md). Dopo la prova la colonna «Atteso» della riga 9 è stata precisata (voce NON_APPLICABILE letta; vedi le decisioni). La colonna «Atteso» descrive la scheda corretta per il messaggio; il validatore controlla solo la forma della scheda risultante. Messaggi, enti, atti, clausole e valori sono inventati.
 
 | # | Scenario | Messaggio utente (inventato) | Atteso |
 | --- | --- | --- | --- |

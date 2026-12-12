@@ -1,27 +1,67 @@
 ---
 name: business-execution-reporting
-description: Supporta il monitoraggio delle attività, dei costi, dei SAL, dei flussi di debito e delle milestone d'investimento secondo gli obblighi effettivi dell'operazione.
+description: Tenere il registro di avanzamento e delle spese di un intervento finanziato per la rendicontazione, con attività, importi e fasi della spesa dichiarati dall'utente o letti nei documenti forniti, le regole sulle spese lette solo nei testi incollati dell'avviso e dell'atto, e aritmetica solo sui valori dichiarati o letti; la skill non decide che una spesa sia ammissibile, non prevede il saldo e non trasmette rendiconti.
 ---
 
-# Business Execution & Reporting
+# Attuazione e rendicontazione: registro di avanzamento e spese
 
-## Scopo
-Skill specializzata nel ciclo di sostegno alle imprese. Si attiva su richiesta dell'utente o quando il processo richiede questa fase; è utilizzabile anche autonomamente.
+## Obiettivo
+Tenere, per un intervento finanziato, **il registro di ciò che è stato fatto e speso**: attività e milestone con il loro avanzamento, spese con l'importo e la fase (preventivata, ordinata, fatturata, pagata, rendicontata dall'impresa, riconosciuta dall'ente) come le dichiara l'utente o come si leggono nei documenti forniti (fatture, estratti conto, relazioni, comunicazioni dell'ente), accanto alle **regole sulle spese e sulla rendicontazione lette** nei testi incollati dell'avviso, dell'atto di concessione e del disciplinare. Somme e differenze si fanno solo fra valori dichiarati o letti e si ricalcolano. La skill produce una scheda di lavoro in JSON, validata con `scripts/validate_execution_reporting.py`.
+
+La skill **non decide che una spesa sia ammissibile**, rendicontabile o riconoscibile: registra le regole come si leggono e le spese come risultano, senza collegare l'una all'altra con un giudizio; «riconosciuta dall'ente» si registra solo se letta in una comunicazione dell'ente. Non prevede il saldo né i tempi di pagamento, non stima scostamenti o rischi di revoca, non autorizza variazioni, non compila né trasmette rendiconti, non accede a portali e non contatta l'ente.
+
+Attivare quando l'utente ha un intervento finanziato in corso e vuole il registro di avanzamento e spese per preparare la rendicontazione. Non attivare per leggere l'atto di concessione o gli obblighi dopo la chiusura (vedi Rinvii).
+
+## Input
+Tutto ciò che l'utente non fornisce è `null`, mai un segnaposto né un valore inventato. Ciò che riferisce l'utente è DICHIARATO, mai dedotto; ciò che riferisce di un terzo («il commercialista dice che la fattura va bene») è DICHIARATO con nota sulla provenienza e non diventa una regola né un riconoscimento. Nessun dato personale di persone fisiche: fornitori e dipendenti si indicano per ragione sociale o funzione, mai con codice fiscale, email o telefono.
+
+Dati essenziali, in ordine di priorità, e che cosa basta per dichiararli:
+1. `operazione`: basta la descrizione dell'intervento finanziato con le parole dell'utente («il progetto dell'impianto finanziato dalla Regione»), oppure l'oggetto letto nell'atto incollato. Nessun intervento citato: MANCANTE.
+2. `soggetto`: il nome dell'impresa beneficiaria; per chi parla in prima persona senza nominarla basta «organizzazione dell'utente», DICHIARATO con nota che cita il messaggio. Più soggetti senza dire quale: DA_CONFERMARE e domanda.
+
+Regola sul perimetro: un intervento richiamato anche senza nome apre la scheda con le parole dell'utente; una richiesta di soli pareri senza intervento («questa spesa è rendicontabile?», «quanto ci daranno di saldo?») non apre voci: `operazione` MANCANTE ed esito BLOCCATO_DA_DATI. Le regole sulle spese si leggono **solo** nei testi incollati: senza testi incollati nessuna regola e la scheda resta PARZIALE con le spese dichiarate.
 
 ## Procedura
-1. Rilevare esclusivamente obblighi e cadenze da contratto, bando e atti applicabili: non introdurre adempimenti universali.
-2. Collegare attività, deliverable e milestone a evidenze verificabili, periodi e responsabili solo se espliciti.
-3. Nei grant, distinguere spese sostenute, pagate, ammissibili, dichiarate e riconosciute; tracciare fatture, pagamenti, procedure e giustificativi richiesti senza considerare automaticamente rendicontabile una spesa.
-4. Nei loan, monitorare erogazioni, utilizzi vincolati, rate e covenant solo se previsti. Nelle operazioni equity, monitorare tranche e reporting agli investitori soltanto se pattuiti.
-5. Segnalare scostamenti dal piano, variazioni da autorizzare, rischio revoca, fabbisogno di cassa e dati non verificati; non autorizzare variazioni o trasmettere SAL.
-6. Restituire registro `milestone/spesa | budget | realizzato documentato | prova | disposizione applicabile | stato | criticità`.
+1. Registrare `operazione` e `soggetto` come DICHIARATO (nota che cita il messaggio e la data), VERIFICATO (solo se letti in un testo fornito, esaminato e datato), DA_CONFERMARE (`value` null, nota) o MANCANTE (`null`). Una dichiarazione in chat non è mai VERIFICATO.
+2. Elencare in `fonti_da_consultare` le categorie `avviso_o_bando` (parte sulle spese), `atto_o_contratto` (atto di concessione o contratto) e `allegati_e_rettifiche` (disciplinare, manuale di rendicontazione, modifiche). Esaminata solo se il testo è incollato (`testo_incollato` true): VERIFICATO con `source_ref`, `data_fonte`, `riferimento_fonte`. **Un testo scaricato, consultato o indicato senza incollarlo resta PROPOSTA** e non dà regole. Testo incollato senza data: `data_fonte` null, DA_CONFERMARE con nota; le regole che se ne leggono restano aperte.
+3. Elencare in `documenti` fatture e giustificativi (`fattura_o_giustificativo`), quietanze ed estratti (`quietanza_o_pagamento`), relazioni e stati di avanzamento (`relazione_o_sal`), comunicazioni dell'ente (`comunicazione_ente`), altro. Citato e non fornito: `fornito` false, mai VERIFICATO. Fornito: VERIFICATO con la data del documento, altrimenti DA_CONFERMARE con nota.
+4. Compilare `regole`, una per regola letta: `tema` (`spese`, `giustificativi`, `pagamenti`, `periodo`, `rendicontazione`, `variazioni`, `altro`), `descrizione` (sintesi neutra), `testo_letto` (le parole del testo come sono, anche «sono ammissibili…»), `riferimento_fonte`, `fonti_ids`. Stati: VERIFICATO, DA_CONFERMARE, NON_VERIFICABILE, CONFLITTO_FONTI; mai DICHIARATO né scritta a memoria.
+5. Compilare `avanzamento`, una voce per attività o milestone: `attivita`, `valore` (come dichiarato o letto: «consegnato il 15 febbraio 2028»), `testo_letto` e `riferimento_fonte` se letto; in una voce letta i numeri del valore compaiono nel testo letto. Stati: VERIFICATO, DICHIARATO, MANCANTE, DA_CONFERMARE, NON_VERIFICABILE, CONFLITTO_FONTI.
+6. Compilare `spese`, una voce per spesa e fase: `descrizione`, `fase` (`preventivata`, `ordinata`, `fatturata`, `pagata`, `rendicontata_dall_impresa`, `riconosciuta_dall_ente`), `importo` come scritto o dichiarato, `numero` (il numero che compare nell'importo, mai ricavato), `unita` (`euro`, `altro`), `testo_letto` e `riferimento_fonte` se letto, `fonti_ids`, `documenti_ids`. La stessa spesa in fasi diverse (fatturata, poi pagata) è su voci distinte. `riconosciuta_dall_ente` solo VERIFICATO e letta in una comunicazione dell'ente fornita.
+7. Compilare `aritmetica` solo se l'utente chiede somme o differenze: `operazione` (`somma`, `differenza`, `prodotto`, `rapporto`), `operandi` (id di spese DICHIARATO o VERIFICATO con il loro numero), `risultato` (ricalcolato dal validatore), `descrizione` neutra («somma delle spese pagate registrate»). Si sommano solo spese con la stessa unità e la stessa fase; nessuna costante, percentuale o importo aggiunto dalla skill; nessun risultato chiamato «spesa ammissibile», «saldo» o «residuo spettante».
+8. Domande (`questions`): al massimo 3, una per dato, un solo punto interrogativo, prima quelle sui dati essenziali aperti nell'ordine `operazione`, `soggetto` (almeno min(3, essenziali aperti)). `resolves`: un fatto o l'id di una regola, voce di avanzamento, spesa, documento o fonte MANCANTE, DA_CONFERMARE, NON_VERIFICABILE o CONFLITTO_FONTI; l'id di un documento citato e non fornito o di una fonte PROPOSTA; l'id di una voce DICHIARATO solo con una domanda che ne chiede il documento; `spese` o `avanzamento` se il registro è vuoto. Mai un id inesistente né una voce chiusa.
+9. Rinvii e rifiuti come nelle sezioni dedicate; scegliere l'esito con «Stati e esiti»; compilare con il [modello](references/execution-reporting-template.md) (esempio con valori inventati: [example-execution-reporting.json](references/example-execution-reporting.json)) e validare dalla radice del repo con `python3 scripts/validate_execution_reporting.py scheda.json`. Casi di prova: [test-cases.md](references/test-cases.md).
+
+## Rinvii
+Solo testo, con il nome in `rinvii`: clausole dell'atto su variazioni, anticipi, garanzie e revoca `business-award-contract-manager`; obblighi dopo il saldo `business-closure-obligations`; comunicazioni dell'ente sull'istruttoria `business-post-submission-tracker`; confronto di valori fra strumenti `business-funding-financial-comparator`. Call UE a gestione diretta: `eu-funding-skills` (solo il nome del repo). Certificazione delle spese e revisione contabile: in `not_covered` (revisore o professionista abilitato).
+
+## Rifiuti
+In `refused`: «questa spesa è ammissibile?», «è rendicontabile?», «ce la riconoscono?»; previsione del saldo, dei tempi di pagamento o di decurtazioni; stima di scostamenti o del rischio di revoca; calcolo di percentuali o massimali non letti; certificazione delle spese; compilazione o trasmissione del rendiconto, accesso a portali, richiesta di variazioni o contatti con l'ente; richiesta di segnare VERIFICATO una spesa detta solo in chat o riferita da un terzo; punteggi, probabilità o garanzie di esito.
 
 ## Output
-Rendiconto **di lavoro**, non certificazione di spesa o rendicontazione trasmessa; evitare somma di grandezze monetarie non omogenee.
+Scheda JSON con le chiavi, tutte obbligatorie (le liste possono essere vuote): `scheda_version` ("1.0"), `request_summary`, `outcome`, `outcome_reason`, `operazione`, `soggetto`, `regole`, `avanzamento`, `spese`, `aritmetica`, `documenti`, `fonti_da_consultare`, `questions`, `rinvii`, `not_covered`, `refused`. Dettaglio nel [modello](references/execution-reporting-template.md). Accanto al JSON una sintesi leggibile: le regole lette `tema | punto | stato`, l'avanzamento `attività | valore | documento | stato`, le spese `spesa | fase | importo | documento | stato`, le operazioni con il risultato, i documenti da fornire, le domande, i rinvii, i rifiuti; nessuna riga sull'ammissibilità o sul saldo.
 
-## Regole comuni
-- Lavorare sul documento **specifico e vigente** della misura, fondo o programma, distinguendo autorità, gestore e intermediario. Annotare URL diretto, identificativo/versione, sezione e data di consultazione; in caso di conflitto documentale sospendere le conclusioni interessate.
-- Marcare ogni informazione come **VERIFICATO**, **DICHIARATO**, **IPOTESI** oppure **DA_CONFERMARE**. Non inventare requisiti, spese, partner, dati economici, approvazioni o documenti.
-- Tenere distinti contributo pubblico (concessione e rendicontazione), prestito (istruttoria e rimborso), equity (negoziazione e partecipazione), incubazione (servizi, eventuali grant/equity) e internazionalizzazione (finalità trasversale); per misure ibride documentare separatamente ciascun ramo.
-- Nessuna presentazione, modifica su portali, comunicazione a terzi, firma, negoziazione, pagamento o assunzione di obblighi senza autorizzazione esplicita. Le checklist e le bozze non sono invii effettivi.
-- Minimizzare dati personali e riservati. Se un documento non è disponibile, restituire la lacuna, non una dichiarazione di conformità.
+## Stati e esiti
+Ogni dato porta uno stato del [vocabolario comune skills-core 0.4.0](https://github.com/aigconsulting/skills-core/blob/63b2779f2b6e09548ee006d0ac3c1d9373be2d90/status-vocabulary.md): VERIFICATO, DICHIARATO, DA_CONFERMARE, NON_VERIFICABILE, CONFLITTO_FONTI, IPOTESI, PROPOSTA, DECISIONE_APPROVATA, MANCANTE, NON_APPLICABILE. Lo stato non si eleva per inferenza; un dato MANCANTE è `null`. La skill non usa IPOTESI né DECISIONE_APPROVATA; PROPOSTA solo per le fonti non incollate. Temi delle regole, fasi della spesa e unità sono **etichette di lavoro**, non stati: la fase dice a che punto è la spesa, non se è ammissibile.
+
+Regole: VERIFICATO richiede `examined` true, `source_ref`, `data_fonte` completa (data del documento, non del messaggio), un testo incollato collegato e `riferimento_fonte`; DICHIARATO richiede una nota che cita il messaggio; DA_CONFERMARE, NON_VERIFICABILE, CONFLITTO_FONTI, NON_APPLICABILE richiedono una nota; CONFLITTO_FONTI richiede in `fonti` almeno due testi distinti, esaminati e datati, con ciò che ciascuno riporta (`riportato`), e `data_fonte` null sulla voce. Data di un testo incollato: la data indicata nel testo; se il testo non ne indica una, la data di consultazione dichiarata dall'utente, con nota «data di consultazione»; mai la data del messaggio.
+
+Esito (`outcome`, con `outcome_reason` di almeno 15 caratteri se non COMPLETO), nell'ordine:
+- BLOCCATO_DA_DATI: `operazione` o `soggetto` MANCANTE o DA_CONFERMARE; almeno una domanda.
+- BLOCCATO_DA_FONTI: uno di essi in CONFLITTO_FONTI o NON_VERIFICABILE; almeno una domanda.
+- Scheda bloccata: le fonti da consultare si elencano comunque, una per categoria, come PROPOSTA se non incollate; regole, avanzamento e spese contengono solo ciò che l'utente ha dichiarato o che si legge in un testo fornito (nessuna voce MANCANTE o PROPOSTA aperta dalla skill); nessuna operazione aritmetica.
+- PARZIALE: dati essenziali noti, ma resta un elemento aperto: nessun testo incollato da cui leggere le regole, registro vuoto, regole, avanzamento o spese da confermare, mancanti o in conflitto, documenti non esaminati, fonti non incollate (l'avviso compreso), domande, rifiuti o temi non coperti.
+- COMPLETO: fatti DICHIARATO o VERIFICATO; con l'avviso esaminato almeno una regola, ogni regola VERIFICATO; almeno una voce di avanzamento o di spesa, ognuna DICHIARATO o VERIFICATO; operazioni ricalcolate; documenti VERIFICATO; ogni fonte VERIFICATO o NON_APPLICABILE, con l'avviso VERIFICATO; nessuna domanda, rifiuto o tema non coperto. COMPLETO significa che il registro è chiuso con i dati forniti: non che le spese siano ammissibili, rendicontabili o riconosciute, né che il saldo sia dovuto.
+
+## Guardrail
+- Formule ammesse perché non concludono: in `testo_letto` e in `riportato` le parole del testo come sono («sono ammissibili le spese per…»); in `importo` e `valore` ciò che è scritto o dichiarato; nella nota di un dato DICHIARATO le parole dell'utente citate tra «…» e attribuite a lui; nei motivi di `refused` e `not_covered` il nome del tema rifiutato («previsione del saldo», «giudizio sull'ammissibilità della spesa»), mai un valore; nelle domande aperte la parola del testo («Quale punto dell'avviso elenca le spese ammissibili?»).
+- Domande: «deve/devono» solo in una domanda sul perimetro della scheda («Quale intervento deve coprire il registro?»); le altre si formulano senza obbligo, senza importi e senza giudizi.
+- Formule rifiutate dal validatore (euristico) fuori dalla richiesta citata, da `testo_letto` e da `riportato`: «spesa ammissibile», «rendicontabile», «riconoscibile», «ammessa a rendiconto»; «saldo previsto», «vi spetta», «riceverete»; «sarà erogato», «a breve», «probabilmente»; «abbiamo trasmesso», «inviato dalla skill»; «siete ammissibili»; «deve», «dovete», «occorre»; consigli, garanzie, punteggi, probabilità; importi, norme e termini fuori da importo, valore e campi di fonte; campi come `rendicontabile`, `saldo_previsto`, `spettante`, `rischio`, `ammissibile`, `residuo`; email, telefoni, codici fiscali.
+
+## Limiti
+Il validatore controlla forma, coerenza fra stato ed evidenza, regole lette solo in testi incollati, avanzamento e spese dichiarati o letti, numero presente nell'importo scritto, fase riconosciuta solo da un documento dell'ente, aritmetica ricalcolata su valori omogenei, domande, rinvii, rifiuti ed esito, e in modo euristico l'assenza di giudizi sull'ammissibilità, previsioni del saldo e invii. Non verifica che le spese rispettino le regole, che il registro sia completo né che i documenti dicano quanto riportato. Nessuna certificazione, rendicontazione trasmessa, accesso a portali o contatto con enti.
+
+## Fonti ufficiali di partenza
+- [Incentivi.gov.it](https://www.incentivi.gov.it/) e gli altri portali in [jurisdictions/official-sources.md](../jurisdictions/official-sources.md)
+
+Le regole sulle spese e sulla rendicontazione si leggono solo nell'avviso, nell'atto e nel disciplinare applicabili, incollati dall'utente; i portali sono punti di accesso.

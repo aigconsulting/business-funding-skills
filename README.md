@@ -33,7 +33,7 @@ Le fasi costituiscono un percorso **analitico e documentale**, non un processo e
 9. [`business-submission-checker`](business-submission-checker/SKILL.md) — Lista di controllo prima dell'invio (allegati, firme, formati, limiti, canale, dichiarazioni) con i controlli letti solo nell'avviso incollato e il riscontro sui file forniti (riscontrato, non riscontrato, dichiarato, da confermare); nessun «pronto per l'invio», nessun invio né firma.
 10. [`business-post-submission-tracker`](business-post-submission-tracker/SKILL.md) — Registro cronologico degli eventi dopo l'invio (protocollo, richieste di integrazione, risposte dell'impresa, comunicazioni dell'ente, graduatorie, provvedimenti) con date lette nei documenti forniti o dichiarate e termini dell'ente come scritti; nessun termine calcolato, nessuna previsione di esito o tempi, nessuna risposta all'ente redatta come inviata.
 11. [`business-award-contract-manager`](business-award-contract-manager/SKILL.md) — Registro delle clausole di un atto di concessione, contratto, term sheet o accordo (scadenze, garanzie, condizioni sospensive, vincoli, obblighi, erogazioni, revoca) letti solo nel testo incollato, con il punto dell'atto e il termine come scritto; nessuna interpretazione giuridica, nessuna accettazione o firma.
-12. [`business-execution-reporting`](business-execution-reporting/SKILL.md) — Esecuzione, milestone, spese e rendicontazione documentale.
+12. [`business-execution-reporting`](business-execution-reporting/SKILL.md) — Registro di avanzamento e spese per la rendicontazione, con attività, importi e fasi della spesa dichiarati o letti nei documenti forniti, regole sulle spese lette solo nei testi incollati e aritmetica solo sui valori dichiarati o letti; nessuna spesa dichiarata ammissibile dalla skill, nessuna previsione del saldo.
 13. [`business-closure-obligations`](business-closure-obligations/SKILL.md) — Chiusura dell'intervento e verifica degli obblighi successivi.
 
 ### 7 skill specialistiche
@@ -87,6 +87,7 @@ Schede di lavoro validate (pilota, lotti 1 e 2): ciascuna skill dei lotti produc
 | `business-submission-checker` | `python3 scripts/validate_submission_checker.py business-submission-checker/references/example-submission-checker.json` |
 | `business-post-submission-tracker` | `python3 scripts/validate_post_submission_tracker.py business-post-submission-tracker/references/example-post-submission-tracker.json` |
 | `business-award-contract-manager` | `python3 scripts/validate_award_contract_manager.py business-award-contract-manager/references/example-award-contract-manager.json` |
+| `business-execution-reporting` | `python3 scripts/validate_execution_reporting.py business-execution-reporting/references/example-execution-reporting.json` |
 
 Questi controlli verificano struttura, metadati delle skill e forma delle schede. **Non** attestano conformità giuridica, correttezza delle fonti correnti né qualità delle valutazioni prodotte dal modello.
 

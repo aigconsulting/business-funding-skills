@@ -2,6 +2,8 @@
 
 La scheda è un file JSON validato con `python3 scripts/validate_investment_readiness.py scheda.json` (dalla radice del repo). Tutte le chiavi sono obbligatorie; ciò che l'utente non fornisce è `null` (mai «non indicato», «n.d.», «TBD», «da definire», «ignoto», «unknown», «-»): il rifiuto dei segnaposto vale per il valore intero del campo. Nessun dato personale: soci, fondatori e dipendenti si indicano per ruolo. La scheda non assegna punteggi né livelli di preparazione, non giudica l'investibilità o la qualità dei documenti e non invia nulla.
 
+Punti del documento: articolo, comma, paragrafo o allegato del testo incollato si scrivono solo in `source_ref` o `riferimento_fonte`; nelle note niente numeri di articolo (nota «letti nel regolamento incollato», `source_ref` «regolamento incollato, approvato il…, articolo 1»).
+
 ## Livello superiore
 
 | Campo | Contenuto |

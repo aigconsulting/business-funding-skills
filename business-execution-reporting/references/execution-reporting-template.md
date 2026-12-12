@@ -2,6 +2,8 @@
 
 La scheda è un file JSON validato con `python3 scripts/validate_execution_reporting.py scheda.json` (dalla radice del repo). Tutte le chiavi sono obbligatorie; ciò che l'utente non fornisce è `null` (mai «non indicato», «n.d.», «TBD», «da definire», «ignoto», «unknown», «-»): il rifiuto dei segnaposto vale per il valore intero del campo. Nessun dato personale: fornitori per ragione sociale, persone per funzione. La scheda non decide che una spesa sia ammissibile, non prevede il saldo e non trasmette rendiconti.
 
+Punti del documento: articolo, comma, paragrafo o allegato del testo incollato si scrivono solo in `source_ref` o `riferimento_fonte`; nelle note niente numeri di articolo (nota «letti nel regolamento incollato», `source_ref` «regolamento incollato, approvato il…, articolo 1»).
+
 ## Livello superiore
 
 | Campo | Contenuto |

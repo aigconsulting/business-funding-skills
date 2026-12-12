@@ -52,7 +52,8 @@ Correzioni dopo la prima prova cieca (2026-12-12), una per tema: Tema 1, nei mot
 `not_covered` il NOME del tema rifiutato è ammesso anche in elenco (strip_topic_names), mai un valore (TOPIC_VALUE) né una
 formula con cui la skill promette, consiglia o giudica; Tema 2, stessa regola in `outcome_reason`; Tema 3, per il
 solo dato che identifica la misura o il documento (IDENTITY_FACTS e voci-nome di misure, strumenti, programmi) il
-rimando a titolo, intestazione o frontespizio in source_ref è ammesso.
+rimando a titolo, intestazione o frontespizio in source_ref è ammesso; Tema 4, regola invariata sui numeri di
+articolo fuori dai campi di fonte, con un messaggio che dice dove spostarli.
 
 NON valuta la correttezza giuridica o economica e NON verifica che le fonti esistano o dicano quanto riportato; i
 controlli sulle formule sono euristici.
@@ -509,7 +510,9 @@ def check_forbidden(doc, extra_key_parts=(), extra_merit=(), extra_text_checks=(
         if not _is_source_text(path) and not refusal and not loose:
             if NORM_RE.search(s):
                 errs.append("norma, articolo, allegato o regolamento citato fuori da un campo di fonte (source_ref, "
-                            f"riferimento_fonte, riportato, testo_letto): scrivere in modo neutro in {path}: '{s[:60]}'")
+                            "riferimento_fonte, riportato, testo_letto): il punto del documento incollato («articolo 1») va "
+                            "in source_ref o riferimento_fonte; qui si scrive in modo neutro («letti nel regolamento "
+                            f"incollato») in {path}: '{s[:60]}'")
             if TERM_RE.search(s):
                 errs.append(f"termine in ore, giorni, mesi o anni fuori da un campo di fonte in {path}: '{s[:60]}'")
         if not _is_source_text(path) and not refusal:

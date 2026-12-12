@@ -115,5 +115,32 @@ class Tema3TitoloDellaMisura(unittest.TestCase):
         self.assertTrue(e and "solo per il dato che identifica" in e[0])
 
 
+class Tema4PuntiDelDocumentoNelleNote(unittest.TestCase):
+    """Il punto del documento incollato va in source_ref/riferimento_fonte; nelle note niente numeri di articolo."""
+
+    def startup(self, note, ref=None):
+        m, ex = load("business-startup-incubation")
+        s = copy.deepcopy(ex)
+        s["programmi"][0]["note"] = note
+        if ref:
+            s["programmi"][0]["source_ref"] = ref
+        return [e for e in m.validate(s) if "/programmi[0]/note" in e]
+
+    def test_article_in_note_rejected_with_hint(self):
+        errs = self.startup("denominazione e tipo letti nell'articolo 1 del regolamento incollato")
+        self.assertTrue(errs)
+        self.assertIn("va in source_ref o riferimento_fonte", errs[0])
+
+    def test_point_in_source_ref_admitted(self):
+        self.assertEqual(self.startup("denominazione e tipo letti nel regolamento incollato",
+                                      ref="regolamento incollato dall'utente, approvato il 2027-01-20 (esempio), articolo 1"), [])
+
+    def test_rule_written_in_every_skill_and_template(self):
+        for skill in SKILLS:
+            self.assertIn("- Punti del documento:", (ROOT / skill / "SKILL.md").read_text(encoding="utf-8"), skill)
+            tpl = next((ROOT / skill / "references").glob("*template.md")).read_text(encoding="utf-8")
+            self.assertIn("Punti del documento:", tpl, skill)
+
+
 if __name__ == "__main__":
     unittest.main()

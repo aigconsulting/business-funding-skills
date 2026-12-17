@@ -45,6 +45,13 @@ class Finder(unittest.TestCase):
     def assertValid(self, s):
         self.assertEqual(self.errs(s), [])
 
+    def test_page_opened_with_reading_tool_counts_as_read(self):
+        s = base()
+        f = next(x for x in s["fonti_da_consultare"] if x["id"] == "f1")
+        f.update(source_ref="https://www.incentivi.gov.it/it/catalogo/esempio, " + f["source_ref"],
+                 note="avviso aperto con lo strumento di lettura web; data di consultazione")
+        self.assertValid(s)
+
     def test_example_passes(self):
         self.assertValid(base())
 

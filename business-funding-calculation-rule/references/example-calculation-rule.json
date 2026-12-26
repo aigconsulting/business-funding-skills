@@ -1,0 +1,22 @@
+{
+  "scheda_version": "1.0",
+  "misura": "Fondo Esempio Macchinari (misura inventata)",
+  "outcome": "COMPLETO",
+  "outcome_reason": "",
+  "caso": "Investimento ordinario di una piccola impresa",
+  "beneficio": "contributo totale",
+  "regola": "Il contributo è pari agli interessi di un finanziamento convenzionale di quattro anni, a rate trimestrali posticipate, di importo uguale all'investimento.",
+  "valori": [
+    { "nome": "investimento", "etichetta": "Investimento", "valore": 200000, "unita": "€", "origine": "impresa", "fonte": "", "citazione": "" },
+    { "nome": "tasso", "etichetta": "Tasso annuo convenzionale", "valore": 3.2, "unita": "%", "origine": "fonte", "fonte": "S1", "citazione": "al tasso d'interesse annuo del 3,2 per cento per gli investimenti ordinari" },
+    { "nome": "anni", "etichetta": "Durata convenzionale", "valore": 4, "unita": "anni", "origine": "fonte", "fonte": "S1", "citazione": "un finanziamento della durata di quattro anni e di importo uguale all'investimento" },
+    { "nome": "rate_anno", "etichetta": "Rate all'anno", "valore": 4, "unita": "rate all'anno", "origine": "fonte", "fonte": "S2", "citazione": "piano di ammortamento convenzionale con rate trimestrali posticipate" },
+    { "nome": "massimo", "etichetta": "Investimento massimo", "valore": 1500000, "unita": "€", "origine": "fonte", "fonte": "S1", "citazione": "investimenti di importo non superiore a 1,5 milioni di euro" }
+  ],
+  "limiti": [{ "etichetta": "Investimento entro il massimo ammesso", "formula": "investimento<=massimo" }],
+  "passaggi": [
+    { "nome": "rata", "etichetta": "Rata trimestrale", "formula": "PMT(tasso/rate_anno,anni*rate_anno,-investimento)" },
+    { "nome": "contributo", "etichetta": "Contributo", "formula": "rata*anni*rate_anno-investimento" }
+  ],
+  "questions": []
+}

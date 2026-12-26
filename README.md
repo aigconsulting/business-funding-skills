@@ -46,6 +46,10 @@ Le fasi costituiscono un percorso **analitico e documentale**, non un processo e
 - [`business-investment-readiness`](business-investment-readiness/SKILL.md) — Elenco degli elementi di preparazione per gli investitori, per area, letti nella richiesta incollata dell'investitore, dichiarati o proposti, con il riscontro presente, assente o da confermare sui soli documenti forniti; nessun punteggio di readiness, nessun giudizio di investibilità o di qualità, nessun invio agli investitori.
 - [`business-investment-due-diligence`](business-investment-due-diligence/SKILL.md) — Lista di controllo di due diligence per area con controlli letti nella richiesta documentale incollata, dichiarati o proposti e riscontro sui soli documenti forniti (riscontrato, non riscontrato, difforme, dichiarato, da confermare); nessuna conclusione su rischio, valore o idoneità dell'investimento, nessuna gravità dei riscontri, nessuna lettura giuridica.
 
+### Skill di supporto al calcolo
+
+- [`business-funding-calculation-rule`](business-funding-calculation-rule/SKILL.md) — Regola con cui si calcola l'importo di un'agevolazione, letta nelle fonti ufficiali e scritta come valori con citazione, limiti e formule per un calcolatore; nessun conto eseguito dalla skill, nessuna regola di singole misure, arresto motivato se la regola non è chiara.
+
 Ogni skill dispone del proprio `SKILL.md` ed è utilizzabile autonomamente dai client compatibili con Agent Skills. La numerazione 01–13 riflette il diagramma, non rinomina le directory.
 
 ## Principi vincolanti
@@ -72,7 +76,7 @@ python3 core/test_export_eu_dossier.py
 python3 -m unittest discover -s tests
 ```
 
-Schede di lavoro validate (pilota, lotti 1, 2, 3 e 4): tutte le 20 skill del repo sono al modello pilota. Ciascuna skill produce una scheda JSON con stati del vocabolario comune, validata dal suo script sull'esempio con valori inventati. Le regole comuni stanno in `scripts/validator_common.py` (copia autonoma, nessun import da altri repo).
+Schede di lavoro validate (pilota, lotti 1, 2, 3 e 4): le 20 skill di processo e specialistiche sono al modello pilota; `business-funding-calculation-rule` ha una scheda propria, letta da un calcolatore. Ciascuna skill produce una scheda JSON con stati del vocabolario comune, validata dal suo script sull'esempio con valori inventati. Le regole comuni stanno in `scripts/validator_common.py` (copia autonoma, nessun import da altri repo).
 
 | Skill | Validazione dell'esempio |
 | --- | --- |
@@ -96,6 +100,7 @@ Schede di lavoro validate (pilota, lotti 1, 2, 3 e 4): tutte le 20 skill del rep
 | `business-internationalization` | `python3 scripts/validate_internationalization.py business-internationalization/references/example-internationalization.json` |
 | `business-investment-readiness` | `python3 scripts/validate_investment_readiness.py business-investment-readiness/references/example-investment-readiness.json` |
 | `business-investment-due-diligence` | `python3 scripts/validate_investment_due_diligence.py business-investment-due-diligence/references/example-investment-due-diligence.json` |
+| `business-funding-calculation-rule` | `python3 scripts/validate_calculation_rule.py business-funding-calculation-rule/references/example-calculation-rule.json` |
 
 Questi controlli verificano struttura, metadati delle skill e forma delle schede. **Non** attestano conformità giuridica, correttezza delle fonti correnti né qualità delle valutazioni prodotte dal modello.
 

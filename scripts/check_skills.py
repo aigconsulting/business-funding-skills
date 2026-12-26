@@ -10,6 +10,7 @@ EXPECTED = (
     "business-funding-opportunity-finder",
     "business-funding-eligibility-checker",
     "business-funding-financial-comparator",
+    "business-funding-calculation-rule",
     "business-grants",
     "business-soft-loans",
     "business-venture-capital",
